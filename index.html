@@ -5075,7 +5075,7 @@ async function loadSubscriptionUsage(token){
  const safe=s=>String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
  const featureItems=[
   'Unlimited Token','Unlimited Upload','1080P 60 FPS — Active','2K 60 FPS — Active',
-  '4K 60 FPS — Active','HDR dengan Dolby Vision — belum tersedia',
+  '4K 60 FPS — Active','HDR dengan Dolby Vision — Support',
   "120 FPS processing follows your video's frame rate profile",
   'All frame rates follow your source video by default'
  ];
@@ -5086,7 +5086,7 @@ async function loadSubscriptionUsage(token){
   if(!plans.length)return;
   grid.innerHTML=plans.map((p,i)=>{
    const tier=tiers[i]||tiers[tiers.length-1],rank=i+1;
-   const features=Array.isArray(p.features)&&p.features.length?p.features:featureItems;
+   const features=(Array.isArray(p.features)&&p.features.length?p.features:featureItems).map(f=>{if(typeof f==='string'&&/dolby vision/i.test(f))return 'HDR dengan Dolby Vision — Support';if(f&&typeof f==='object'&&/dolby vision/i.test(String(f.label||f.name||'')))return {...f,label:'HDR dengan Dolby Vision — Support'};return f;});
    const size=Number(p.max_file_size_mb||0),sizeText=size>=1024?(size/1024).toLocaleString('id-ID',{maximumFractionDigits:2})+' GB':size+' MB';
    const msg='Halo, saya ingin berlangganan Golden VIP '+p.name+' '+fmt(p.price_idr)+' selama '+p.duration_days+' hari.';
    const li=(icon,label,extra='')=>'<li class="'+extra+'"><span class="vip-feature-icon">'+icon+'</span><span>'+safe(label)+'</span></li>';
