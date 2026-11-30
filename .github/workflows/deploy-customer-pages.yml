@@ -6,6 +6,7 @@ on:
     paths:
       - "index.html"
       - "styles/**"
+      - "scripts/**"
       - "_headers"
       - "analytics-config.js"
       - "functions/**"
@@ -31,9 +32,10 @@ jobs:
       - name: Prepare static site and Pages Functions
         run: |
           set -eu
-          mkdir -p dist/functions dist/analytics-worker dist/styles
+          mkdir -p dist/functions dist/analytics-worker dist/styles dist/scripts
           cp index.html dist/
           cp styles/customer.css dist/styles/customer.css
+          cp scripts/customer-main.js dist/scripts/customer-main.js
           cp _headers dist/
           cp analytics-config.js dist/
           cp analytics-worker/worker.js dist/analytics-worker/worker.js
