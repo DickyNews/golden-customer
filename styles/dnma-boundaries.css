@@ -1,0 +1,127 @@
+/* DNMA — Dicky News Modular Architecture
+ * Design Boundary System
+ * Reference principles: max-w-6xl, centered containers, responsive gutters,
+ * consistent vertical rhythm, and breakpoint-aware layout.
+ * Visual layer only. Does not alter DOM IDs, JS behavior, or API contracts.
+ */
+
+:root {
+  --dnma-content-max: 72rem; /* Tailwind max-w-6xl */
+  --dnma-gutter: clamp(1rem, 2.2vw, 1.75rem);
+  --dnma-section-space: clamp(1.75rem, 4vw, 3rem);
+  --dnma-card-gap: clamp(.75rem, 1.6vw, 1.25rem);
+  --dnma-card-padding: clamp(1rem, 2vw, 1.5rem);
+  --dnma-radius-panel: 1.25rem;
+  --dnma-breakpoint-tablet: 64rem;
+  --dnma-breakpoint-mobile: 48rem;
+}
+
+/* One centered page boundary for the complete customer experience. */
+.app > main.container {
+  box-sizing: border-box !important;
+  width: min(calc(100% - (var(--dnma-gutter) * 2)), var(--dnma-content-max)) !important;
+  max-width: var(--dnma-content-max) !important;
+  margin-inline: auto !important;
+  padding-inline: 0 !important;
+}
+
+/* Align primary content regions to the same 6xl boundary. */
+.app > main.container > .hero,
+.app > main.container > .grid,
+.app > main.container > .section,
+.app > main.container > .subscription-panel,
+.app > main.container > .vip-package-panel {
+  box-sizing: border-box !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  margin-inline: auto !important;
+}
+
+/* Consistent vertical rhythm without changing internal component behavior. */
+.app > main.container > .section,
+.app > main.container > .subscription-panel,
+.app > main.container > .vip-package-panel {
+  scroll-margin-top: 5rem;
+}
+
+.app > main.container > .grid {
+  gap: var(--dnma-card-gap) !important;
+}
+
+.app .card,
+.app .wallet-card,
+.app .payment-options-panel,
+.app .vip-package-panel {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+/* Prevent long labels, URLs, and dynamic server text from breaking boundaries. */
+.app :where(h1, h2, h3, p, a, button, label, small, strong, span) {
+  overflow-wrap: anywhere;
+}
+
+.app :where(img, video, svg, canvas) {
+  max-width: 100%;
+}
+
+/* Tablet: retain the shared boundary and reduce vertical density. */
+@media (min-width: 48.001rem) and (max-width: 64rem) {
+  :root {
+    --dnma-gutter: 1.25rem;
+    --dnma-section-space: 2rem;
+    --dnma-card-gap: 1rem;
+  }
+
+  .app > main.container > .section,
+  .app > main.container > .subscription-panel,
+  .app > main.container > .vip-package-panel {
+    margin-block: 1rem !important;
+  }
+}
+
+/* Mobile: full usable width with a stable 16px minimum side gutter. */
+@media (max-width: 48rem) {
+  :root {
+    --dnma-gutter: 1rem;
+    --dnma-section-space: 1.5rem;
+    --dnma-card-gap: .75rem;
+    --dnma-card-padding: 1rem;
+  }
+
+  .app > main.container {
+    width: calc(100% - 2rem) !important;
+    max-width: var(--dnma-content-max) !important;
+  }
+
+  .app > main.container > .hero,
+  .app > main.container > .grid,
+  .app > main.container > .section,
+  .app > main.container > .subscription-panel,
+  .app > main.container > .vip-package-panel {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+}
+
+/* Narrow phones: preserve safe gutters without horizontal overflow. */
+@media (max-width: 22.5rem) {
+  :root {
+    --dnma-gutter: .75rem;
+    --dnma-card-gap: .625rem;
+  }
+
+  .app > main.container {
+    width: calc(100% - 1.5rem) !important;
+  }
+}
+
+/* Respect the user's reduced-motion preference. */
+@media (prefers-reduced-motion: reduce) {
+  .app *,
+  .app *::before,
+  .app *::after {
+    scroll-behavior: auto !important;
+  }
+}
