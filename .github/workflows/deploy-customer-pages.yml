@@ -34,8 +34,7 @@ jobs:
           set -eu
           mkdir -p dist/functions dist/analytics-worker dist/styles dist/scripts
           cp index.html dist/
-          cp styles/customer.css dist/styles/customer.css
-          cp styles/dnma-boundaries.css dist/styles/dnma-boundaries.css
+          cp -R styles/. dist/styles/
           cp -R scripts/. dist/scripts/
           cp _headers dist/
           cp analytics-config.js dist/
