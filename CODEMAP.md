@@ -179,3 +179,10 @@ These files are presentation-only. Their selectors, declarations, values, breakp
 - Analytics extra metadata cards use an explicit two-column mobile grid to prevent overlapping/uneven rows.
 - Video thumbnail preview is hidden until its image successfully loads; failed or unavailable thumbnail URLs no longer leave a broken-image icon or empty preview box.
 - The TikTok analytics request, endpoint, validation, result fields and event handlers remain unchanged.
+
+
+## Legacy TikTok Analytics section retired
+
+- The previous `#tiktok-analytics` section has been removed from `index.html` pending selection and implementation of the replacement design.
+- The legacy theme stylesheet is no longer loaded. The existing analytics logic asset remains in place as a reference/starting point for the replacement; no API endpoint or backend behavior was changed.
+- A new UI must be designed against the existing analyzer data contract, and the WhatsApp bot analyzer must be inspected before claiming equivalent Quality Checker behavior.
