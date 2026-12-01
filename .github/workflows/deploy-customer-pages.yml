@@ -6,6 +6,7 @@ on:
     paths:
       - "index.html"
       - "assets/css/**"
+      - "assets/js/**"
       - "_headers"
       - "analytics-config.js"
       - "functions/**"
@@ -33,7 +34,7 @@ jobs:
           set -eu
           mkdir -p dist/functions dist/analytics-worker dist/assets
           cp index.html dist/
-          cp -R assets/css/. dist/assets/css/
+          cp -R assets/. dist/assets/
           cp _headers dist/
           cp analytics-config.js dist/
           cp analytics-worker/worker.js dist/analytics-worker/worker.js
