@@ -74,12 +74,12 @@ Do not move all body styles into the head or append them to the global styleshee
 
 ## JavaScript organization
 
-The core customer runtime is now stored in `assets/js/00-core-customer-runtime.js` and loaded at its original position in `index.html` as a classic, parser-blocking script. Its 64,625-byte source body was moved unchanged; the runtime remains cohesive because its API, auth, wallet, upload, job lifecycle, progress, download and refund paths share state and call dependencies. Ten independent UI scripts are also stored in `assets/js/` and loaded at their original positions. All 11 external scripts retain their original relative order and blocking behavior.
+The core customer runtime is stored in `assets/js/00-core-customer-runtime.js`. Its API, auth, wallet, upload, job lifecycle, progress, download and refund paths remain together because they share state and call dependencies. TikTok Analytics is separated into `assets/js/11-tiktok-analytics.js` at its original execution point because it uses its own DOM elements and public analytics endpoint without depending on the core workflow state. The ten presentation scripts remain separate. All 12 external scripts retain their original relative order and classic blocking behavior.
 
 | Script / file | Responsibility |
 |---|---|
 | `GOLDEN_CUSTOMER_CANONICAL_REDIRECT` | Redirects the legacy GitHub Pages URL to the canonical public site |
-| `assets/js/00-core-customer-runtime.js` | Core customer web contract: API calls, authentication/session, upload, job lifecycle, wallet and download |
+| `assets/js/00-core-customer-runtime.js` | Core customer web contract: API calls, authentication/session, upload, job lifecycle, wallet and download |\n| `assets/js/11-tiktok-analytics.js` | Independent TikTok metadata analytics request, result mapping and checker interactions |
 | `analytics-config.js` | Selects the analytics API origin |
 | `assets/js/01-nvidia-storm-loader.js` | Loading overlay UI (`DICKY_NVIDIA_STORM_LOADER_JS`) |
 | `assets/js/02-video-border-installer.js` | Visual control treatment (`DICKY_VIDEO_BORDER_INSTALLER`) |
@@ -124,7 +124,7 @@ Visual changes belong in CSS. DOM structure changes belong in HTML. Behavior cha
 - `index.html`: public page composition and runtime.
 - `assets/css/customer-head.css`: extracted head styles, source order retained.
 - Inline body styles: retained in their original positions for now.
-- JavaScript: the core runtime and ten independent UI scripts are external assets, loaded in their original order as classic blocking scripts. Small document-level scripts and structured data remain inline.
+- JavaScript: the core runtime, independent TikTok Analytics feature and ten UI scripts are external assets, loaded in their original order as classic blocking scripts. Small document-level scripts and structured data remain inline.
 - No customer-facing text or design rules intentionally changed in this pass.
 
 ## Ordered body-level CSS modules
