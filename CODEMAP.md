@@ -32,13 +32,19 @@ The page loader is outside the main content wrapper. The modal is global UI afte
 
 ## CSS organization
 
-### `assets/css/customer-head.css`
+### `assets/css/customer-head.css` and `assets/css/modules/`
 
-- Contains the 53 CSS blocks that were originally inside `<head>`.
-- Original block order and CSS rule text are preserved.
-- Each block has a comment with its original style ID and original `index.html` line number.
-- The stylesheet is loaded at the position of the first original head style block.
-- No CSS selectors, declarations, breakpoints, or values were intentionally changed.
+- `customer-head.css` is the ordered CSS entry point and imports the modules below in cascade order.
+- `01-foundation.css`: original base/reset/global style block.
+- `02-account-processing.css`: wallet, subscription, attention notice, processing flow and engine controls.
+- `03-layout-sections.css`: global layout, hero spacing, analytics, job history and VIP layout.
+- `04-brand-theme.css`: brand theme, social links, VIP and processing button styling.
+- `05-processing-flow.css`: processing flow refinements and overflow corrections.
+- `06-upload-theme.css`: upload panel, engine controls and upload layout.
+- `07-account-hero-analytics.css`: account panel, active subscription, hero and analytics refinements.
+- `08-runtime-ui.css`: loader, live progress and video preflight UI.
+- All 53 original head CSS blocks are retained in their original order; declarations and selector text are not rewritten.
+- Each original block retains its source comment with original style ID and `index.html` line reference.
 
 ### Inline body styles
 
@@ -56,22 +62,23 @@ Do not move all body styles into the head or append them to the global styleshee
 
 ## JavaScript organization
 
-The scripts remain in `index.html` in their existing order. This pass adds navigation comments only; it does not extract, reorder or rewrite JavaScript.
+The core customer runtime and the document-level scripts remain inline in `index.html`. Ten independent UI scripts have been moved to `assets/js/` and are still loaded at their original positions as classic, parser-blocking scripts. Their JavaScript bodies were verified byte-for-byte against the pre-extraction source. Script IDs and order are retained.
 
 | Script / file | Responsibility |
 |---|---|
 | `GOLDEN_CUSTOMER_CANONICAL_REDIRECT` | Redirects the legacy GitHub Pages URL to the canonical public site |
-| `DICKY_NVIDIA_STORM_LOADER_JS` | Loading overlay UI |
+| Inline core customer runtime | Core customer web contract: API calls, authentication/session, upload, job lifecycle, wallet and download |
 | `analytics-config.js` | Selects the analytics API origin |
-| Main inline customer runtime | Core customer web contract: API calls, authentication/session, upload, job lifecycle, wallet and download |
-| `DICKY_VIDEO_BORDER_INSTALLER` | Visual control treatment |
-| `GOLDEN_SUBSCRIPTION_CUSTOMER_UI_V1` | Subscription/account presentation |
-| `ATTENTION_TOGGLE_SCRIPT` and `ANALYTICS_COLLAPSE_SCRIPT` | Expand/collapse UI |
-| `GOLDEN_VIP_PUBLIC_SYNC_V1` | VIP package presentation synchronization |
-| `DICKY-RTX-SCROLL-CHROME-JS` | Scroll progress display |
-| `nvidia-edge-pulse-script` | Decorative viewport edge accents |
-| `DICKY_GOLDEN_SCROLL_NAV_V1` | Scroll section navigation |
-| `DN_DYNAMIC_USD_PACKAGE_PRICES_V1` | USD price display utility |
+| `assets/js/01-nvidia-storm-loader.js` | Loading overlay UI (`DICKY_NVIDIA_STORM_LOADER_JS`) |
+| `assets/js/02-video-border-installer.js` | Visual control treatment (`DICKY_VIDEO_BORDER_INSTALLER`) |
+| `assets/js/03-subscription-customer-ui.js` | Subscription/account presentation (`GOLDEN_SUBSCRIPTION_CUSTOMER_UI_V1`) |
+| `assets/js/04-attention-toggle.js` | Processing notice expand/collapse (`ATTENTION_TOGGLE_SCRIPT`) |
+| `assets/js/05-analytics-collapse.js` | Analytics panel expand/collapse (`ANALYTICS_COLLAPSE_SCRIPT`) |
+| `assets/js/06-vip-public-sync.js` | VIP package presentation synchronization (`GOLDEN_VIP_PUBLIC_SYNC_V1`) |
+| `assets/js/07-scroll-progress.js` | Scroll progress display (`DICKY-RTX-SCROLL-CHROME-JS`) |
+| `assets/js/08-nvidia-edge-pulse.js` | Decorative viewport edge accents (`nvidia-edge-pulse-script`) |
+| `assets/js/09-section-scroll-navigation.js` | Scroll section navigation (`DICKY_GOLDEN_SCROLL_NAV_V1`) |
+| `assets/js/10-dynamic-usd-package-prices.js` | USD price display utility (`DN_DYNAMIC_USD_PACKAGE_PRICES_V1`) |
 
 ## Cloudflare Pages and API routing
 
@@ -85,7 +92,7 @@ The scripts remain in `index.html` in their existing order. This pass adds navig
 | `.github/workflows/deploy-customer-pages.yml` | Builds and deploys the public customer website |
 | `rtx-test/index.html` | Separate test page; not the public customer entry point |
 
-The deployment workflow copies `index.html`, `assets/css/customer-head.css`, analytics configuration, Pages Functions, analytics worker source and headers into the Cloudflare Pages output.
+The deployment workflow copies `index.html`, the complete `assets/` tree (CSS and JavaScript modules), analytics configuration, Pages Functions, analytics worker source and headers into the Cloudflare Pages output. Its path filters include both `assets/css/**` and `assets/js/**`.
 
 ## Editing contracts — do not break
 
