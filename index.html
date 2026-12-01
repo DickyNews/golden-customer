@@ -377,6 +377,73 @@
  <div class="vip-benefits"><div class="vip-benefit"><span class="vip-benefit-icon">ϟ</span><span><strong>Kecepatan tinggi</strong><small>Pemrosesan cepat dan stabil</small></span></div><div class="vip-benefit"><span class="vip-benefit-icon">⬡</span><span><strong>Kualitas terjaga</strong><small>Kualitas video terjaga</small></span></div><div class="vip-benefit"><span class="vip-benefit-icon">▣</span><span><strong>Kompatibel</strong><small>Mendukung berbagai perangkat</small></span></div><div class="vip-benefit"><span class="vip-benefit-icon">♙</span><span><strong>Aktivasi admin</strong><small>Konfirmasi sebelum aktif</small></span></div></div>
  <p class="vip-package-footnote"></p>
 </section>
+<!-- SECTION 10: TIKTOK INTELLIGENCE — PROFESSIONAL VIDEO ANALYTICS -->
+<section class="section" id="tiktok-analytics" aria-labelledby="ta-title">
+  <div class="ta-shell">
+    <header class="ta-header">
+      <div class="ta-brandline"><span class="ta-brand-mark">DN</span><span>DICKY <b>NEWS</b></span><span class="ta-brand-divider"></span><span class="ta-product-label">VIDEO INTELLIGENCE</span></div>
+      <div class="ta-heading-row"><div><p class="ta-eyebrow">VIDEO ANALYTICS &amp; QUALITY CHECKER</p><h2 id="ta-title">TikTok Intelligence</h2><p class="ta-subtitle">Analisis metadata publik dan pemeriksaan kualitas teknis video.</p></div><span class="ta-live-tag"><i></i> PUBLIC ANALYZER</span></div>
+    </header>
+    <section class="ta-input-panel" aria-label="Video input">
+      <label for="checkerUrl">PASTE PUBLIC TIKTOK URL</label>
+      <div class="ta-input-row">
+        <div class="ta-url-wrap"><span class="ta-link-icon" aria-hidden="true">↗</span><input id="checkerUrl" class="checker-url" type="url" inputmode="url" autocomplete="url" placeholder="https://www.tiktok.com/@username/video/..." aria-describedby="checkerText"></div>
+        <button class="ta-analyze-btn" id="checkerChoose" type="button"><span aria-hidden="true">⌕</span> ANALYZE VIDEO</button>
+      </div>
+      <div class="ta-input-foot"><span id="checkerText">Masukkan tautan video TikTok publik untuk memulai analisis.</span><span class="ta-secure-note">PUBLIC URL ONLY</span></div>
+    </section>
+    <div class="ta-report-grid">
+      <section class="ta-panel ta-video-panel" aria-labelledby="ta-video-heading">
+        <div class="ta-panel-heading"><h3 id="ta-video-heading">VIDEO OVERVIEW</h3><span class="ta-panel-index">01</span></div>
+        <div class="ta-video-overview">
+          <div class="ta-preview-frame"><img id="videoPreview" class="video-preview" alt="Pratinjau video TikTok" hidden><div id="ta-preview-placeholder" class="ta-preview-placeholder"><span>▶</span><small>VIDEO PREVIEW</small></div></div>
+          <div class="ta-video-meta">
+            <div class="ta-meta-row"><span>CREATOR</span><b id="taCreator">—</b></div>
+            <div class="ta-meta-row"><span>PUBLISHED</span><b id="mCreated">—</b></div>
+            <div class="ta-meta-row"><span>DURATION</span><b id="mDuration">—</b></div>
+            <div class="ta-meta-row"><span>VIDEO ID</span><b id="mVideoId">—</b></div>
+            <div class="ta-meta-row"><span>MUSIC</span><b id="mMusic">—</b></div>
+          </div>
+        </div>
+        <div class="ta-video-title"><span>VIDEO DESCRIPTION</span><p id="taDescription">Belum ada data video.</p></div>
+      </section>
+      <section class="ta-panel ta-quality-panel" aria-labelledby="ta-quality-heading">
+        <div class="ta-panel-heading"><h3 id="ta-quality-heading">TECHNICAL QUALITY</h3><span class="ta-panel-index">02</span></div>
+        <div class="ta-quality-grid">
+          <div class="ta-tech-item"><span>RESOLUTION</span><b id="mResolution">—</b></div>
+          <div class="ta-tech-item"><span>FRAME RATE</span><b id="mFps">—</b></div>
+          <div class="ta-tech-item"><span>FORMAT</span><b id="mFormat">—</b></div>
+          <div class="ta-tech-item"><span>BITRATE</span><b id="mBitrate">—</b></div>
+          <div class="ta-tech-item"><span>VIDEO CODEC</span><b id="mCodec">—</b></div>
+          <div class="ta-tech-item"><span>FILE SIZE</span><b id="mSize">—</b></div>
+          <div class="ta-tech-item ta-tech-wide"><span>CONTAINER</span><b id="mContainer">—</b></div>
+        </div>
+        <div class="ta-verdict" id="taVerdictPanel"><div><span class="ta-verdict-label">QUALITY CHECK</span><b id="taVerdict">WAITING FOR ANALYSIS</b><p id="taVerdictNote">Belum ada hasil pemeriksaan teknis.</p></div><span id="analysisStatus" class="ta-status">READY</span></div>
+      </section>
+      <section class="ta-panel ta-distribution-panel" aria-labelledby="ta-distribution-heading">
+        <div class="ta-panel-heading"><h3 id="ta-distribution-heading">SOCIAL DISTRIBUTION</h3><span class="ta-panel-index">03</span></div>
+        <div class="ta-social-grid">
+          <div class="ta-social-item"><span class="ta-social-icon">▶</span><span>VIEWS</span><b id="mViews">—</b></div>
+          <div class="ta-social-item"><span class="ta-social-icon">♡</span><span>LIKES</span><b id="mLikes">—</b></div>
+          <div class="ta-social-item"><span class="ta-social-icon">▤</span><span>COMMENTS</span><b id="mComments">—</b></div>
+          <div class="ta-social-item"><span class="ta-social-icon">↗</span><span>SHARES</span><b id="mShares">—</b></div>
+        </div>
+      </section>
+      <section class="ta-panel ta-details-panel" aria-labelledby="ta-details-heading">
+        <div class="ta-panel-heading"><h3 id="ta-details-heading">PUBLIC METADATA &amp; LIMITATIONS</h3><span class="ta-panel-index">04</span></div>
+        <div class="ta-detail-list">
+          <div><span>REGION</span><b id="sRegion">—</b></div>
+          <div><span>REVIEW STATUS</span><b id="sReview">—</b></div>
+          <div><span>VISIBILITY</span><b id="sVisibility">—</b></div>
+          <div><span>INDEX VISIBILITY</span><b id="sIndex">—</b></div>
+        </div>
+        <div class="ta-limitations"><b>DATA LIMITATIONS</b><p id="taLimitations">Keterbatasan data akan ditampilkan jika analyzer mengembalikannya.</p></div>
+      </section>
+    </div>
+    <footer class="ta-footer"><span>DICKY NEWS · TIKTOK INTELLIGENCE</span><span>Data ditampilkan sesuai informasi yang tersedia dari sumber publik.</span></footer>
+  </div>
+</section>
+
 </main>
 
 </div>
@@ -550,5 +617,6 @@
 
 
 
+<link rel="stylesheet" href="/assets/css/tiktok-intelligence-professional.css">
 </body>
 </html>

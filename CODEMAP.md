@@ -186,3 +186,12 @@ These files are presentation-only. Their selectors, declarations, values, breakp
 - The previous `#tiktok-analytics` section has been removed from `index.html` pending selection and implementation of the replacement design.
 - The legacy theme stylesheet is no longer loaded. The existing analytics logic asset remains in place as a reference/starting point for the replacement; no API endpoint or backend behavior was changed.
 - A new UI must be designed against the existing analyzer data contract, and the WhatsApp bot analyzer must be inspected before claiming equivalent Quality Checker behavior.
+
+
+## TikTok Intelligence — Professional Video Analytics (A)
+
+- The replacement section uses a new information architecture: public URL input, video overview, technical quality fields, social distribution, and public metadata/limitations.
+- Desktop uses a three-column report grid with a full-width metadata/limitations row. Tablet uses two columns. Mobile stacks report panels vertically; technical fields and social metrics remain compact and readable.
+- The existing `/public/tiktok-analytics` API contract is preserved. UI values are populated only from fields returned by the Worker. Missing source data is explicitly rendered as unavailable.
+- The displayed quality check reports technical-data coverage only (available fields count); it is not a fabricated quality score or claim of TikTok distribution eligibility.
+- The current public metadata Worker source has been inspected. It does not implement a WhatsApp-bot-equivalent media-file/FFprobe analysis pipeline. The WhatsApp bot implementation has not yet been located in the connected repositories, so analyzer parity remains unverified and must not be claimed.
