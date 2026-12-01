@@ -4,7 +4,7 @@
 #claimBox[hidden],#customerSubscriptionCurrent[hidden]{display:none!important}#customerSubscriptionCurrent{line-height:1.7}#customerSubscriptionCurrent .active-plan-card{padding:16px;border:1px solid rgba(98,243,255,.32);border-radius:14px;background:linear-gradient(145deg,rgba(20,67,86,.3),rgba(18,18,45,.65))}#customerSubscriptionCurrent .active-plan-title{font-size:16px;font-weight:850;color:#91f6ff;margin-bottom:10px}#customerSubscriptionCurrent .active-plan-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}#customerSubscriptionCurrent .active-plan-stat{padding:10px;border:1px solid rgba(255,255,255,.1);border-radius:10px;background:rgba(0,0,0,.14)}#customerSubscriptionCurrent .active-plan-stat small{display:block;color:#aab7d2;font-size:10px;text-transform:uppercase;letter-spacing:.06em}#customerSubscriptionCurrent .active-plan-stat b{display:block;margin-top:4px;font-size:14px;overflow-wrap:anywhere}
 
 /* Original style block 04: SUBSCRIPTION_HORIZONTAL_LAYOUT */
-#subscriptionPanel{margin:22px 0 24px!important;padding:18px!important;max-width:100%;box-sizing:border-box}#subscriptionPanel>div:first-child{margin-bottom:12px}#customerSubscriptionPlans.subscription-plans-strip{display:flex!important;flex-flow:row nowrap!important;gap:12px!important;overflow-x:auto!important;overflow-y:hidden!important;padding:4px 2px 14px!important;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:rgba(98,243,255,.55) rgba(255,255,255,.07)}#customerSubscriptionPlans.subscription-plans-strip>article{flex:0 0 230px!important;width:230px!important;min-width:230px!important;max-width:230px!important;scroll-snap-align:start;box-sizing:border-box!important;min-height:190px}#customerSubscriptionPlans.subscription-plans-strip::-webkit-scrollbar{height:7px}#customerSubscriptionPlans.subscription-plans-strip::-webkit-scrollbar-track{background:rgba(255,255,255,.07);border-radius:8px}#customerSubscriptionPlans.subscription-plans-strip::-webkit-scrollbar-thumb{background:rgba(98,243,255,.55);border-radius:8px}#subscriptionPanel #customerSubscriptionNote{font-size:12px!important}@media(max-width:600px){#subscriptionPanel{padding:14px!important;margin:16px 0 20px!important}#customerSubscriptionPlans.subscription-plans-strip>article{flex-basis:205px!important;width:205px!important;min-width:205px!important;max-width:205px!important}}@media(max-width:600px){}@media(max-width:800px),(pointer:coarse){}@media(max-width:420px){}
+#subscriptionPanel{margin:22px 0 24px!important;padding:18px!important;max-width:100%;box-sizing:border-box}#subscriptionPanel>div:first-child{margin-bottom:12px}#customerSubscriptionPlans.subscription-plans-strip{display:flex!important;flex-flow:row nowrap!important;gap:12px!important;overflow-x:auto!important;overflow-y:hidden!important;padding:4px 2px 14px!important;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:rgba(98,243,255,.55) rgba(255,255,255,.07)}#customerSubscriptionPlans.subscription-plans-strip>article{flex:0 0 230px!important;width:230px!important;min-width:230px!important;max-width:230px!important;scroll-snap-align:start;box-sizing:border-box!important;min-height:190px}#customerSubscriptionPlans.subscription-plans-strip::-webkit-scrollbar{height:7px}#customerSubscriptionPlans.subscription-plans-strip::-webkit-scrollbar-track{background:rgba(255,255,255,.07);border-radius:8px}#customerSubscriptionPlans.subscription-plans-strip::-webkit-scrollbar-thumb{background:rgba(98,243,255,.55);border-radius:8px}#subscriptionPanel #customerSubscriptionNote{font-size:12px!important}@media(max-width:600px){#subscriptionPanel{padding:14px!important;margin:16px 0 20px!important}#customerSubscriptionPlans.subscription-plans-strip>article{flex-basis:205px!important;width:205px!important;min-width:205px!important;max-width:205px!important}}
 
 /* Original style block 07: MOBILE_ALIGNMENT_POLISH */
 @media(max-width:800px),(pointer:coarse){.app{overflow-x:hidden!important}.container,main>.container,main>.section,.app>main>.section,.hero,.hero-social,.section,#payment-options{width:calc(100% - 32px)!important;max-width:720px!important;margin-left:auto!important;margin-right:auto!important;box-sizing:border-box!important}.hero,.hero-social{max-width:100%!important}.section{padding-left:0!important;padding-right:0!important}.section h2,.section-intro{text-align:center!important;margin-left:auto!important;margin-right:auto!important}.section-intro{width:100%!important}.hero p,.hero .hero-description{text-align:center!important;margin-left:auto!important;margin-right:auto!important}}@media(max-width:420px){.container,main>.container,main>.section,.app>main>.section,.hero,.hero-social,.section,#payment-options{width:calc(100% - 24px)!important}}
@@ -514,7 +514,6 @@ body{background:#000!important}
  .app .machine-columns{grid-template-columns:1fr!important}
  .app .machine-card .mode-btn,.app #freeInjectBtn{min-height:54px!important}
 }
-@media(prefers-reduced-motion:reduce){}
 
 /* Original style block 23: DICKY_NEWS_SOCIAL_ROW_FIX_V1 */
 .app .hero .hero-social-row{order:9!important;display:flex!important;flex-flow:row nowrap!important;align-items:stretch!important;justify-content:center!important;gap:8px!important;width:min(100%,610px)!important;margin:0 auto!important}
@@ -2119,7 +2118,6 @@ html body .app .grid>.card.upload > #drop #file {
 }
 .upload-flow-node{padding:4px 7px;border:1px solid rgba(118,185,0,.3);border-radius:7px;font-weight:700;text-align:center}
 .upload-flow-arrow{color:#8ac919;font-weight:900}
-@media(max-width:420px){}
 
 /* Original style block 64: nvidia-upload-guide-refine-v1 */
 /* NVIDIA-inspired compact guide: restrained green, flat surfaces{
@@ -2162,161 +2160,16 @@ html body .app .grid>.card.upload > #drop #file {
  #payment-options .payment-option{min-height:82px!important}
 }
 
-/* Original style block 66: DICKY-RTX-SCROLL-CHROME */
-/* Top-only scroll progress: stable geometry on desktop and mobile. */
-#dnScrollProgress{
-  position:fixed;top:0;left:0;right:0;width:auto;height:3px;
-  margin:0;padding:0;border:0;border-radius:0;
-  z-index:2147483000;display:block;overflow:hidden;
-  background:rgba(255,255,255,.10);
-  pointer-events:none;isolation:isolate;contain:strict;
-}
-#dnScrollProgressFill{
-  display:block;position:absolute;inset:0;
-  width:100%;height:100%;margin:0;padding:0;border:0;border-radius:0;
-  background:linear-gradient(90deg,#426b00 0%,#76b900 58%,#c1ff62 100%);
-  box-shadow:0 0 7px rgba(118,185,0,.32);
-  transform:scaleX(0);transform-origin:0 50%;
-  will-change:transform;backface-visibility:hidden;
-}
-@media(min-width:701px){
-  #dnScrollProgress{height:3px}
-}
-@media(max-width:700px){
-  #dnScrollProgress{height:2px}
-  #dnScrollProgressFill{box-shadow:0 0 4px rgba(118,185,0,.28)}
-}
-@media(prefers-reduced-motion:reduce){
-  #dnScrollProgressFill{will-change:auto}
-}
-
 /* Original style block 67: nvidia-edge-pulse-style */
 /* Keep only the crisp NVIDIA-green pulse line at each viewport edge; remove the wide haze. */
 #nvidiaStormLoader .storm-bolt{display:none!important;animation:none!important;opacity:0!important}
-.dn-nvidia-edge-pulse{
-  position:fixed!important;top:0!important;bottom:0!important;
-  width:8px!important;height:100vh!important;height:100dvh!important;
-  display:block!important;visibility:visible!important;opacity:1!important;
-  overflow:visible!important;pointer-events:none!important;user-select:none!important;
-  z-index:2147483000!important;isolation:isolate!important;
-  background:transparent!important;border:0!important;border-radius:0!important;
-  box-shadow:none!important;contain:strict!important;
-}
 #dnNvidiaEdgePulseLeft{left:0!important;right:auto!important}
 #dnNvidiaEdgePulseRight{right:0!important;left:auto!important}
-.dn-nvidia-edge-pulse:before{display:none!important;content:none!important}
-.dn-nvidia-edge-pulse:after{
-  content:"";position:absolute;top:0;bottom:0;width:2px;opacity:.8;
-  background:linear-gradient(180deg,
-    transparent 0%,
-    rgba(118,185,0,.18) 12%,
-    rgba(118,185,0,.7) 32%,
-    #a5ef36 48%,
-    #d5ff79 50%,
-    #76b900 53%,
-    rgba(118,185,0,.55) 70%,
-    transparent 100%);
-  filter:drop-shadow(0 0 4px rgba(118,185,0,.9)) drop-shadow(0 0 8px rgba(118,185,0,.48));
-  transform:scaleY(.72);
-  transform-origin:center;
-  animation:dnNvidiaSidePulse 2.8s ease-in-out infinite;
-}
 #dnNvidiaEdgePulseLeft:after{left:0}
 #dnNvidiaEdgePulseRight:after{right:0;animation-delay:-1.4s}
 @keyframes dnNvidiaSidePulse{
   0%,100%{opacity:.36;transform:scaleY(.66)}
   50%{opacity:1;transform:scaleY(1)}
-}
-@media(min-width:701px){
-  .dn-nvidia-edge-pulse{width:8px!important}
-  .dn-nvidia-edge-pulse:after{width:2px;filter:drop-shadow(0 0 5px rgba(118,185,0,.95)) drop-shadow(0 0 10px rgba(118,185,0,.52))}
-}
-@media(max-width:700px){
-  .dn-nvidia-edge-pulse{width:6px!important}
-  .dn-nvidia-edge-pulse:after{width:2px;filter:drop-shadow(0 0 5px rgba(118,185,0,1)) drop-shadow(0 0 9px rgba(118,185,0,.6))}
-}
-@media(prefers-reduced-motion:reduce){
-  .dn-nvidia-edge-pulse:after{animation:none!important;opacity:.75;transform:none;filter:none}
-}
-
-/* Original style block 68: DN_NVIDIA_NAV_REFINEMENT_V2 */
-/* Restrained NVIDIA-inspired navigation: matte graphite, one green active cue{
-  min-height:58px!important;padding:8px clamp(12px,3vw,30px)!important;
-  justify-content:flex-start!important;gap:clamp(12px,2vw,28px)!important;
-  background:rgba(8,10,9,.96)!important;border-bottom:1px solid rgba(118,185,0,.24)!important;
-  box-shadow:0 8px 24px rgba(0,0,0,.32)!important;backdrop-filter:blur(16px)!important;
-}
-.golden-scroll-brand{font-size:11px!important;letter-spacing:.09em!important;color:#f0f2ed!important;gap:10px!important}
-.golden-scroll-brand-mark{width:29px!important;height:29px!important;border-radius:7px!important;background:#76b900!important;color:#10150b!important;box-shadow:none!important}
-.golden-scroll-links{justify-content:flex-start!important;gap:clamp(12px,2vw,25px)!important;overflow-x:auto!important}
-.golden-scroll-links a{
-  position:relative!important;padding:11px 1px!important;border:0!important;border-radius:0!important;
-  background:transparent!important;color:#aeb4aa!important;font-size:11px!important;
-  font-weight:650!important;letter-spacing:.045em!important;box-shadow:none!important;
-}
-.golden-scroll-links a:hover,.golden-scroll-links a.is-active{
-  color:#f3f6ef!important;border:0!important;background:transparent!important;
-}
-.golden-scroll-links a.is-active:after{
-  content:"";position:absolute;left:0;right:0;bottom:2px;height:2px;
-  background:#76b900;border-radius:2px;box-shadow:0 0 8px rgba(118,185,0,.28);
-}
-.golden-scroll-progress>i{background:#76b900!important;box-shadow:0 0 7px rgba(118,185,0,.35)!important}
-.golden-scroll-left{background:rgba(10,13,10,.94)!important;border-color:rgba(118,185,0,.2)!important;box-shadow:0 8px 24px rgba(0,0,0,.28)!important}
-.golden-scroll-kicker{color:#8fbd45!important}
-.golden-scroll-dot:hover,.golden-scroll-dot.is-active{background:#76b900!important;border-color:#a4d65b!important;box-shadow:0 0 8px rgba(118,185,0,.28)!important}
-@media(max-width:900px){
- .golden-scroll-brand{font-size:9px!important}
- .golden-scroll-links{gap:15px!important}
- .golden-scroll-links a{font-size:10px!important;padding:10px 0!important}
-}
-@media(max-width:480px){
- .golden-scroll-brand span:last-child{display:none!important}
- .golden-scroll-brand-mark{width:27px!important;height:27px!important}
- .golden-scroll-links{gap:14px!important}
- .golden-scroll-links a{font-size:9px!important;letter-spacing:.015em!important}
-}
-
-/* Original style block 70: DN_STABILIZE_SIDE_SCROLL_GUIDES_V1 */
-/* Keep the left/right scroll guides anchored; only opacity may change. */
-.golden-scroll-left{
- position:fixed!important;left:16px!important;top:50%!important;bottom:auto!important;
- transform:translateY(-50%)!important;translate:0 0!important;
- transition:opacity .18s ease!important;animation:none!important;
- will-change:opacity!important;
-}
-.golden-scroll-left.is-visible{translate:0 0!important}
-@media(max-width:900px){
- .golden-scroll-left{left:8px!important;right:auto!important;top:auto!important;bottom:14px!important;transform:none!important}
-}
-@media(prefers-reduced-motion:reduce){
- .golden-scroll-left{transition:none!important}
-}
-
-/* Original style block 71: DN_FIX_EDGE_LINES_STATIC_V2 */
-/* The side-edge pulse was scaling vertically and looked like the green rails were jumping.
-   Keep both rails fixed to the viewport with constant dimensions and no animation. */
-.dn-nvidia-edge-pulse,
-#dnNvidiaEdgePulseLeft,
-#dnNvidiaEdgePulseRight{
- position:fixed!important;top:0!important;bottom:0!important;
- height:100vh!important;height:100dvh!important;
- transform:none!important;translate:none!important;
- animation:none!important;transition:none!important;
- contain:strict!important;pointer-events:none!important;
-}
-
-
-.dn-nvidia-edge-pulse:after,
-#dnNvidiaEdgePulseLeft:after,
-#dnNvidiaEdgePulseRight:after{
- position:absolute!important;top:0!important;bottom:0!important;
- height:100%!important;transform:none!important;scale:none!important;
- animation:none!important;transition:none!important;
- opacity:.72!important;transform-origin:center!important;
-}
-@media(prefers-reduced-motion:reduce){
- .dn-nvidia-edge-pulse:after{animation:none!important;transform:none!important}
 }
 
 /* Original style block 72: DN_ANCHOR_EDGE_LINES_TO_DOCUMENT_V3 */
@@ -2324,38 +2177,6 @@ html body .app .grid>.card.upload > #drop #file {
    Mobile browser chrome expands/collapses the visual viewport and makes fixed 100vh rails appear to stretch. */
 html{position:relative!important}
 body{position:relative!important;min-height:100%!important}
-.dn-nvidia-edge-pulse,
-#dnNvidiaEdgePulseLeft,
-#dnNvidiaEdgePulseRight{
- position:absolute!important;top:0!important;bottom:0!important;
- height:auto!important;min-height:100%!important;
- transform:none!important;translate:none!important;
- animation:none!important;transition:none!important;
- contain:strict!important;pointer-events:none!important;
-}
-
-
-.dn-nvidia-edge-pulse:after,
-#dnNvidiaEdgePulseLeft:after,
-#dnNvidiaEdgePulseRight:after{
- top:0!important;bottom:0!important;height:auto!important;
- transform:none!important;scale:none!important;
- animation:none!important;transition:none!important;
- opacity:.72!important;filter:none!important;
-}
-
-/* Original style block 73: DN_RESTORE_VIEWPORT_EDGE_LINES_V4 */
-/* Restore side accents to the visible browser viewport. Do not anchor them to document height. */
-.dn-nvidia-edge-pulse,
-#dnNvidiaEdgePulseLeft,
-#dnNvidiaEdgePulseRight{
- position:fixed!important;
- top:0!important;bottom:0!important;
- height:auto!important;min-height:0!important;
- transform:none!important;translate:none!important;
- animation:none!important;transition:none!important;
- contain:strict!important;pointer-events:none!important;
-}
 
 
 
@@ -2481,8 +2302,6 @@ body{position:relative!important;min-height:100%!important}
 }
 .upload-mode-note--attention .upload-mode-label{
   color:#ffd27a!important;background:rgba(245,177,55,.17)!important;
-}
-@media(max-width:600px){
 }
 
 /* Original style block 81: DN_UPLOAD_GUIDE_MOBILE_REFINEMENT_V3 */
