@@ -500,12 +500,6 @@ input:focus,textarea:focus,select:focus,.checker-url:focus{border-color:var(--ne
 
 /* Desktop layout correction: keep each processing card's content in a single readable column. */
 @media(min-width:801px){
-  .method-flow-track{grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}
-  .method-flow-card{display:flex;flex-direction:column;align-items:center;text-align:center;min-width:0}
-  .method-flow-card h3,.method-flow-card p{display:block;width:100%;max-width:100%;grid-column:auto;overflow-wrap:normal;word-break:normal}
-  .method-flow-card p{min-height:0;flex:1 0 auto}
-  .method-flow-action{width:100%;max-width:100%;flex:0 0 auto;white-space:normal}
-  .method-flow-card .method-flow-action+.method-flow-action{margin-top:0}
 }
 @media(max-width:800px){}
 
@@ -513,22 +507,21 @@ input:focus,textarea:focus,select:focus,.checker-url:focus{border-color:var(--ne
 /* MOBILE PERFORMANCE PASS: preserve the visual identity without continuous GPU-heavy effects */
 @media (max-width:800px),(pointer:coarse){
   html{scroll-behavior:auto!important;scroll-padding-top:12px}
-  body{background-attachment:scroll!important}
-  .stars,#starfield,.orb,.cursor-glow,.cursor-trail{display:none!important}
+  body{background-attachment:scroll!important}#starfield{display:none!important}
   body:before{opacity:.055;background-size:48px 48px}
   .hero,.hero h1 span,.eyebrow:before,.social-owner-label,.hero-social,.hero-social:after,
-  .card,.card:before,.step,.upload-icon,.drop:before,.progress i,.bar i,.wallet-progress .bar i,
+  .card,.card:before,.step,.upload-icon,.drop:before,.progress i,.bar i,
   .app[data-motion] .btn,.app[data-motion] .mode-btn,.app[data-motion] .card,
   .app[data-motion] .section,.app.motion-change .card,.app.motion-change .hero{
     animation:none!important;
   }
-  .card,.step,.metric,.wallet-stat,.signal,.feature,.history-item,.drop,.hero-social,
+  .card,.step,.metric,.signal,.feature,.history-item,.drop,.hero-social,
   .nav,.pill,.modal,.modal-box{
     -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
   }
   .card{box-shadow:0 8px 22px rgba(0,0,0,.22)!important;transition:border-color .15s ease!important}
   .card:before{display:none!important}
-  .card:hover,.step:hover,.wallet-stat:hover,.metric:hover,.history-item:hover,
+  .card:hover,.step:hover,.metric:hover,.history-item:hover,
   .btn:hover,.mode-btn:hover,.hero-social:hover{transform:none!important;filter:none!important}
   button,.btn,.mode-btn{position:relative;overflow:hidden;isolation:isolate;transition:transform .16s ease,background-color .2s,border-color .2s,box-shadow .2s!important;animation:mobileButtonGlow 3s ease-in-out infinite!important;cursor:pointer;-webkit-tap-highlight-color:rgba(98,243,255,.22)}
   button:not(:disabled):active,.btn:not(:disabled):active,.mode-btn:not(:disabled):active{transform:scale(.975)!important;filter:brightness(1.18)!important}
@@ -818,15 +811,13 @@ a[href]:active,button:not(:disabled):active,[role="button"]:active,
     padding-left:0!important;padding-right:0!important;
     box-sizing:border-box!important;
   }
-  .hero,.grid,.method-flow,.card,.method-flow-track{
+  .hero,.grid,.card{
     min-width:0!important;max-width:100%!important;box-sizing:border-box!important;
   }
   .hero{width:100%!important;margin-left:auto!important;margin-right:auto!important}
   .hero:after{left:0!important;right:0!important;inset-block:-10px!important}
   .hero-social{box-sizing:border-box!important;margin-left:auto!important;margin-right:auto!important;max-width:100%!important}
   .grid{width:100%!important;margin-left:0!important;margin-right:0!important}
-  .method-flow{width:100%!important;margin-left:auto!important;margin-right:auto!important;padding-left:0!important;padding-right:0!important}
-  .method-flow-track{width:100%!important;margin-left:auto!important;margin-right:auto!important}
 }
 
 
@@ -972,15 +963,7 @@ a[href]:active,button:not(:disabled):active,[role="button"]:active,
   .grid>.card,.grid>.side,.side,.wallet-card{width:100%!important;min-width:0!important;max-width:100%!important;margin-left:0!important;margin-right:0!important;box-sizing:border-box!important}
   .side{display:flex!important;align-items:stretch!important}
   .wallet-card{padding:18px 14px!important;overflow:hidden!important}
-  .wallet-title{width:100%!important;min-width:0!important;gap:8px!important}
-  .wallet-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important;width:100%!important;min-width:0!important}
-  .wallet-stat{width:100%!important;min-width:0!important;max-width:100%!important;padding:12px 9px!important;box-sizing:border-box!important;overflow-wrap:anywhere!important}
-  .wallet-stat span,.wallet-stat em{overflow-wrap:anywhere!important;word-break:normal!important}
-  .wallet-stat b{max-width:100%!important}
-  .wallet-progress,.wallet-bottom,.claim-box{width:100%!important;min-width:0!important;max-width:100%!important;box-sizing:border-box!important}
-  .wallet-bottom{flex-wrap:wrap!important;align-items:center!important}
-  .wallet-cost-label{min-width:0!important;max-width:100%!important;flex:1 1 180px!important}
-  .wallet-actions{flex:0 0 auto!important}
+  .wallet-title{width:100%!important;min-width:0!important;gap:8px!important}.claim-box{width:100%!important;min-width:0!important;max-width:100%!important;box-sizing:border-box!important}
 }
 @media(max-width:380px){
   .container{width:calc(100% - 20px)!important}
@@ -1181,26 +1164,6 @@ a[href]:active,button:not(:disabled):active,[role="button"]:active,
 
 /* FINAL FIX: prevent the step-3 description from splitting into flex columns on desktop. */
 @media (min-width: 801px) {
-  #method-flow .method-flow-card p {
-    display: block !important;
-    flex: 0 0 auto !important;
-    width: 100% !important;
-    max-width: 100% !important;
-    min-width: 0 !important;
-    text-align: center !important;
-    white-space: normal !important;
-    word-break: normal !important;
-    overflow-wrap: break-word !important;
-  }
-  #method-flow .method-flow-card {
-    display: flex !important;
-    flex-direction: column !important;
-    align-items: center !important;
-  }
-  #method-flow .method-flow-card .method-flow-action {
-    width: 100% !important;
-    margin-top: auto !important;
-  }
 }
 
 /* Machine cards: aligned bottoms with compact expandable descriptions. */
