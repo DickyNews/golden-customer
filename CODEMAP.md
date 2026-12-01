@@ -140,7 +140,7 @@ The former 32 body-level inline style blocks are now grouped into 10 external st
 | `05-viewport-edge-pulse.css` | NVIDIA viewport edge pulse |
 | `06-scroll-navigation.css` | Scroll navigation and edge guide refinements |
 | `07-subscription-dashboard.css` | Active subscription dashboard |
-| `08-payment-history-and-branding.css` | Payment methods, payment logo tiles, payment heading and job history |
+| `08-payment-history-and-branding.css` | Shared payment-branding and history styling retained in the stylesheet; payment-method and job-history page sections have been removed |
 | `09-dynamic-package-prices.css` | Dynamic USD package price presentation |
 | `10-upload-notes-and-ultimate-button.css` | Upload mode notes, mobile guide refinements and ULTIMATE button presentation |
 
@@ -156,3 +156,10 @@ These files are presentation-only. Their selectors, declarations, values, breakp
 - The remaining numbered UI assets are presentation/interaction helpers with their own DOM targets. They remain separate files and retain their current order.
 - The small anti-frame and canonical-redirect bootstrap scripts remain inline near the document start to preserve their early execution. JSON-LD is structured data, not executable application JavaScript.
 - No further core split or script reordering is justified by this audit. Do not split shared workflow functions by name alone; trace state, callers and initialization order first.
+
+
+## Customer sections removed
+
+- Section 08 (`#payment-options`, Metode Pembayaran) and Section 09 (`#job-history`, Riwayat Pemrosesan) were removed from the customer page at the user's request.
+- The core runtime safely tolerates the absent history container and does not render or fetch history when `#historyList` is not present. No upload, payment initiation, wallet, authentication, job processing, progress, download or refund API contract was changed.
+- TikTok Analytics remains the next section in the page flow. Payment initiation controls elsewhere in the customer workflow are not part of the removed informational payment-method panel and remain intact.
