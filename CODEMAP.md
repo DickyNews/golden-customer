@@ -74,12 +74,12 @@ Do not move all body styles into the head or append them to the global styleshee
 
 ## JavaScript organization
 
-The core customer runtime and the document-level scripts remain inline in `index.html`. Ten independent UI scripts have been moved to `assets/js/` and are still loaded at their original positions as classic, parser-blocking scripts. Their JavaScript bodies were verified byte-for-byte against the pre-extraction source. Script IDs and order are retained.
+The core customer runtime is now stored in `assets/js/00-core-customer-runtime.js` and loaded at its original position in `index.html` as a classic, parser-blocking script. Its 64,625-byte source body was moved unchanged; the runtime remains cohesive because its API, auth, wallet, upload, job lifecycle, progress, download and refund paths share state and call dependencies. Ten independent UI scripts are also stored in `assets/js/` and loaded at their original positions. All 11 external scripts retain their original relative order and blocking behavior.
 
 | Script / file | Responsibility |
 |---|---|
 | `GOLDEN_CUSTOMER_CANONICAL_REDIRECT` | Redirects the legacy GitHub Pages URL to the canonical public site |
-| Inline core customer runtime | Core customer web contract: API calls, authentication/session, upload, job lifecycle, wallet and download |
+| `assets/js/00-core-customer-runtime.js` | Core customer web contract: API calls, authentication/session, upload, job lifecycle, wallet and download |
 | `analytics-config.js` | Selects the analytics API origin |
 | `assets/js/01-nvidia-storm-loader.js` | Loading overlay UI (`DICKY_NVIDIA_STORM_LOADER_JS`) |
 | `assets/js/02-video-border-installer.js` | Visual control treatment (`DICKY_VIDEO_BORDER_INSTALLER`) |
@@ -124,7 +124,7 @@ Visual changes belong in CSS. DOM structure changes belong in HTML. Behavior cha
 - `index.html`: public page composition and runtime.
 - `assets/css/customer-head.css`: extracted head styles, source order retained.
 - Inline body styles: retained in their original positions for now.
-- JavaScript: retained in original order.
+- JavaScript: the core runtime and ten independent UI scripts are external assets, loaded in their original order as classic blocking scripts. Small document-level scripts and structured data remain inline.
 - No customer-facing text or design rules intentionally changed in this pass.
 
 ## Ordered body-level CSS modules
