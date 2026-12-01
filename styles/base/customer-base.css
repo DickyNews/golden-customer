@@ -1211,28 +1211,6 @@ a[href]:active,button:not(:disabled):active,[role="button"]:active,
  .dicky-spiral-border{animation:none!important}
 }
 
-/* VIDEO-MATCH BORDER — replace old button animations with one traveling edge */
-@property --dicky-video-border-angle { syntax:"<angle>"; inherits:false; initial-value:0deg; }
-@keyframes dickyVideoBorderTravel { from { --dicky-video-border-angle:0deg; } to { --dicky-video-border-angle:360deg; } }
-:where(button:not(:disabled),a[href],[role="button"]:not([aria-disabled="true"]),input[type="button"]:not(:disabled),input[type="submit"]:not(:disabled),input[type="reset"]:not(:disabled),.btn,.mode-btn,.pill,.hero-social,.nav-actions a,.footer-social-links a) {
-  animation:none!important;
-}
-:where(button:not(:disabled),a[href],[role="button"]:not([aria-disabled="true"]),input[type="button"]:not(:disabled),input[type="submit"]:not(:disabled),input[type="reset"]:not(:disabled),.btn,.mode-btn,.pill,.hero-social,.nav-actions a,.footer-social-links a)::before,
-:where(button:not(:disabled),a[href],[role="button"]:not([aria-disabled="true"]),input[type="button"]:not(:disabled),input[type="submit"]:not(:disabled),input[type="reset"]:not(:disabled),.btn,.mode-btn,.pill,.hero-social,.nav-actions a,.footer-social-links a)::after { animation:none!important; }
-.dicky-video-border {
-  position:absolute!important;inset:0!important;display:block!important;box-sizing:border-box!important;
-  padding:1.5px!important;border:0!important;border-radius:inherit!important;
-  background:conic-gradient(from var(--dicky-video-border-angle),
-    transparent 0deg 325deg,#00f6ff 326deg 350deg,#eaffff 351deg 355deg,#00f6ff 356deg 360deg)!important;
-  -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0)!important;
-  -webkit-mask-composite:xor!important;
-  mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0)!important;
-  mask-composite:exclude!important;
-  pointer-events:none!important;z-index:40!important;opacity:1!important;
-  animation:dickyVideoBorderTravel 4.8s linear infinite!important;
-  contain:strict!important;
-}
-@media(prefers-reduced-motion:reduce){.dicky-video-border{animation:none!important}}
 
 
 /* Scroll motion disabled; keep the independent neon button border animation. */
