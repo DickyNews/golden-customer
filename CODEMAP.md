@@ -30,6 +30,18 @@ The primary page sections appear in this order:
 
 The page loader is outside the main content wrapper. The modal is global UI after the main page content.
 
+### Structural notes from the HTML audit
+
+- The processing notice (`.method-flow-attention`) is a standalone content block under the main content wrapper, not a `<section>` element. Keep this distinction unless a deliberate semantic/layout change is requested.
+- The page currently has 10 numbered section regions, plus the standalone processing notice and global runtime UI.
+- Section 5 (`#uploadSection`) contains the upload controls, engine selection, free-inject area, wallet/payment summary and claim-key UI. These are intentionally co-located in the customer workflow; do not split or reorder them without tracing the core runtime dependencies.
+- Section 6 (`#subscriptionPanel`) owns customer account and subscription status. Section 7 (`#vip-packages`) is the public package catalog. Section 8 (`#payment-options`) is payment presentation; Section 9 (`#job-history`) is initially hidden and shown by runtime state.
+- Section 10 (`#tiktok-analytics`) owns the analytics checker and its result fields.
+- The audit found 111 statically declared DOM IDs and no duplicate IDs. There are no inline HTML event-handler attributes in the current document.
+- Three IDs that appear in runtime lookups (`goToSubscription`, `freeTopupLink`, `downloadResult`) are created dynamically by the core runtime when needed. They are not missing static markup and must not be added as duplicate permanent elements.
+- The document has no static `<form>` elements; customer actions are wired through the existing runtime and controls. Do not introduce form wrappers without reviewing submit behavior and event handling.
+
+
 ## CSS organization
 
 ### `assets/css/customer-head.css` and `assets/css/modules/`
