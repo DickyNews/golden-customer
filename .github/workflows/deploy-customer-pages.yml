@@ -31,7 +31,7 @@ jobs:
       - name: Prepare static site and Pages Functions
         run: |
           set -eu
-          mkdir -p dist/functions dist/analytics-worker dist/assets/css
+          mkdir -p dist/functions dist/analytics-worker dist/assets
           cp index.html dist/
           cp -R assets/css/. dist/assets/css/
           cp _headers dist/

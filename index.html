@@ -155,16 +155,7 @@
  <div class="storm-content"><div class="storm-mark" aria-hidden="true">ϟ</div><div class="storm-brand">DICKY NEWS <span>ULTIMATE ENGINE</span></div><div class="storm-caption">RTX ULTIMATE</div><div class="storm-track"><div class="storm-progress"></div></div><div class="storm-status">WELCOME TO OUR EXTREME ULTIMATE</div></div>
 </div>
 <!-- RUNTIME UI: page loading overlay -->
-<script id="DICKY_NVIDIA_STORM_LOADER_JS">
-(function(){
- const loader=document.getElementById('nvidiaStormLoader');if(!loader)return;
- let finished=false;
- const started=Date.now();
- function dismiss(){if(finished)return;finished=true;const wait=Math.max(0,1050-(Date.now()-started));setTimeout(()=>{loader.classList.add('is-done');setTimeout(()=>loader.remove(),500)},wait)}
- window.addEventListener('load',dismiss,{once:true});
- setTimeout(dismiss,1800);setTimeout(()=>{loader.classList.add("is-done");setTimeout(()=>loader.remove(),500)},5000);
-})();
-</script>
+<script id="DICKY_NVIDIA_STORM_LOADER_JS" src="/assets/js/01-nvidia-storm-loader.js"></script>
 
 
 <!--
@@ -1275,111 +1266,13 @@ if(checkerUrl)checkerUrl.addEventListener('keydown',event=>{if(event.key==='Ente
 
 
 <!-- RUNTIME UI: interactive control styling -->
-<script id="DICKY_VIDEO_BORDER_INSTALLER">
-(function(){
-  const selector='button:not(:disabled),a[href],[role="button"]:not([aria-disabled="true"]),input[type="button"]:not(:disabled),input[type="submit"]:not(:disabled),input[type="reset"]:not(:disabled)';
-  function install(){
-    document.querySelectorAll(selector).forEach(el=>{
-      if(el instanceof HTMLInputElement) return;
-      if(el.querySelector(':scope > .dicky-video-border')) return;
-      const st=getComputedStyle(el);
-      if(st.position==='static') el.style.setProperty('position','relative','important');
-      if(st.overflow==='visible') el.style.setProperty('overflow','hidden','important');
-      const ring=document.createElement('span');
-      ring.className='dicky-video-border';
-      ring.setAttribute('aria-hidden','true');
-      el.appendChild(ring);
-    });
-  }
-  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',install,{once:true});
-  else install();
-})();
-</script>
+<script id="DICKY_VIDEO_BORDER_INSTALLER" src="/assets/js/02-video-border-installer.js"></script>
 
 <!-- CUSTOMER ACCOUNT UI: subscription and wallet presentation -->
-<script id="GOLDEN_SUBSCRIPTION_CUSTOMER_UI_V1">
-(function(){
- const API=window.GOLDEN_PLATFORM.apiBase;
- const walletTitle=document.getElementById('accountPanelTitle');if(walletTitle)walletTitle.textContent=localStorage.getItem('golden_customer_session_token')?'Detail Paket Aktif':'Akun';
- const plansEl=document.getElementById('customerSubscriptionPlans');
- if(!plansEl)return;
- const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
- const money=n=>'Rp'+Number(n||0).toLocaleString('id-ID');
- async function load(){
-  try{
-   const r=await fetch(API+'/public/subscription/plans',{cache:'no-store'});
-   if(!r.ok)throw new Error('HTTP '+r.status);
-   const d=await r.json(),plans=Array.isArray(d.plans)?d.plans:[];
-   plansEl.innerHTML=plans.map(p=>{
-    const quota=Number(p.process_quota||0), size=Number(p.max_file_size_mb||0), days=Number(p.duration_days||0);
-    const sizeText=size>=1024?(size/1024).toLocaleString('id-ID',{maximumFractionDigits:2})+' GB':size+' MB';
-    const price=money(p.price_idr);
-    const message='Halo, saya ingin berlangganan paket '+p.name+' Golden HD. Harga: '+price+'. Kuota: '+quota+' token/video. Maksimal ukuran file: '+sizeText+'/video. Masa aktif: '+days+' hari. Mohon informasi pembayaran dan aktivasi.';
-    return '<article style="padding:16px;border:1px solid rgba(255,255,255,.16);border-radius:15px;background:rgba(255,255,255,.035);display:flex;flex-direction:column;gap:8px"><b>'+esc(p.name)+'</b><div class="dn-package-price-wrap"><strong style="font-size:22px;color:#62f3ff">'+price+'</strong><small class="dn-usd-price" data-idr="'+Number(p.price_idr||0)+'">Menghitung USD…</small></div><span>'+quota.toLocaleString('id-ID')+' Token Video</span><span>Maksimal '+quota.toLocaleString('id-ID')+' video diproses</span><span>Maks. '+esc(sizeText)+'/video</span><span>'+days+' hari</span><div style="margin-top:5px;padding-top:9px;border-top:1px solid rgba(255,255,255,.14);display:grid;gap:6px;font-size:12px;line-height:1.35"><b style="font-size:11px;letter-spacing:.5px">FITUR PAKET</b>'+(Array.isArray(p.features)&&p.features.length?p.features:['1080P 60 FPS','2K 60 FPS','4K 60 FPS','Ultra HDR with Dolby Vision']).filter(f=>!/(120 FPS processing follows|All frame rates follow)/i.test(typeof f==='string'?f:String(f&&typeof f==='object'?(f.label||f.name||''):''))).map(f=>'<span>✓　'+esc(typeof f==='string'?f:(f.label||f.name||''))+'</span>').join('')+'</div><a href="https://wa.me/6289616438173?text='+encodeURIComponent(message)+'" target="_blank" rel="noopener noreferrer" style="margin-top:6px;text-align:center;text-decoration:none;padding:10px;border-radius:10px;background:#62f3ff;color:#061014;font-weight:800">Pilih Paket</a></article>';
-   }).join('')||'<p>Belum ada paket aktif.</p>';
-   const badge=document.getElementById('subscriptionStatusBadge');badge.textContent='PAKET TERSINKRON';badge.className='badge ok';
-  }catch(e){document.getElementById('subscriptionStatusBadge').textContent='API TIDAK TERSEDIA';plansEl.innerHTML='<p>Daftar paket belum dapat dimuat. Coba segarkan halaman.</p>'}
- }
-async function loadSubscriptionUsage(token){
- const box=document.getElementById('dnSubscriptionUsage');if(!box)return;
- const cacheKey='dn_subscription_usage_v1';
- try{
-  const cached=window.__dnUsageCache;
-  let totals=cached&&cached.token===token&&Date.now()-cached.at<60000?cached.data:null;
-  if(!totals){
-   let offset=0,scanned=0,completed=0,input=0,output=0,partial=false;
-   while(scanned<5000){
-    const r=await fetch(window.GOLDEN_PLATFORM.apiBase+window.GOLDEN_PLATFORM.endpoints.upload+'?limit=100&offset='+offset,{credentials:'include',cache:'no-store',headers:{Authorization:'Bearer '+token}});
-    if(!r.ok)throw new Error('HTTP '+r.status);
-    const payload=await r.json();
-    const rows=Array.isArray(payload)?payload:(Array.isArray(payload.jobs)?payload.jobs:[]);
-    for(const job of rows){
-     const status=String(job.status||'').toLowerCase();
-     if(['completed','complete','done'].includes(status)){
-      completed++;input+=Number(job.input_size_bytes)||0;output+=Number(job.output_size_bytes)||0;
-     }
-    }
-    scanned+=rows.length;offset+=rows.length;
-    if(rows.length<100)break;
-   }
-   if(scanned>=5000)partial=true;
-   totals={completed,input,output,total:input+output,partial};
-   window.__dnUsageCache={at:Date.now(),token,data:totals};
-  }
-  const fmt=n=>{n=Math.max(0,Number(n)||0);if(n>=1024**3)return (n/1024**3).toLocaleString('id-ID',{maximumFractionDigits:2})+' GB';if(n>=1024**2)return (n/1024**2).toLocaleString('id-ID',{maximumFractionDigits:1})+' MB';if(n>=1024)return (n/1024).toLocaleString('id-ID',{maximumFractionDigits:1})+' KB';return n.toLocaleString('id-ID')+' B';};
-  box.innerHTML='<div class="dn-usage-title">TOTAL DATA USAGE</div><div class="dn-usage-total">'+fmt(totals.total)+'</div><div class="dn-usage-breakdown"><span>Input video <b>'+fmt(totals.input)+'</b></span><span>Output hasil <b>'+fmt(totals.output)+'</b></span><span>Job selesai <b>'+totals.completed.toLocaleString('id-ID')+'</b></span></div>'+(totals.partial?'<small class="dn-usage-note">Ringkasan dibatasi 5.000 riwayat terbaru.</small>':'<small class="dn-usage-note">Akumulasi seluruh riwayat job selesai yang tersedia.</small>');
- }catch(e){box.innerHTML='<div class="dn-usage-title">TOTAL DATA USAGE</div><div class="dn-usage-total">Belum tersedia</div><small class="dn-usage-note">Data penggunaan belum dapat dimuat. Informasi paket dan kuota tetap aktif.</small>';}
-}
- async function loadCurrent(){
-  const el=document.getElementById('customerSubscriptionCurrent');
-  const token=localStorage.getItem('golden_customer_session_token');
-  if(!token){el.textContent='Login untuk melihat status paket dan sisa kuota akun Anda.';const summary=document.getElementById('priceSummary');if(summary){summary.textContent='Belum login';summary.dataset.activePlan='';}return}
-  try{
-   const r=await fetch(API+'/customer/subscription',{credentials:'include',cache:'no-store',headers:{Authorization:'Bearer '+token}});
-   if(!r.ok){el.textContent='Status langganan belum tersedia untuk sesi ini.';return}
-   const d=await r.json(),s=d.subscription;
-   if(!s){el.innerHTML='<div class="active-plan-empty">Belum ada paket langganan aktif pada akun ini.</div>';const summary=document.getElementById('priceSummary');if(summary){summary.textContent='Belum ada paket';summary.dataset.activePlan='';}return}
-   if(typeof maxFileSizeBytes!=='undefined')maxFileSizeBytes=Math.min(maxFileSizeBytes,Number(s.max_file_size_bytes)||maxFileSizeBytes);
-   const expDate=new Date(s.expires_at),startDate=new Date(s.starts_at),now=new Date();
-   const exp=Number.isNaN(expDate.getTime())?'—':expDate.toLocaleString('id-ID',{dateStyle:'medium',timeStyle:'short',timeZone:'Asia/Jakarta'})+' WIB';
-   const starts=Number.isNaN(startDate.getTime())?'—':startDate.toLocaleDateString('id-ID',{dateStyle:'medium'});
-   const remainingDays=Number.isNaN(expDate.getTime())?null:Math.max(0,Math.ceil((expDate-now)/86400000));
-   const quota=Number(s.process_quota)||0,used=Number(s.processes_used)||0,left=Number(s.processes_remaining??Math.max(0,quota-used))||0;
-   const quotaPct=quota>0?Math.min(100,Math.max(0,used/quota*100)):0;
-   const maxMb=Number(s.max_file_size_mb)||0;
-   const sizeLabel=maxMb>=1024?(maxMb/1024).toLocaleString('id-ID',{maximumFractionDigits:2})+' GB':maxMb.toLocaleString('id-ID',{maximumFractionDigits:0})+' MB';
-   const planLabel=String(s.plan_name||s.plan_code||'Paket Langganan');const summary=document.getElementById('priceSummary');if(summary){summary.textContent=planLabel;summary.dataset.activePlan='true';summary.title='Paket layanan aktif: '+planLabel;}
-   el.innerHTML='<div class="dn-active-plan"><div class="dn-plan-head"><div><span class="dn-plan-kicker">PAKET AKTIF</span><h3>'+esc(planLabel)+'</h3><span class="dn-plan-status"><i></i> AKTIF</span></div><div class="dn-plan-days"><b>'+(remainingDays===null?'—':remainingDays)+'</b><small>HARI TERSISA</small></div></div><div class="dn-plan-username"><small>USERNAME CUSTOMER</small><b>'+esc(customerUsername||'—')+'</b></div><div class="dn-plan-grid"><div class="dn-plan-metric"><small>MULAI AKTIF</small><b>'+esc(starts)+'</b></div><div class="dn-plan-metric"><small>KEDALUWARSA</small><b>'+esc(exp)+'</b></div><div class="dn-plan-metric"><small>BATAS PER VIDEO</small><b>'+esc(sizeLabel)+'</b></div><div class="dn-plan-metric"><small>STATUS PAKET</small><b>Terhubung</b></div></div><div class="dn-quota"><div class="dn-quota-head"><span>KUOTA PEMROSESAN</span><b>'+used.toLocaleString('id-ID')+' / '+quota.toLocaleString('id-ID')+'</b></div><div class="dn-quota-track"><i style="width:'+quotaPct.toFixed(1)+'%"></i></div><div class="dn-quota-foot"><span>'+left.toLocaleString('id-ID')+' pemrosesan tersisa</span><span>'+quotaPct.toFixed(1)+'% digunakan</span></div></div><div class="dn-usage" id="dnSubscriptionUsage"><div class="dn-usage-title">TOTAL DATA USAGE</div><div class="dn-usage-total">Menghitung penggunaan data…</div></div></div>';
-   loadSubscriptionUsage(token);
-  }catch(e){el.textContent='Tidak dapat memuat status langganan saat ini.'}
- }
- window.goldenRefreshSubscription=loadCurrent;
- load();loadCurrent();
-})();
-</script>
+<script id="GOLDEN_SUBSCRIPTION_CUSTOMER_UI_V1" src="/assets/js/03-subscription-customer-ui.js"></script>
 <!-- INTERACTION: expandable notice and analytics panel -->
-<script id="ATTENTION_TOGGLE_SCRIPT">document.addEventListener('click',function(e){const btn=e.target.closest('.attention-toggle');if(!btn)return;const extra=document.getElementById('attentionExtra');if(!extra)return;const opening=extra.hidden;extra.hidden=!opening;btn.setAttribute('aria-expanded',String(opening));btn.innerHTML=opening?'Lebih sedikit <span aria-hidden="true">⌃</span>':'Selengkapnya <span aria-hidden="true">⌄</span>';});</script>
-<script id="ANALYTICS_COLLAPSE_SCRIPT">(()=>{const btn=document.getElementById("analyticsToggle");const panel=document.getElementById("analyticsExpandable");if(!btn||!panel)return;btn.addEventListener("click",()=>{const open=panel.hidden;panel.hidden=!open;btn.setAttribute("aria-expanded",String(open));btn.innerHTML=open?'Lebih sedikit <span aria-hidden="true">⌃</span>':'Selengkapnya <span aria-hidden="true">⌄</span>';if(open)panel.scrollIntoView({behavior:"smooth",block:"nearest"});});})();</script>
+<script id="ATTENTION_TOGGLE_SCRIPT" src="/assets/js/04-attention-toggle.js"></script>
+<script id="ANALYTICS_COLLAPSE_SCRIPT" src="/assets/js/05-analytics-collapse.js"></script>
 
 
 
@@ -1401,35 +1294,7 @@ async function loadSubscriptionUsage(token){
 
 
 <!-- VIP UI: synchronize package presentation with public plan data -->
-<script id="GOLDEN_VIP_PUBLIC_SYNC_V1">
-(async function(){
- const grid=document.querySelector('#vip-packages .vip-tier-grid');
- if(!grid)return;
- const api=(window.GOLDEN_PLATFORM&&window.GOLDEN_PLATFORM.apiBase)||'https://api.dickynews.com';
- const tiers=['premium','maximum','ultimate'];
- const fmt=n=>'Rp'+Number(n||0).toLocaleString('id-ID');
- const safe=s=>String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
- const featureItems=[
-  'Unlimited Token','Unlimited Upload','1080P 60 FPS — Active','2K 60 FPS — Active',
-  '4K 60 FPS — Active','HDR dengan Dolby Vision — Support',
-
- ];
- try{
-  const r=await fetch(api+'/public/vip/plans',{cache:'no-store',headers:{Accept:'application/json'}});
-  if(!r.ok)throw new Error('HTTP '+r.status);
-  const d=await r.json(),plans=Array.isArray(d.plans)?d.plans:[];
-  if(!plans.length)return;
-  grid.innerHTML=plans.map((p,i)=>{
-   const tier=tiers[i]||tiers[tiers.length-1],rank=i+1;
-   const features=(Array.isArray(p.features)&&p.features.length?p.features:featureItems).filter(f=>!/(120 FPS processing follows|All frame rates follow)/i.test(typeof f==='string'?f:String(f&&typeof f==='object'?(f.label||f.name||''):''))).map(f=>{if(typeof f==='string'&&/dolby vision/i.test(f))return 'HDR dengan Dolby Vision — Support';if(f&&typeof f==='object'&&/dolby vision/i.test(String(f.label||f.name||'')))return {...f,label:'HDR dengan Dolby Vision — Support'};return f;});
-   const size=Number(p.max_file_size_mb||0),sizeText=size>=1024?(size/1024).toLocaleString('id-ID',{maximumFractionDigits:2})+' GB':size+' MB';
-   const msg='Halo, saya ingin berlangganan Golden VIP '+p.name+' '+fmt(p.price_idr)+' selama '+p.duration_days+' hari.';
-   const li=(icon,label,extra='')=>'<li class="'+extra+'"><span class="vip-feature-icon">'+icon+'</span><span>'+safe(label)+'</span></li>';
-   return '<article class="vip-tier '+tier+'"><div class="vip-tier-top"><div class="vip-tier-icon" aria-hidden="true">♛</div><div><h3 class="vip-tier-name">VIP '+safe(p.name).toUpperCase()+'</h3><div class="vip-tier-label">Unlimited Token Video</div></div><span class="vip-tier-rank">VIP '+rank+'</span></div><p class="vip-tier-price">'+fmt(p.price_idr)+'</p><small class="dn-usd-price dn-vip-usd" data-idr="'+Number(p.price_idr||0)+'">Menghitung USD…</small><p class="vip-tier-desc">Masa aktif '+Number(p.duration_days)+' hari</p><ul class="vip-tier-features">'+li('∞','Unlimited Token')+li('▶','Unlimited Upload')+li('▣','Maks. '+safe(sizeText)+'/video')+li('◷','Masa aktif '+Number(p.duration_days)+' hari')+'<li class="vip-feature-heading" style="list-style:none"><span>Video Features</span></li>'+features.map(f=>li('✓',typeof f==='string'?f:(f.label||f.name||''),'vip-feature-extra')).join('')+'</ul><a class="vip-tier-cta" href="https://wa.me/6289616438173?text='+encodeURIComponent(msg)+'" target="_blank" rel="noopener noreferrer">♛ Pilih VIP '+safe(p.name)+' <span aria-hidden="true">›</span></a></article>';
-  }).join('');
- }catch(e){console.warn('VIP public sync gagal; mempertahankan kartu VIP bawaan.',e)}
-})();
-</script>
+<script id="GOLDEN_VIP_PUBLIC_SYNC_V1" src="/assets/js/06-vip-public-sync.js"></script>
 
 
 
@@ -1798,69 +1663,7 @@ html body .app .grid>.card.upload > #drop .upload-destination-rules strong {
 }
 </style>
 <!-- VISUAL NAVIGATION: scroll progress indicator -->
-<script id="DICKY-RTX-SCROLL-CHROME-JS">
-(function(){
-  var existing=document.getElementById('dnScrollProgress');
-  if(existing){
-    var oldFill=document.getElementById('dnScrollProgressFill');
-    if(oldFill)oldFill.style.width='100%';
-    existing.remove();
-  }
-  var bar=document.createElement('div');
-  bar.id='dnScrollProgress';
-  bar.setAttribute('aria-hidden','true');
-  var fill=document.createElement('span');
-  fill.id='dnScrollProgressFill';
-  bar.appendChild(fill);
-  (document.body||document.documentElement).appendChild(bar);
-
-  var queued=false;
-  function getScrollMetrics(){
-    var root=document.scrollingElement||document.documentElement;
-    var body=document.body;
-    var totalHeight=Math.max(
-      root?root.scrollHeight:0,
-      document.documentElement?document.documentElement.scrollHeight:0,
-      body?body.scrollHeight:0
-    );
-    var viewportHeight=window.innerHeight||document.documentElement.clientHeight||1;
-    var maxScroll=Math.max(0,totalHeight-viewportHeight);
-    var y=window.scrollY;
-    if(typeof y!=='number'||!isFinite(y))y=root?root.scrollTop:0;
-    y=Math.max(0,Math.min(maxScroll,y||0));
-    return {y:y,max:maxScroll};
-  }
-  function update(){
-    queued=false;
-    var m=getScrollMetrics();
-    var ratio=m.max>0?m.y/m.max:0;
-    ratio=Math.max(0,Math.min(1,ratio));
-    fill.style.transform='scaleX('+ratio.toFixed(5)+')';
-    fill.setAttribute('data-progress',String(Math.round(ratio*100)));
-  }
-  function schedule(){
-    if(queued)return;
-    queued=true;
-    window.requestAnimationFrame(update);
-  }
-  window.addEventListener('scroll',schedule,{passive:true});
-  window.addEventListener('resize',schedule,{passive:true});
-  window.addEventListener('orientationchange',schedule,{passive:true});
-  window.addEventListener('load',schedule,{once:true});
-  if(window.visualViewport){
-    window.visualViewport.addEventListener('resize',schedule,{passive:true});
-  }
-  if('ResizeObserver'in window){
-    var observer=new ResizeObserver(schedule);
-    observer.observe(document.documentElement);
-    if(document.body)observer.observe(document.body);
-  }
-  if(document.fonts&&document.fonts.ready){
-    document.fonts.ready.then(schedule).catch(function(){});
-  }
-  schedule();
-})();
-</script>
+<script id="DICKY-RTX-SCROLL-CHROME-JS" src="/assets/js/07-scroll-progress.js"></script>
 <style id="nvidia-edge-pulse-style">
 /* Keep only the crisp NVIDIA-green pulse line at each viewport edge; remove the wide haze. */
 #nvidiaStormLoader .storm-bolt{display:none!important;animation:none!important;opacity:0!important}
@@ -1911,95 +1714,10 @@ html body .app .grid>.card.upload > #drop .upload-destination-rules strong {
 }
 </style>
 <!-- VISUAL DECORATION: viewport edge accents -->
-<script id="nvidia-edge-pulse-script">
-(function(){
-  function ensureEdge(side){
-    var id='dnNvidiaEdgePulse'+side;
-    var edge=document.getElementById(id);
-    if(!edge){
-      edge=document.createElement('div');
-      edge.id=id;
-      edge.className='dn-nvidia-edge-pulse';
-      edge.setAttribute('aria-hidden','true');
-      (document.body||document.documentElement).appendChild(edge);
-    }else{
-      edge.classList.add('dn-nvidia-edge-pulse');
-      edge.setAttribute('aria-hidden','true');
-      if(edge.parentNode!==(document.body||document.documentElement)){
-        (document.body||document.documentElement).appendChild(edge);
-      }
-    }
-  }
-  ensureEdge('Left');
-  ensureEdge('Right');
-})();
-</script>
+<script id="nvidia-edge-pulse-script" src="/assets/js/08-nvidia-edge-pulse.js"></script>
 
 <!-- NAVIGATION: section-aware scroll navigation -->
-<script id="DICKY_GOLDEN_SCROLL_NAV_V1">
-(function(){
- if(window.__dickyGoldenScrollNav)return;
- window.__dickyGoldenScrollNav=true;
- const items=[
-  {id:'method-flow',label:'ALUR'},
-  {id:'bitrate-ideal',label:'BITRATE'},
-  {id:'uploadSection',label:'UPLOAD'},
-  {id:'subscriptionPanel',label:'PAKET'},
-  {id:'vip-packages',label:'VIP'},
-  {id:'payment-options',label:'PEMBAYARAN'},
-  {id:'tiktok-analytics',label:'ANALITIK'}
- ].filter(x=>document.getElementById(x.id));
- if(!items.length)return;
- const progress=document.createElement('div');
- progress.className='golden-scroll-progress';progress.setAttribute('aria-hidden','true');
- progress.innerHTML='<i></i>';
- const left=document.createElement('aside');
- left.className='golden-scroll-left';left.setAttribute('aria-live','polite');
- left.innerHTML='<span class="golden-scroll-kicker">SCROLL PROGRESS</span><strong class="golden-scroll-section">INTRODUCTION</strong><span class="golden-scroll-percent">0% · 0 / '+items.length+'</span>';
- const rail=document.createElement('nav');
- rail.className='golden-scroll-rail';rail.setAttribute('aria-label','Posisi bagian halaman');
- rail.innerHTML=items.map((x,i)=>'<a class="golden-scroll-dot" href="#'+x.id+'" data-scroll-target="'+x.id+'" aria-label="'+x.label+'" title="'+x.label+'"></a>').join('');
- document.body.append(progress,left,rail);
- const bar=progress.querySelector('i'),sectionText=left.querySelector('.golden-scroll-section'),percentText=left.querySelector('.golden-scroll-percent');
- const dots=[...rail.querySelectorAll('[data-scroll-target]')];
- let active=0,scheduled=false;
- function activate(index){
-  active=Math.max(0,Math.min(items.length-1,index));
-  const label=items[active].label;
-  sectionText.textContent=label;
-  dots.forEach(a=>a.classList.toggle('is-active',a.dataset.scrollTarget===items[active].id));
- }
- function update(){
-  scheduled=false;
-  const doc=document.documentElement,scrollable=Math.max(1,doc.scrollHeight-window.innerHeight);
-  const pct=Math.max(0,Math.min(100,window.scrollY/scrollable*100));
-  bar.style.width=pct.toFixed(2)+'%';
-  percentText.textContent=Math.round(pct)+'% · '+(active+1)+' / '+items.length;
-  const y=window.innerHeight*.34;
-  let next=0;
-  items.forEach((item,i)=>{const el=document.getElementById(item.id);if(el&&el.getBoundingClientRect().top<=y)next=i});
-  activate(next);
-  const show=window.scrollY>220;
-  left.classList.toggle('is-visible',window.scrollY>180);
-  rail.classList.toggle('is-visible',window.scrollY>280);
- }
- function schedule(){if(scheduled)return;scheduled=true;requestAnimationFrame(update)}
- function goTo(event){
-  const link=event.target.closest('[data-scroll-target]');
-  if(!link)return;
-  const target=document.getElementById(link.dataset.scrollTarget);
-  if(!target)return;
-  event.preventDefault();
-  target.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
-  history.replaceState(null,'','#'+link.dataset.scrollTarget);
- }
- rail.addEventListener('click',goTo);
- window.addEventListener('scroll',schedule,{passive:true});
- window.addEventListener('resize',schedule,{passive:true});
- window.addEventListener('load',schedule,{once:true});
- update();
-})();
-</script>
+<script id="DICKY_GOLDEN_SCROLL_NAV_V1" src="/assets/js/09-section-scroll-navigation.js"></script>
 
 <style id="DN_NVIDIA_NAV_REFINEMENT_V2">
 /* Restrained NVIDIA-inspired navigation: matte graphite, one green active cue, no neon glass buttons. */
@@ -2272,52 +1990,7 @@ body{position:relative!important;min-height:100%!important}
 @media(max-width:480px){.dn-usd-price{font-size:10px}}
 </style>
 <!-- DISPLAY UTILITY: dynamic USD price labels -->
-<script id="DN_DYNAMIC_USD_PACKAGE_PRICES_V1">
-(function(){
- const FALLBACK_IDR_PER_USD=18128; // BI reference mid-rate, 30 Oct 2026; used only if live rate is unavailable.
- let idrPerUsd=FALLBACK_IDR_PER_USD;
- const moneyUSD=n=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',minimumFractionDigits:2,maximumFractionDigits:2}).format(n);
- function render(root){
-  (root||document).querySelectorAll('.dn-usd-price[data-idr]').forEach(el=>{
-   const idr=Number(el.getAttribute('data-idr'));
-   if(!Number.isFinite(idr)||idr<0)return;
-   const value=moneyUSD(idr/idrPerUsd);
-   const stamp=String(idrPerUsd);
-   if(el.dataset.rate===stamp&&el.textContent===('≈ '+value+' USD'))return;
-   el.textContent='≈ '+value+' USD';
-   el.dataset.rate=stamp;
-   el.title='Estimasi konversi; kurs referensi 1 USD = Rp'+Math.round(idrPerUsd).toLocaleString('id-ID');
-  });
- }
- async function refreshRate(){
-  try{
-   const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),2500);
-   const response=await fetch('https://open.er-api.com/v6/latest/IDR',{cache:'no-store',signal:controller.signal});
-   clearTimeout(timer);
-   if(!response.ok)throw new Error('Kurs API HTTP '+response.status);
-   const data=await response.json(),usd=Number(data&&data.rates&&data.rates.USD);
-   if(data.result!=='success'||!Number.isFinite(usd)||usd<=0)throw new Error('Kurs USD tidak valid');
-   idrPerUsd=1/usd;
-  }catch(error){console.warn('Kurs USD memakai referensi cadangan:',error)}
-  render(document);
- }
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>render(document),{once:true});
- else render(document);
- const observer=new MutationObserver(records=>{
-  for(const record of records){
-   if(record.type==='childList'){
-    record.addedNodes.forEach(node=>{
-     if(node.nodeType!==1)return;
-     if(node.matches&&node.matches('.dn-usd-price[data-idr]'))render(node.parentNode||document);
-     else if(node.querySelectorAll)render(node);
-    });
-   }else if(record.type==='attributes')render(record.target.parentNode||document);
-  }
- });
- observer.observe(document.documentElement,{childList:true,subtree:true});
- refreshRate();
-})();
-</script>
+<script id="DN_DYNAMIC_USD_PACKAGE_PRICES_V1" src="/assets/js/10-dynamic-usd-package-prices.js"></script>
 
 <style id="DN_UPLOAD_MODE_REQUIREMENT_NOTES_V1">
 .upload-destination-option .upload-mode-note{
