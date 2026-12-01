@@ -7,7 +7,7 @@
 #subscriptionPanel{margin:22px 0 24px!important;padding:18px!important;max-width:100%;box-sizing:border-box}#subscriptionPanel>div:first-child{margin-bottom:12px}#customerSubscriptionPlans.subscription-plans-strip{display:flex!important;flex-flow:row nowrap!important;gap:12px!important;overflow-x:auto!important;overflow-y:hidden!important;padding:4px 2px 14px!important;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:rgba(98,243,255,.55) rgba(255,255,255,.07)}#customerSubscriptionPlans.subscription-plans-strip>article{flex:0 0 230px!important;width:230px!important;min-width:230px!important;max-width:230px!important;scroll-snap-align:start;box-sizing:border-box!important;min-height:190px}#customerSubscriptionPlans.subscription-plans-strip::-webkit-scrollbar{height:7px}#customerSubscriptionPlans.subscription-plans-strip::-webkit-scrollbar-track{background:rgba(255,255,255,.07);border-radius:8px}#customerSubscriptionPlans.subscription-plans-strip::-webkit-scrollbar-thumb{background:rgba(98,243,255,.55);border-radius:8px}#subscriptionPanel #customerSubscriptionNote{font-size:12px!important}@media(max-width:600px){#subscriptionPanel{padding:14px!important;margin:16px 0 20px!important}#customerSubscriptionPlans.subscription-plans-strip>article{flex-basis:205px!important;width:205px!important;min-width:205px!important;max-width:205px!important}}@media(max-width:600px){}@media(max-width:800px),(pointer:coarse){}@media(max-width:420px){}
 
 /* Original style block 07: MOBILE_ALIGNMENT_POLISH */
-@media(max-width:800px),(pointer:coarse){.app{overflow-x:hidden!important}.container,main>.container,main>.section,.app>main>.section,.hero,.hero-social,.method-flow-attention,#method-flow,.section,#payment-options{width:calc(100% - 32px)!important;max-width:720px!important;margin-left:auto!important;margin-right:auto!important;box-sizing:border-box!important}.hero,.hero-social{max-width:100%!important}.method-flow-attention{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:8px!important;padding:14px 15px!important}.method-flow-attention>strong{display:block!important;padding:0!important}.method-flow-attention .attention-copy{width:100%!important;min-width:0!important}.method-flow-attention .attention-summary,.method-flow-attention .attention-extra p{text-align:left!important;overflow-wrap:anywhere}.method-flow-attention .attention-toggle{margin-left:0!important}.method-flow-heading{text-align:center!important;width:100%!important}.method-flow-track{width:100%!important;max-width:100%!important;margin:0!important;padding:4px 2px 16px!important;gap:12px!important;box-sizing:border-box!important}.method-flow-card{flex:0 0 88%!important;width:88%!important;min-width:88%!important;max-width:88%!important;margin:0!important;padding:22px 16px!important;display:flex!important;flex-direction:column!important;align-items:center!important;text-align:center!important;box-sizing:border-box!important}.method-flow-card h3,.method-flow-card p{width:100%!important;max-width:100%!important;min-width:0!important;display:block!important;grid-column:auto!important;text-align:center!important;overflow-wrap:break-word!important;word-break:normal!important}.method-flow-card p{flex:1 1 auto!important;margin:0 auto!important}.method-flow-card .method-flow-action{width:100%!important;max-width:100%!important;margin:16px 0 0!important;box-sizing:border-box!important}.method-flow-card:not(:last-child)::after{right:-8px!important}.section{padding-left:0!important;padding-right:0!important}.section h2,.section-intro{text-align:center!important;margin-left:auto!important;margin-right:auto!important}.section-intro{width:100%!important}.hero p,.hero .hero-description{text-align:center!important;margin-left:auto!important;margin-right:auto!important}}@media(max-width:420px){.container,main>.container,main>.section,.app>main>.section,.hero,.hero-social,.section,#payment-options{width:calc(100% - 24px)!important}}
+@media(max-width:800px),(pointer:coarse){.app{overflow-x:hidden!important}.container,main>.container,main>.section,.app>main>.section,.hero,.hero-social,#method-flow,.section,#payment-options{width:calc(100% - 32px)!important;max-width:720px!important;margin-left:auto!important;margin-right:auto!important;box-sizing:border-box!important}.hero,.hero-social{max-width:100%!important}.section{padding-left:0!important;padding-right:0!important}.section h2,.section-intro{text-align:center!important;margin-left:auto!important;margin-right:auto!important}.section-intro{width:100%!important}.hero p,.hero .hero-description{text-align:center!important;margin-left:auto!important;margin-right:auto!important}}@media(max-width:420px){.container,main>.container,main>.section,.app>main>.section,.hero,.hero-social,.section,#payment-options{width:calc(100% - 24px)!important}}
 
 /* Original style block 08: FINAL_NO_COIN_ICON_AND_CLEAN_TYPE */
 #sdrPrice,.machine-card.inject-machine>.mode-btn small{font-size:0!important;text-shadow:none!important}#sdrPrice::after{content:"✓ USER VIP AKTIF";font-size:12px!important;font-weight:800!important;letter-spacing:.06em!important;color:#3f3510!important;text-shadow:none!important}.machine-card.inject-machine>.mode-btn small::after{content:"✓ USER VIP AKTIF";font-size:12px!important;font-weight:800!important;letter-spacing:.06em!important;color:#3f3510!important;text-shadow:none!important}.machine-card.inject-machine>.mode-btn small{color:transparent!important;text-shadow:none!important}.machine-card.inject-machine>.mode-btn small::after{display:inline-block}.machine-card.inject-machine>.mode-btn small svg,.machine-card.inject-machine>.mode-btn small img,.machine-card.inject-machine>.mode-btn small .coin-icon,.machine-card.inject-machine>.mode-btn small [class*=coin]{display:none!important}#sdrPrice::before,.machine-card.inject-machine>.mode-btn small::before{content:none!important;display:none!important}.machine-card>.mode-btn,.machine-card>.mode-btn small,.machine-card>.mode-btn span,.free-inject-btn,.section h2,.section-intro{text-shadow:none!important;-webkit-text-stroke:0!important;filter:none!important}.machine-card.inject-machine>.mode-btn{color:#171717!important;-webkit-text-fill-color:#171717!important}.machine-card.inject-machine>.mode-btn small::after{color:#403500!important;-webkit-text-fill-color:#403500!important}.free-inject-btn{text-shadow:none!important}
@@ -967,21 +967,6 @@ html,body,.app,.app>.container,.app main.container{background:#000!important;bac
     line-height: 1.3 !important;
     overflow-wrap: anywhere !important;
   }
-  .grid > .card.upload .machine-details {
-    width: 100% !important;
-    margin-top: 10px !important;
-  }
-  .grid > .card.upload .machine-details summary {
-    box-sizing: border-box !important;
-    width: 100% !important;
-    min-height: 42px !important;
-    display: flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    gap: 6px !important;
-    padding: 8px 5px !important;
-    text-align: center !important;
-  }
   .grid > .card.upload .upload-empty,
   .grid > .card.upload .drop,
   .grid > .card.upload .empty-state {
@@ -1105,32 +1090,6 @@ html,body,.app,.app>.container,.app main.container{background:#000!important;bac
     height: 21px !important;
     font-size: 13px !important;
   }
-  .grid > .card.upload .machine-details .machine-notes,
-  .grid > .card.upload .machine-details .machine-notes li,
-  .grid > .card.upload .machine-details .machine-notes li * {
-    color: #f5f1ff !important;
-  }
-  .grid > .card.upload .machine-details .machine-notes {
-    box-sizing: border-box !important;
-    padding-left: 18px !important;
-    margin: 12px 0 2px !important;
-    font-size: 12px !important;
-    line-height: 1.55 !important;
-    overflow-wrap: anywhere !important;
-  }
-  .grid > .card.upload .machine-details .machine-notes li {
-    padding-left: 2px !important;
-    margin-bottom: 8px !important;
-  }
-  .grid > .card.upload .machine-details .machine-notes li::marker {
-    color: #e9a1ff !important;
-  }
-  .grid > .card.upload .machine-details > summary {
-    color: #f5c5ff !important;
-    font-size: 12px !important;
-    line-height: 1.2 !important;
-    padding-inline: 4px !important;
-  }
 }
 @media (max-width: 390px) {
   
@@ -1183,89 +1142,16 @@ html,body,.app,.app>.container,.app main.container{background:#000!important;bac
 /* Original style block 31: PROCESSING_FLOW_COMPACT_DESKTOP */
 @media (min-width: 801px) {
   #method-flow { margin-bottom: 20px !important; }
-  #method-flow .method-flow-heading { margin-bottom: 10px !important; }
-  #method-flow .method-flow-track { align-items: start !important; gap: 12px !important; }
-  #method-flow .method-flow-card {
-    height: auto !important;
-    min-height: 0 !important;
-    padding: 16px 14px 14px !important;
-    gap: 8px !important;
-    align-self: start !important;
-  }
-  #method-flow .method-flow-card p {
-    flex: 0 0 auto !important;
-    min-height: 0 !important;
-    display: block !important;
-    margin: 0 !important;
-    line-height: 1.5 !important;
-  }
-  #method-flow .method-flow-card h3 { margin: 0 0 2px !important; }
-  #method-flow .method-flow-action {
-    min-height: 38px !important;
-    padding: 8px 10px !important;
-    margin-top: 4px !important;
-  }
-  #method-flow .method-flow-card .method-flow-action + .method-flow-action { margin-top: 4px !important; }
 }
 
 /* Original style block 32: PROCESSING_FLOW_EQUAL_HEIGHT_TIGHT_SPACING */
 @media (min-width: 801px) {
-  #method-flow .method-flow-track { align-items: stretch !important; gap: 12px !important; }
-  #method-flow .method-flow-card {
-    height: auto !important;
-    min-height: 0 !important;
-    align-self: stretch !important;
-    padding: 16px 14px !important;
-    gap: 8px !important;
-  }
-  #method-flow .method-flow-card p {
-    flex: 0 0 auto !important;
-    display: block !important;
-    min-height: 0 !important;
-    margin: 0 !important;
-    line-height: 1.45 !important;
-  }
-  
-  #method-flow .method-flow-action {
-    margin-top: auto !important;
-    min-height: 38px !important;
-    padding: 8px 10px !important;
-  }
   
 }
 
 /* Original style block 33: PROCESSING_FLOW_COMPACT_EQUAL_FINAL */
 @media (min-width: 801px) {
   #method-flow { margin-bottom: 16px !important; }
-  #method-flow .method-flow-heading { margin-bottom: 8px !important; }
-  #method-flow .method-flow-track { align-items: stretch !important; gap: 10px !important; }
-  #method-flow .method-flow-card {
-    height: auto !important;
-    min-height: 0 !important;
-    align-self: stretch !important;
-    padding: 12px 12px 11px !important;
-    gap: 6px !important;
-    justify-content: flex-start !important;
-  }
-  #method-flow .method-flow-num { width: 36px !important; height: 36px !important; font-size: 17px !important; }
-  #method-flow .method-flow-icon { line-height: 1 !important; }
-  #method-flow .method-flow-icon .ui-icon { width: 21px !important; height: 21px !important; }
-  #method-flow .method-flow-card h3 { margin: 0 0 1px !important; line-height: 1.25 !important; }
-  #method-flow .method-flow-card p {
-    flex: 0 0 auto !important;
-    display: block !important;
-    min-height: 0 !important;
-    margin: 0 !important;
-    line-height: 1.4 !important;
-  }
-  #method-flow .method-flow-action {
-    flex: 0 0 auto !important;
-    min-height: 34px !important;
-    padding: 7px 9px !important;
-    margin-top: 3px !important;
-    font-size: 11px !important;
-  }
-  #method-flow .method-flow-card .method-flow-action + .method-flow-action { margin-top: 3px !important; }
 }
 
 /* Original style block 34: TEXT_OVERFLOW_BORDER_FIX_V1 */
