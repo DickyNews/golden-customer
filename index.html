@@ -146,6 +146,16 @@
 
 
 
+  <link rel="preload" href="/assets/css/inline/01-customer-overlays.css" as="style">
+  <link rel="preload" href="/assets/css/inline/02-upload-density-and-guide.css" as="style">
+  <link rel="preload" href="/assets/css/inline/03-payment-panel-compact.css" as="style">
+  <link rel="preload" href="/assets/css/inline/04-scroll-progress.css" as="style">
+  <link rel="preload" href="/assets/css/inline/05-viewport-edge-pulse.css" as="style">
+  <link rel="preload" href="/assets/css/inline/06-scroll-navigation.css" as="style">
+  <link rel="preload" href="/assets/css/inline/07-subscription-dashboard.css" as="style">
+  <link rel="preload" href="/assets/css/inline/08-payment-history-and-branding.css" as="style">
+  <link rel="preload" href="/assets/css/inline/09-dynamic-package-prices.css" as="style">
+  <link rel="preload" href="/assets/css/inline/10-upload-notes-and-ultimate-button.css" as="style">
 </head>
 <body>
 
@@ -416,33 +426,9 @@
 <!-- GLOBAL UI: modal and live job-progress panel -->
 <div class="modal" id="modal"><div class="modal-box"><h3 id="modalTitle">Memproses...</h3><p class="mini" id="modalText">Menyiapkan proses...</p><div class="dn-progress-panel" id="dnProgressPanel" hidden role="status" aria-live="polite"><div class="dn-progress-top"><span id="dnProgressStage">UPLOAD VIDEO</span><span class="dn-progress-live"><i></i> LIVE</span></div><div class="dn-progress-track" id="dnProgressTrack"><i id="dnProgressBar"></i></div><div class="dn-progress-row"><strong id="dnProgressPercent">0%</strong><span id="dnProgressLabel">Menyiapkan koneksi</span></div><div class="dn-progress-transfer"><span id="dnProgressTransfer">0 B / 0 B</span><span id="dnProgressSpeed">Menunggu transfer</span></div><div class="dn-progress-file"><span class="dn-progress-file-icon">MP4</span><span class="dn-progress-file-copy"><b id="dnProgressFileName">Video</b><small id="dnProgressFileSize">Ukuran file —</small></span><span class="dn-progress-server" id="dnProgressServerStatus">SIAP</span></div><div class="dn-progress-stats"><div><small>WAKTU BERJALAN</small><b id="dnProgressElapsed">00:00</b></div><div><small>KECEPATAN</small><b id="dnProgressRate">—</b></div><div><small>ESTIMASI SISA</small><b id="dnProgressEta">—</b></div></div><div class="dn-progress-steps" aria-label="Tahapan proses"><span class="dn-progress-step active"><i>1</i> Upload</span><span class="dn-progress-step"><i>2</i> Server</span><span class="dn-progress-step"><i>3</i> Download</span></div><p class="dn-progress-hint" id="dnProgressHint">Koneksi sedang disiapkan.</p></div><button class="btn btn-secondary" style="margin-top:18px;width:100%" id="close">Tutup</button></div></div>
 
-<style id="DN_TELEGRAM_FREE_PANEL_V1">
-.dn-tg-free-panel{margin:14px auto 0;padding:14px;text-align:left;max-width:560px;border:1px solid rgba(118,185,0,.34);border-radius:14px;background:linear-gradient(145deg,rgba(13,20,9,.96),rgba(8,12,7,.98));}
-.dn-tg-free-head{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11px;letter-spacing:.07em;color:#e8f1df}
-.dn-tg-free-head span{color:#a5d65b;font-size:9px;font-weight:850}
-.dn-tg-free-panel p{margin:9px 0 12px;color:#aab69f;font-size:11px;line-height:1.5}
-.dn-tg-free-actions{display:flex;flex-wrap:wrap;gap:7px}
-.dn-tg-free-actions .btn{padding:9px 11px;font-size:10px;text-decoration:none}
-.dn-tg-free-actions #dnTgVerify{display:none}
-.dn-tg-quota{display:flex;justify-content:space-between;align-items:center;margin-top:12px;padding-top:10px;border-top:1px solid rgba(255,255,255,.08);font-size:9px;color:#9daa92;letter-spacing:.07em}
-.dn-tg-quota b{font-size:12px;color:#b7e56e;font-variant-numeric:tabular-nums}
-@media(max-width:600px){.dn-tg-free-actions{display:grid;grid-template-columns:1fr 1fr}.dn-tg-free-actions .btn{min-height:38px}}
-</style>
-<style id="DN_UNLIMITED_SUBSCRIPTION_POPUP_CENTER_V1">
-#modalText{text-align:center!important;white-space:pre-line!important}
-#goToSubscription{margin-left:auto!important;margin-right:auto!important}
-</style>
-<style id="DN_PACKAGE_SWIPE_LABELS_V1">
-.dn-package-swipe-label,#vip-packages .vip-scroll-hint{
- margin:8px 0 12px!important;
- color:#a6d65b!important;
- font-size:11px!important;
- font-weight:750!important;
- letter-spacing:.04em!important;
- text-align:center!important;
-}
-#vip-packages .vip-scroll-hint{margin:0 0 8px!important}
-</style>
+<link rel="stylesheet" href="/assets/css/inline/01-customer-overlays.css">
+
+
 <!-- RUNTIME CONFIG: analytics API origin -->
 <script src="./analytics-config.js"></script>
 <!-- CORE CUSTOMER RUNTIME: API, auth, upload, jobs, wallet and download contracts -->
@@ -1358,286 +1344,7 @@ if(checkerUrl)checkerUrl.addEventListener('keydown',event=>{if(event.key==='Ente
  .grid > .card.upload > .mode-title { margin-top: 5px !important; }
  .grid > .card.upload .free-inject-wrap { margin: 3px 0 6px !important; }
  .grid > .card.upload .machine-card > .mode-btn { flex-basis: 74px !important; min-height: 74px !important; }
- .grid > .card.upload > .drop { margin-top: 8px !important; padding: 10px 12px !important; }
-}
-</style>
-
-
-<style id="compact-density-fix-v2">
-/* Further reduce oversized vertical gaps shown in the latest mobile screenshot. */
-#claimBox { padding-bottom: 10px !important; }
-#claimBox .claim-row { gap: 6px !important; }
-#claimBox .claim-row input { margin: 0 !important; }
-#claimBox .claim-row #claimKey { margin-top: 0 !important; }
-#claimBox .claim-help { margin-top: 6px !important; line-height: 1.35 !important; }
-.grid > .card.upload > .card-head .pill { display: none !important; }
-.grid > .card.upload > .mode-title { margin-top: 2px !important; margin-bottom: 2px !important; }
-.grid > .card.upload .free-inject-wrap { margin: 0 0 3px !important; }
-.grid > .card.upload .free-inject-caption { margin: 3px 0 0 !important; }
-.grid > .card.upload .machine-columns { margin-top: -4px !important; gap: 4px !important; }
-.grid > .card.upload .machine-card { padding: 4px !important; }
-.grid > .card.upload .machine-card > .mode-btn { flex: 0 0 68px !important; min-height: 68px !important; }
-.grid > .card.upload .machine-details { margin-top: 4px !important; }
-.grid > .card.upload .machine-details > summary { min-height: 28px !important; padding: 3px 8px !important; }
-.grid > .card.upload > .drop { margin-top: 5px !important; padding: 7px 10px !important; }
-.grid > .card.upload > .drop .android-files-note,
-.grid > .card.upload > .drop .ios-files-note { margin-top: 4px !important; padding: 8px 10px !important; }
-@media (max-width: 700px) {
- #claimBox { padding-bottom: 8px !important; }
- .grid > .card.upload { padding-top: 10px !important; padding-bottom: 8px !important; }
- .grid > .card.upload .machine-card > .mode-btn { flex-basis: 64px !important; min-height: 64px !important; }
- .grid > .card.upload > .drop { margin-top: 4px !important; padding: 6px 8px !important; }
-}
-</style>
-
-
-<style id="compact-density-fix-v3">
-/* Final high-specificity override: remove the oversized HD Ultimate button height. */
-html body .app .grid>.card.upload .machine-columns>.machine-card.inject-machine>#sdrBtn,
-html body .app .grid>.card.upload .machine-columns>.machine-card.inject-machine>#sdrBtn:link,
-html body .app .grid>.card.upload .machine-columns>.machine-card.inject-machine>#sdrBtn:visited,
-html body .app .grid>.card.upload .machine-columns>.machine-card.inject-machine>#sdrBtn:hover,
-html body .app .grid>.card.upload .machine-columns>.machine-card.inject-machine>#sdrBtn:focus,
-html body .app .grid>.card.upload .machine-columns>.machine-card.inject-machine>#sdrBtn:active {
-  height:76px!important; min-height:76px!important; max-height:76px!important;
-  flex:0 0 76px!important; gap:5px!important; padding:8px 10px!important;
-  line-height:1.15!important; transform:none!important;
-}
-html body .app .grid>.card.upload .machine-columns>.machine-card.inject-machine>#sdrBtn small {
-  min-height:0!important; height:auto!important; margin:0!important; padding:0!important;
-  line-height:1.2!important; font-size:12px!important;
-}
-html body .app .grid>.card.upload .machine-columns>.machine-card.inject-machine>.machine-details {
-  margin-top:4px!important;
-}
-html body .app .grid>.card.upload .machine-columns>.machine-card.inject-machine>.machine-details>summary {
-  min-height:38px!important; padding:5px 10px!important;
-}
-</style>
-
-
-<style id="compact-android-iphone-notes-v1">
-/* Tighten Android/iPhone help cards inside the upload panel. */
-html body .app .grid>.card.upload > .drop .android-files-note,
-html body .app .grid>.card.upload > .drop .ios-files-note {
-  box-sizing:border-box!important;
-  width:100%!important;
-  max-width:100%!important;
-  margin:4px auto 0!important;
-  padding:7px 9px!important;
-  font-size:11px!important;
-  line-height:1.32!important;
-  border-radius:11px!important;
-}
-html body .app .grid>.card.upload > .drop .android-files-note + .ios-files-note {
-  margin-top:4px!important;
-}
-html body .app .grid>.card.upload > .drop {
-  padding:6px 8px!important;
-  margin-top:4px!important;
-}
-@media(max-width:700px) {
-  html body .app .grid>.card.upload > .drop .android-files-note,
-  html body .app .grid>.card.upload > .drop .ios-files-note {
-    font-size:11px!important;
-    line-height:1.3!important;
-    padding:6px 8px!important;
-    margin-top:4px!important;
-  }
-}
-</style>
-
-
-<style id="compact-drop-empty-space-v2">
-/* Remove the remaining blank vertical space above Android/iPhone instructions. */
-html body .app .grid>.card.upload > #drop {
-  display:flex!important;
-  flex-direction:column!important;
-  justify-content:flex-start!important;
-  align-items:stretch!important;
-  min-height:0!important;
-  height:auto!important;
-  gap:0!important;
-  padding:4px 8px!important;
-  margin-top:3px!important;
-}
-html body .app .grid>.card.upload > #drop > #dropTitle:empty,
-html body .app .grid>.card.upload > #drop > #dropText:empty {
-  display:none!important;
-  margin:0!important;
-  padding:0!important;
-  height:0!important;
-  min-height:0!important;
-}
-html body .app .grid>.card.upload > #drop > #dropTitle:empty + #dropText:empty {
-  display:none!important;
-}
-html body .app .grid>.card.upload > #drop .android-files-note,
-html body .app .grid>.card.upload > #drop .ios-files-note {
-  margin:3px auto 0!important;
-  padding:5px 7px!important;
-  font-size:10.5px!important;
-  line-height:1.25!important;
-  min-height:0!important;
-}
-html body .app .grid>.card.upload > #drop .ios-files-note {
-  margin-top:3px!important;
-}
-html body .app .grid>.card.upload > #drop input#file {
-  margin-top:2px!important;
-}
-</style>
-
-
-<style id="remove-upload-panel-bottom-gap-v1">
-/* Remove the excess blank space below the Android/iPhone help cards. */
-html body .app .grid>.card.upload {
-  padding-bottom:6px!important;
-  margin-bottom:0!important;
-  min-height:0!important;
-  height:auto!important;
-}
-html body .app .grid>.card.upload > #drop {
-  padding-bottom:2px!important;
-  margin-bottom:0!important;
-  min-height:0!important;
-  height:auto!important;
-}
-html body .app .grid>.card.upload > #drop .ios-files-note {
-  margin-bottom:0!important;
-}
-html body .app .grid>.card.upload > #drop #file {
-  margin-bottom:0!important;
-}
-</style>
-
-
-<style id="upload-destination-guide-style">
-html body .app .grid>.card.upload > #drop .upload-destination-guide {
-  width:100%;box-sizing:border-box;margin:0 0 5px;padding:8px;
-  border:1px solid rgba(118,185,0,.28);border-radius:12px;
-  background:linear-gradient(145deg,rgba(118,185,0,.055),rgba(15,17,13,.78));
-  color:#f2f2f2;font-size:11px;line-height:1.35;
-}
-.upload-destination-title{font-size:10px;font-weight:800;letter-spacing:.12em;color:#8ac919;margin:0 0 5px}
-.upload-destination-flow{display:flex;align-items:center;justify-content:center;gap:6px;margin-bottom:7px}
-.upload-flow-node{padding:4px 7px;border:1px solid rgba(118,185,0,.3);border-radius:7px;font-weight:700;text-align:center}
-.upload-flow-arrow{color:#8ac919;font-weight:900}
-.upload-destination-options{display:grid;grid-template-columns:1fr 1fr;gap:6px}
-.upload-destination-option{min-width:0;padding:7px;border:1px solid rgba(255,255,255,.09);border-radius:9px;background:rgba(255,255,255,.025)}
-.upload-destination-heading{font-weight:800;color:#8ac919;font-size:11px;margin-bottom:3px}
-.upload-destination-option p{margin:0 0 5px;font-size:10.5px;line-height:1.35;color:#c9c9c9}
-.upload-destination-option a{display:inline-block;color:#62f3ff;font-weight:750;text-decoration:none;border-bottom:1px solid rgba(98,243,255,.4);padding-bottom:1px}
-.upload-destination-rules{margin:7px 0 0;padding:6px 0 0 15px;border-top:1px solid rgba(255,255,255,.09)}
-.upload-destination-rules li{margin:2px 0}
-@media(max-width:420px){.upload-destination-options{gap:5px}.upload-destination-option{padding:6px}.upload-destination-option p{font-size:10px}}
-</style>
-
-
-<style id="nvidia-upload-guide-refine-v1">
-/* NVIDIA-inspired compact guide: restrained green, flat surfaces, no oversized typography. */
-html body .app .grid>.card.upload > #drop .upload-destination-guide {
-  margin:0 0 4px!important;
-  padding:8px!important;
-  border:1px solid rgba(118,185,0,.34)!important;
-  border-radius:10px!important;
-  background:#0b0d09!important;
-  box-shadow:inset 0 1px rgba(255,255,255,.025)!important;
-  color:#e6e8e3!important;
-  font-size:11px!important;
-  line-height:1.35!important;
-}
-html body .app .grid>.card.upload > #drop .upload-destination-title {
-  margin:0 0 6px!important;
-  padding:0 0 5px!important;
-  border-bottom:1px solid rgba(118,185,0,.28)!important;
-  color:#76b900!important;
-  font-size:10px!important;
-  font-weight:800!important;
-  letter-spacing:.09em!important;
-  text-align:left!important;
-}
-html body .app .grid>.card.upload > #drop .upload-destination-flow {display:none!important}
-html body .app .grid>.card.upload > #drop .upload-destination-options {
-  display:grid!important;grid-template-columns:1fr 1fr!important;gap:7px!important;
-}
-html body .app .grid>.card.upload > #drop .upload-destination-option {
-  min-width:0!important;padding:7px!important;
-  border:1px solid rgba(118,185,0,.2)!important;border-radius:7px!important;
-  background:#10130d!important;
-}
-html body .app .grid>.card.upload > #drop .upload-destination-heading {
-  margin:0 0 4px!important;color:#8ac919!important;
-  font-size:11px!important;font-weight:800!important;line-height:1.25!important;
-}
-html body .app .grid>.card.upload > #drop .upload-destination-option p,
-html body .app .grid>.card.upload > #drop .upload-destination-option p strong {
-  margin:0 0 6px!important;color:#d1d4cd!important;
-  font-size:10.5px!important;font-weight:400!important;line-height:1.35!important;
-}
-html body .app .grid>.card.upload > #drop .upload-destination-option p strong {
-  color:#f1f3ed!important;font-weight:700!important;
-}
-html body .app .grid>.card.upload > #drop .upload-destination-option a {
-  display:inline-flex!important;align-items:center!important;justify-content:center!important;
-  min-height:28px!important;box-sizing:border-box!important;padding:5px 7px!important;
-  border:1px solid #76b900!important;border-radius:5px!important;
-  background:#76b900!important;color:#10140a!important;
-  font-size:10px!important;font-weight:800!important;line-height:1.2!important;
-  text-decoration:none!important;box-shadow:none!important;text-shadow:none!important;
-}
-html body .app .grid>.card.upload > #drop .upload-destination-rules {
-  display:grid!important;grid-template-columns:1fr!important;gap:3px!important;
-  margin:7px 0 0!important;padding:6px 0 0 15px!important;
-  border-top:1px solid rgba(255,255,255,.09)!important;
-  color:#d4d7d0!important;font-size:10.5px!important;line-height:1.35!important;
-}
-html body .app .grid>.card.upload > #drop .upload-destination-rules li {margin:0!important;padding:0!important}
-html body .app .grid>.card.upload > #drop .upload-destination-rules strong {
-  color:#8ac919!important;font-size:inherit!important;font-weight:800!important;
-}
-@media(max-width:420px) {
- html body .app .grid>.card.upload > #drop .upload-destination-guide {padding:7px!important}
- html body .app .grid>.card.upload > #drop .upload-destination-options {gap:5px!important}
- html body .app .grid>.card.upload > #drop .upload-destination-option {padding:6px!important}
- html body .app .grid>.card.upload > #drop .upload-destination-option p,
- html body .app .grid>.card.upload > #drop .upload-destination-option p strong {font-size:10px!important}
- html body .app .grid>.card.upload > #drop .upload-destination-option a {font-size:9.5px!important;padding:5px!important}
-}
-</style>
-
-
-<style id="compact-payment-panel-remove-footer-v1">
-/* Compact payment-method panel while preserving every payment option and link. */
-#payment-options.section{margin-top:0!important;margin-bottom:14px!important;padding-top:0!important;padding-bottom:0!important}
-#payment-options .payment-options-panel{
-  padding:12px!important;border-radius:15px!important;
-  box-shadow:0 4px 12px rgba(0,0,0,.14)!important;
-}
-#payment-options .payment-options-heading{margin:0 auto 10px!important}
-#payment-options .payment-options-heading h2{
-  margin:0!important;font-size:clamp(17px,4.2vw,22px)!important;line-height:1.2!important;
-}
-#payment-options .payment-options-grid{
-  grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:7px!important;
-}
-#payment-options .payment-option{
-  min-height:76px!important;padding:7px 6px!important;gap:4px!important;
-  border-radius:11px!important;box-shadow:0 1px 3px rgba(17,24,39,.03)!important;
-}
-#payment-options .payment-brand-embedded{max-width:112px!important;max-height:34px!important;width:auto!important;height:34px!important}
-#payment-options .payment-option-name{font-size:12px!important;line-height:1.2!important}
-#payment-options .payment-options-note{margin:8px 0 0!important;font-size:10px!important;line-height:1.35!important}
-@media(min-width:700px){
- #payment-options .payment-options-grid{grid-template-columns:repeat(5,minmax(0,1fr))!important}
- #payment-options .payment-option{min-height:82px!important}
-}
-</style>
-
-<style id="DICKY-RTX-SCROLL-CHROME">
-/* Top-only scroll progress: stable geometry on desktop and mobile. */
-#dnScrollProgress{
-  position:fixed;top:0;left:0;right:0;width:auto;height:3px;
+ .grid > .card.upload ><link rel="stylesheet" href="/assets/css/inline/02-upload-density-and-guide.css">ne-roi heimp-het-son tion:fixed;top:0;left:0;right:0;width:auto;height:3px;
   margin:0;padding:0;border:0;border-radius:0;
   z-index:2147483000;display:block;overflow:hidden;
   background:rgba(255,255,255,.10);
@@ -1885,21 +1592,7 @@ body{position:relative!important;min-height:100%!important}
 .dn-quota-head,.dn-quota-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:11px}
 .dn-quota-head span{font-size:10px;letter-spacing:.08em;color:#aeb9a4;font-weight:800}
 .dn-quota-head b{color:#f2f5ef;font-variant-numeric:tabular-nums}
-.dn-quota-track{height:8px;margin:10px 0 7px;border-radius:20px;background:#242a21;overflow:hidden}
-.dn-quota-track i{display:block;height:100%;border-radius:20px;background:linear-gradient(90deg,#76b900,#a5d64a);box-shadow:0 0 9px rgba(118,185,0,.25)}
-.dn-quota-foot{font-size:10px;color:#9daa92}
-.dn-usage{margin-top:12px;padding:14px;border:1px solid rgba(118,185,0,.25);border-radius:12px;background:linear-gradient(120deg,rgba(118,185,0,.075),rgba(255,255,255,.018))}
-.dn-usage-total{font-size:27px;line-height:1.15;font-weight:850;letter-spacing:-.025em;color:#f3f6ef;margin:7px 0 11px;font-variant-numeric:tabular-nums}
-.dn-usage-breakdown{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
-.dn-usage-breakdown span{display:flex;flex-direction:column;gap:4px;color:#9eaa97;font-size:10px}
-.dn-usage-breakdown b{font-size:12px;color:#edf2e8;overflow-wrap:anywhere}
-.dn-usage-note{display:block;margin-top:10px;color:#82907a;font-size:9px;line-height:1.45}
-@media(max-width:480px){.dn-active-plan{padding:14px}.dn-plan-head h3{font-size:19px}.dn-plan-days{min-width:68px;padding:9px}.dn-plan-days b{font-size:23px}.dn-plan-metric{padding:10px}.dn-plan-metric b{font-size:12px}.dn-plan-username{margin:10px 0 8px;padding:10px 11px}.dn-plan-username b{font-size:12px}.dn-usage-total{font-size:24px}}
-</style>
-
-<style id="DN_NVIDIA_PAYMENT_HISTORY_V1">
-/* Unified restrained NVIDIA graphite styling for payment methods and job history. */
-#payment-options .payment-options-panel{
+.dn-quot<link rel="stylesheet" href="/assets/css/inline/03-payment-panel-compact.css">ment-options-panel{
  background:linear-gradient(145deg,#0b1008 0%,#10170c 55%,#080b07 100%)!important;
  color:#edf3e7!important;border:1px solid rgba(118,185,0,.42)!important;
  border-radius:20px!important;
@@ -1925,24 +1618,7 @@ body{position:relative!important;min-height:100%!important}
 
 #job-history{
  padding:20px!important;border:1px solid rgba(118,185,0,.38)!important;
- border-radius:20px!important;background:linear-gradient(145deg,#090d07,#0d1309 60%,#080b07)!important;
- box-shadow:inset 0 1px rgba(255,255,255,.04),0 12px 26px rgba(0,0,0,.25)!important;
- color:#edf3e7!important;
-}
-#job-history .history-toolbar h2{color:#f2f5ee!important}
-#job-history #refreshHistory{
- color:#eaf4df!important;background:linear-gradient(145deg,#19240e,#10170b)!important;
- border:1px solid rgba(118,185,0,.55)!important;box-shadow:inset 0 1px rgba(255,255,255,.07),0 4px 12px rgba(0,0,0,.24)!important;
-}
-#job-history .history-item{
- background:linear-gradient(145deg,rgba(22,32,14,.96),rgba(10,15,9,.98))!important;
- border:1px solid rgba(118,185,0,.34)!important;border-radius:15px!important;
- box-shadow:inset 0 1px rgba(255,255,255,.04),0 5px 14px rgba(0,0,0,.18)!important;
-}
-#job-history .history-name{color:#f0f4eb!important}
-#job-history .history-meta{color:#a5b09c!important}
-#job-history .history-status.completed{
- color:#a5db63!important;border-color:rgba(118,185,0,.4)!important;background:rgba(118,185,0,.1)!important;
+ border-radius:20px!importa<link rel="stylesheet" href="/assets/css/inline/04-scroll-progress.css">185,0,.1)!important;
 }
 #job-history .history-status.failed{
  color:#ff9a9a!important;border-color:rgba(255,114,114,.3)!important;background:rgba(255,114,114,.08)!important;
@@ -1969,58 +1645,7 @@ body{position:relative!important;min-height:100%!important}
  background:#fff!important;
  border-color:#b8c5cc!important;
 }
-#payment-options .payment-option-name{color:#202733!important}
-#payment-options .payment-logo-fallback{color:#28344b!important}
-#payment-options .payment-custom-logo{background-color:#fff}
-</style>
-
-<style id="DN_PAYMENT_HEADING_CONTRAST_FIX_V1">
-/* The heading was still styled for the former white panel by a later, more specific ID selector. */
-#payment-options #payment-options-title{
- display:block!important;visibility:visible!important;opacity:1!important;
- color:#f2f5ee!important;-webkit-text-fill-color:#f2f5ee!important;
- background:transparent!important;text-shadow:none!important;
-}
-</style>
-
-<style id="DN_DYNAMIC_USD_PACKAGE_PRICES_STYLES">
-.dn-package-price-wrap{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
-.dn-usd-price{display:block;color:#a8b99a;font-size:11px;font-weight:650;line-height:1.35;letter-spacing:.01em}
-#vip-packages .dn-vip-usd{margin:-1px 0 7px 1px;color:#a9b99c;font-size:11px}
-@media(max-width:480px){.dn-usd-price{font-size:10px}}
-</style>
-<!-- DISPLAY UTILITY: dynamic USD price labels -->
-<script id="DN_DYNAMIC_USD_PACKAGE_PRICES_V1" src="/assets/js/10-dynamic-usd-package-prices.js"></script>
-
-<style id="DN_UPLOAD_MODE_REQUIREMENT_NOTES_V1">
-.upload-destination-option .upload-mode-note{
-  margin:7px 0 0!important;
-  color:#a8b99a!important;
-  font-size:11px!important;
-  line-height:1.35!important;
-  font-weight:650!important;
-  text-align:center!important;
-}
-</style>
-
-
-<style id="DN_UPLOAD_MODE_NOTES_POLISH_V2">
-.upload-destination-options{align-items:stretch!important}
-.upload-destination-option{
-  display:flex!important;flex-direction:column!important;align-items:center!important;
-  justify-content:flex-start!important;min-width:0!important;
-  padding:14px 14px 12px!important;gap:0!important;
-}
-.upload-destination-option>p:not(.upload-mode-note){
-  min-height:2.9em!important;margin:7px 0 11px!important;
-  display:flex!important;align-items:center!important;justify-content:center!important;
-}
-.upload-destination-option>a{
-  margin-top:auto!important;flex:0 0 auto!important;
-}
-.upload-destination-option .upload-mode-note{
-  box-sizing:border-box!important;display:flex!important;align-items:center!important;
-  justify-content:center!important;gap:7px!important;width:100%!important;
+#payment-options .payme<link rel="stylesheet" href="/assets/css/inline/05-viewport-edge-pulse.css">:100%!important;
   min-height:34px!important;margin:10px 0 0!important;padding:6px 10px!important;
   border-radius:10px!important;font-size:11px!important;line-height:1.3!important;
   font-weight:650!important;text-align:center!important;
@@ -2070,135 +1695,4 @@ html body .app .grid>.card.upload > #drop .upload-destination-option>a{
   align-self:center!important;margin:0!important;
 }
 html body .app .grid>.card.upload > #drop .upload-destination-option .upload-mode-note{
-  margin-top:9px!important;min-height:36px!important;padding:7px 8px!important;
-  text-align:center!important;justify-content:center!important;
-}
-@media(max-width:600px){
-  html body .app .grid>.card.upload > #drop .upload-destination-options{
-    grid-template-columns:minmax(0,1fr)!important;gap:9px!important;
-  }
-  html body .app .grid>.card.upload > #drop .upload-destination-option{
-    padding:12px 13px!important;border-radius:11px!important;
-  }
-  html body .app .grid>.card.upload > #drop .upload-destination-heading{
-    margin-bottom:8px!important;font-size:13px!important;
-  }
-  html body .app .grid>.card.upload > #drop .upload-destination-option>a{
-    min-width:min(100%,210px)!important;
-  }
-  html body .app .grid>.card.upload > #drop .upload-destination-option .upload-mode-note{
-    min-height:38px!important;margin-top:9px!important;font-size:11px!important;
-  }
-}
-</style>
-
-
-<style id="DN_INJECT_ULTIMATE_GREEN_BUTTON_V1">
-/* Match Inject HD Ultimate to the green Zernio/TikTok action buttons. */
-html body .app .machine-columns .machine-card.inject-machine>.mode-btn,
-html body .app .machine-columns .machine-card.inject-machine>.mode-btn:visited{
-  box-sizing:border-box!important;
-  background:linear-gradient(145deg,#b8f34a 0%,#91d51d 48%,#76b900 100%)!important;
-  border:2px solid #568d00!important;
-  border-radius:18px!important;
-  color:#101900!important;
-  -webkit-text-fill-color:#101900!important;
-  text-shadow:none!important;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.62),inset 0 -2px 5px rgba(48,91,0,.14),0 5px 0 #477b00,0 8px 18px rgba(118,185,0,.18)!important;
-}
-html body .app .machine-columns .machine-card.inject-machine>.mode-btn small,
-html body .app .machine-columns .machine-card.inject-machine>.mode-btn small::after{
-  color:#263d08!important;
-  -webkit-text-fill-color:#263d08!important;
-  text-shadow:none!important;
-}
-html body .app .machine-columns .machine-card.inject-machine>.mode-btn:hover,
-html body .app .machine-columns .machine-card.inject-machine>.mode-btn:focus-visible{
-  background:linear-gradient(145deg,#c7fb67 0%,#a2e52c 48%,#83c91a 100%)!important;
-  border-color:#568d00!important;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.72),0 5px 0 #477b00,0 9px 20px rgba(118,185,0,.24)!important;
-  transform:translateY(-1px)!important;
-}
-@media(max-width:700px){
-  html body .app .machine-columns .machine-card.inject-machine>.mode-btn{
-    min-height:112px!important;
-    border-radius:15px!important;
-  }
-}
-</style>
-
-
-<style id="DN_INJECT_ULTIMATE_GREEN_FINAL_V2">
-/* Highest-specificity visual override for the active Inject HD button only. */
-html body .app .grid>.card.upload .machine-columns>.machine-card.inject-machine>#sdrBtn,
-html body .app .grid>.card.upload .machine-columns>.machine-card.inject-machine>#sdrBtn:link,
-html body .app .grid>.card.upload .machine-columns>.machine-card.inject-machine>#sdrBtn:visited,
-html body .app .grid>.card.upload .machine-columns>.machine-card.inject-machine>#sdrBtn:hover,
-html body .app .grid>.card.upload .machine-columns>.machine-card.inject-machine>#sdrBtn:focus,
-html body .app .grid>.card.upload .machine-columns>.machine-card.inject-machine>#sdrBtn:focus-visible,
-html body .app .grid>.card.upload .machine-columns>.machine-card.inject-machine>#sdrBtn:active{
-  background:#8ac919!important;
-  background-image:linear-gradient(145deg,#b8f34a 0%,#9be22b 48%,#76b900 100%)!important;
-  border:1px solid #76b900!important;
-  color:#101900!important;
-  -webkit-text-fill-color:#101900!important;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.58),0 4px 12px rgba(118,185,0,.2)!important;
-  text-shadow:none!important;
-}
-html body .app .grid>.card.upload .machine-columns>.machine-card.inject-machine>#sdrBtn small,
-html body .app .grid>.card.upload .machine-columns>.machine-card.inject-machine>#sdrBtn #sdrPrice{
-  color:#294508!important;
-  -webkit-text-fill-color:#294508!important;
-}
-html body .app .grid>.card.upload .machine-columns>.machine-card.inject-machine>#sdrBtn:hover,
-html body .app .grid>.card.upload .machine-columns>.machine-card.inject-machine>#sdrBtn:focus-visible{
-  filter:brightness(1.05)!important;
-  transform:translateY(-1px)!important;
-}
-@media(max-width:700px){
-  html body .app .grid>.card.upload .machine-columns>.machine-card.inject-machine>#sdrBtn{
-    min-height:112px!important;height:112px!important;
-  }
-}
-</style>
-
-
-<style id="DN_HIDE_INJECT_DETAILS_TEMP_V1">
-/* Temporarily hide the Inject HD Ultimate read-more control and its expanded notes. */
-html body .app .grid>.card.upload .machine-columns>.machine-card.inject-machine>.machine-details{
-  display:none!important;
-}
-</style>
-
-
-<style id="DN_INJECT_BUTTON_STABLE_SIZE_V1">
-/* Keep Inject HD button geometry identical before, during and after pointer interaction. */
-html body .app .grid>.card.upload .machine-columns>.machine-card.inject-machine>#sdrBtn,
-html body .app .grid>.card.upload .machine-columns>.machine-card.inject-machine>#sdrBtn:hover,
-html body .app .grid>.card.upload .machine-columns>.machine-card.inject-machine>#sdrBtn:focus,
-html body .app .grid>.card.upload .machine-columns>.machine-card.inject-machine>#sdrBtn:focus-visible,
-html body .app .grid>.card.upload .machine-columns>.machine-card.inject-machine>#sdrBtn:active {
-  box-sizing:border-box!important;
-  width:100%!important;
-  height:112px!important;
-  min-height:112px!important;
-  max-height:112px!important;
-  flex:0 0 112px!important;
-  padding:10px 14px!important;
-  margin:0!important;
-  transform:none!important;
-  animation:none!important;
-  transition:background-color .18s ease,filter .18s ease,box-shadow .18s ease,border-color .18s ease!important;
-}
-html body .app .grid>.card.upload .machine-columns>.machine-card.inject-machine>#sdrBtn:hover,
-html body .app .grid>.card.upload .machine-columns>.machine-card.inject-machine>#sdrBtn:focus-visible {
-  filter:brightness(1.04)!important;
-  outline-offset:2px!important;
-}
-html body .app .grid>.card.upload .machine-columns>.machine-card.inject-machine>#sdrBtn:active {
-  filter:brightness(.98)!important;
-}
-</style>
-
-</body>
-</html>
+  margin-top:9px!important;min-height:36px!impor<link rel="stylesheet" href="/assets/css/inline/06-scroll-navigation.css">.aodllhi<link rel="stylesheet" href="/assets/css/inline/07-subscription-dashboard.css"><link rel="stylesheet" href="/assets/css/inline/08-payment-history-and-branding.css"><link rel="stylesheet" href="/assets/css/inline/09-dynamic-package-prices.css"><link rel="stylesheet" href="/assets/css/inline/10-upload-notes-and-ultimate-button.css">

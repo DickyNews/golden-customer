@@ -1,0 +1,26 @@
+
+/* Compact payment-method panel while preserving every payment option and link. */
+#payment-options.section{margin-top:0!important;margin-bottom:14px!important;padding-top:0!important;padding-bottom:0!important}
+#payment-options .payment-options-panel{
+  padding:12px!important;border-radius:15px!important;
+  box-shadow:0 4px 12px rgba(0,0,0,.14)!important;
+}
+#payment-options .payment-options-heading{margin:0 auto 10px!important}
+#payment-options .payment-options-heading h2{
+  margin:0!important;font-size:clamp(17px,4.2vw,22px)!important;line-height:1.2!important;
+}
+#payment-options .payment-options-grid{
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:7px!important;
+}
+#payment-options .payment-option{
+  min-height:76px!important;padding:7px 6px!important;gap:4px!important;
+  border-radius:11px!important;box-shadow:0 1px 3px rgba(17,24,39,.03)!important;
+}
+#payment-options .payment-brand-embedded{max-width:112px!important;max-height:34px!important;width:auto!important;height:34px!important}
+#payment-options .payment-option-name{font-size:12px!important;line-height:1.2!important}
+#payment-options .payment-options-note{margin:8px 0 0!important;font-size:10px!important;line-height:1.35!important}
+@media(min-width:700px){
+ #payment-options .payment-options-grid{grid-template-columns:repeat(5,minmax(0,1fr))!important}
+ #payment-options .payment-option{min-height:82px!important}
+}
+

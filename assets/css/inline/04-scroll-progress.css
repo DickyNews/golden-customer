@@ -1,0 +1,28 @@
+
+/* Top-only scroll progress: stable geometry on desktop and mobile. */
+#dnScrollProgress{
+  position:fixed;top:0;left:0;right:0;width:auto;height:3px;
+  margin:0;padding:0;border:0;border-radius:0;
+  z-index:2147483000;display:block;overflow:hidden;
+  background:rgba(255,255,255,.10);
+  pointer-events:none;isolation:isolate;contain:strict;
+}
+#dnScrollProgressFill{
+  display:block;position:absolute;inset:0;
+  width:100%;height:100%;margin:0;padding:0;border:0;border-radius:0;
+  background:linear-gradient(90deg,#426b00 0%,#76b900 58%,#c1ff62 100%);
+  box-shadow:0 0 7px rgba(118,185,0,.32);
+  transform:scaleX(0);transform-origin:0 50%;
+  will-change:transform;backface-visibility:hidden;
+}
+@media(min-width:701px){
+  #dnScrollProgress{height:3px}
+}
+@media(max-width:700px){
+  #dnScrollProgress{height:2px}
+  #dnScrollProgressFill{box-shadow:0 0 4px rgba(118,185,0,.28)}
+}
+@media(prefers-reduced-motion:reduce){
+  #dnScrollProgressFill{will-change:auto}
+}
+

@@ -1,0 +1,201 @@
+
+.upload-destination-option .upload-mode-note{
+  margin:7px 0 0!important;
+  color:#a8b99a!important;
+  font-size:11px!important;
+  line-height:1.35!important;
+  font-weight:650!important;
+  text-align:center!important;
+}
+
+
+
+.upload-destination-options{align-items:stretch!important}
+.upload-destination-option{
+  display:flex!important;flex-direction:column!important;align-items:center!important;
+  justify-content:flex-start!important;min-width:0!important;
+  padding:14px 14px 12px!important;gap:0!important;
+}
+.upload-destination-option>p:not(.upload-mode-note){
+  min-height:2.9em!important;margin:7px 0 11px!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+}
+.upload-destination-option>a{
+  margin-top:auto!important;flex:0 0 auto!important;
+}
+.upload-destination-option .upload-mode-note{
+  box-sizing:border-box!important;display:flex!important;align-items:center!important;
+  justify-content:center!important;gap:7px!important;width:100%!important;
+  min-height:34px!important;margin:10px 0 0!important;padding:6px 10px!important;
+  border-radius:10px!important;font-size:11px!important;line-height:1.3!important;
+  font-weight:650!important;text-align:center!important;
+}
+.upload-destination-option .upload-mode-note--info{
+  color:#c7d7b4!important;background:rgba(138,201,25,.07)!important;
+  border:1px solid rgba(138,201,25,.2)!important;
+}
+.upload-destination-option .upload-mode-note--attention{
+  color:#f2d28a!important;background:rgba(245,177,55,.09)!important;
+  border:1px solid rgba(245,177,55,.42)!important;
+}
+.upload-destination-option .upload-mode-label{
+  flex:0 0 auto!important;display:inline-flex!important;align-items:center!important;
+  justify-content:center!important;padding:3px 6px!important;border-radius:5px!important;
+  font-size:9px!important;font-weight:850!important;letter-spacing:.07em!important;
+}
+.upload-mode-note--info .upload-mode-label{
+  color:#a8db55!important;background:rgba(138,201,25,.14)!important;
+}
+.upload-mode-note--attention .upload-mode-label{
+  color:#ffd27a!important;background:rgba(245,177,55,.17)!important;
+}
+@media(max-width:600px){
+  .upload-destination-option{padding:12px 9px 10px!important}
+  .upload-destination-option .upload-mode-note{font-size:10px!important;gap:5px!important;padding:6px 5px!important}
+  .upload-destination-option .upload-mode-label{font-size:8px!important}
+}
+
+
+
+/* Compact, balanced platform cards; stack on narrow phone screens. */
+html body .app .grid>.card.upload > #drop .upload-destination-options{
+  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  align-items:stretch!important;gap:10px!important;
+}
+html body .app .grid>.card.upload > #drop .upload-destination-option{
+  box-sizing:border-box!important;min-width:0!important;
+  display:flex!important;flex-direction:column!important;align-items:stretch!important;
+  justify-content:flex-start!important;padding:12px!important;gap:0!important;
+}
+html body .app .grid>.card.upload > #drop .upload-destination-heading{
+  text-align:center!important;margin:0 0 10px!important;
+}
+html body .app .grid>.card.upload > #drop .upload-destination-option>a{
+  align-self:center!important;margin:0!important;
+}
+html body .app .grid>.card.upload > #drop .upload-destination-option .upload-mode-note{
+  margin-top:9px!important;min-height:36px!important;padding:7px 8px!important;
+  text-align:center!important;justify-content:center!important;
+}
+@media(max-width:600px){
+  html body .app .grid>.card.upload > #drop .upload-destination-options{
+    grid-template-columns:minmax(0,1fr)!important;gap:9px!important;
+  }
+  html body .app .grid>.card.upload > #drop .upload-destination-option{
+    padding:12px 13px!important;border-radius:11px!important;
+  }
+  html body .app .grid>.card.upload > #drop .upload-destination-heading{
+    margin-bottom:8px!important;font-size:13px!important;
+  }
+  html body .app .grid>.card.upload > #drop .upload-destination-option>a{
+    min-width:min(100%,210px)!important;
+  }
+  html body .app .grid>.card.upload > #drop .upload-destination-option .upload-mode-note{
+    min-height:38px!important;margin-top:9px!important;font-size:11px!important;
+  }
+}
+
+
+
+/* Match Inject HD Ultimate to the green Zernio/TikTok action buttons. */
+html body .app .machine-columns .machine-card.inject-machine>.mode-btn,
+html body .app .machine-columns .machine-card.inject-machine>.mode-btn:visited{
+  box-sizing:border-box!important;
+  background:linear-gradient(145deg,#b8f34a 0%,#91d51d 48%,#76b900 100%)!important;
+  border:2px solid #568d00!important;
+  border-radius:18px!important;
+  color:#101900!important;
+  -webkit-text-fill-color:#101900!important;
+  text-shadow:none!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.62),inset 0 -2px 5px rgba(48,91,0,.14),0 5px 0 #477b00,0 8px 18px rgba(118,185,0,.18)!important;
+}
+html body .app .machine-columns .machine-card.inject-machine>.mode-btn small,
+html body .app .machine-columns .machine-card.inject-machine>.mode-btn small::after{
+  color:#263d08!important;
+  -webkit-text-fill-color:#263d08!important;
+  text-shadow:none!important;
+}
+html body .app .machine-columns .machine-card.inject-machine>.mode-btn:hover,
+html body .app .machine-columns .machine-card.inject-machine>.mode-btn:focus-visible{
+  background:linear-gradient(145deg,#c7fb67 0%,#a2e52c 48%,#83c91a 100%)!important;
+  border-color:#568d00!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.72),0 5px 0 #477b00,0 9px 20px rgba(118,185,0,.24)!important;
+  transform:translateY(-1px)!important;
+}
+@media(max-width:700px){
+  html body .app .machine-columns .machine-card.inject-machine>.mode-btn{
+    min-height:112px!important;
+    border-radius:15px!important;
+  }
+}
+
+
+
+/* Highest-specificity visual override for the active Inject HD button only. */
+html body .app .grid>.card.upload .machine-columns>.machine-card.inject-machine>#sdrBtn,
+html body .app .grid>.card.upload .machine-columns>.machine-card.inject-machine>#sdrBtn:link,
+html body .app .grid>.card.upload .machine-columns>.machine-card.inject-machine>#sdrBtn:visited,
+html body .app .grid>.card.upload .machine-columns>.machine-card.inject-machine>#sdrBtn:hover,
+html body .app .grid>.card.upload .machine-columns>.machine-card.inject-machine>#sdrBtn:focus,
+html body .app .grid>.card.upload .machine-columns>.machine-card.inject-machine>#sdrBtn:focus-visible,
+html body .app .grid>.card.upload .machine-columns>.machine-card.inject-machine>#sdrBtn:active{
+  background:#8ac919!important;
+  background-image:linear-gradient(145deg,#b8f34a 0%,#9be22b 48%,#76b900 100%)!important;
+  border:1px solid #76b900!important;
+  color:#101900!important;
+  -webkit-text-fill-color:#101900!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.58),0 4px 12px rgba(118,185,0,.2)!important;
+  text-shadow:none!important;
+}
+html body .app .grid>.card.upload .machine-columns>.machine-card.inject-machine>#sdrBtn small,
+html body .app .grid>.card.upload .machine-columns>.machine-card.inject-machine>#sdrBtn #sdrPrice{
+  color:#294508!important;
+  -webkit-text-fill-color:#294508!important;
+}
+html body .app .grid>.card.upload .machine-columns>.machine-card.inject-machine>#sdrBtn:hover,
+html body .app .grid>.card.upload .machine-columns>.machine-card.inject-machine>#sdrBtn:focus-visible{
+  filter:brightness(1.05)!important;
+  transform:translateY(-1px)!important;
+}
+@media(max-width:700px){
+  html body .app .grid>.card.upload .machine-columns>.machine-card.inject-machine>#sdrBtn{
+    min-height:112px!important;height:112px!important;
+  }
+}
+
+
+
+/* Temporarily hide the Inject HD Ultimate read-more control and its expanded notes. */
+html body .app .grid>.card.upload .machine-columns>.machine-card.inject-machine>.machine-details{
+  display:none!important;
+}
+
+
+
+/* Keep Inject HD button geometry identical before, during and after pointer interaction. */
+html body .app .grid>.card.upload .machine-columns>.machine-card.inject-machine>#sdrBtn,
+html body .app .grid>.card.upload .machine-columns>.machine-card.inject-machine>#sdrBtn:hover,
+html body .app .grid>.card.upload .machine-columns>.machine-card.inject-machine>#sdrBtn:focus,
+html body .app .grid>.card.upload .machine-columns>.machine-card.inject-machine>#sdrBtn:focus-visible,
+html body .app .grid>.card.upload .machine-columns>.machine-card.inject-machine>#sdrBtn:active {
+  box-sizing:border-box!important;
+  width:100%!important;
+  height:112px!important;
+  min-height:112px!important;
+  max-height:112px!important;
+  flex:0 0 112px!important;
+  padding:10px 14px!important;
+  margin:0!important;
+  transform:none!important;
+  animation:none!important;
+  transition:background-color .18s ease,filter .18s ease,box-shadow .18s ease,border-color .18s ease!important;
+}
+html body .app .grid>.card.upload .machine-columns>.machine-card.inject-machine>#sdrBtn:hover,
+html body .app .grid>.card.upload .machine-columns>.machine-card.inject-machine>#sdrBtn:focus-visible {
+  filter:brightness(1.04)!important;
+  outline-offset:2px!important;
+}
+html body .app .grid>.card.upload .machine-columns>.machine-card.inject-machine>#sdrBtn:active {
+  filter:brightness(.98)!important;
+}
+
