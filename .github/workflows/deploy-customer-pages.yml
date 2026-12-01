@@ -9,6 +9,7 @@ on:
       - "analytics-config.js"
       - "functions/**"
       - "analytics-worker/**"
+      - "assets/css/**"
       - ".github/workflows/deploy-customer-pages.yml"
   workflow_dispatch:
 
@@ -30,8 +31,9 @@ jobs:
       - name: Prepare static site and Pages Functions
         run: |
           set -eu
-          mkdir -p dist/functions dist/analytics-worker
+          mkdir -p dist/functions dist/analytics-worker dist/assets/css
           cp index.html dist/
+          cp assets/css/customer.css dist/assets/css/customer.css
           cp _headers dist/
           cp analytics-config.js dist/
           cp analytics-worker/worker.js dist/analytics-worker/worker.js
