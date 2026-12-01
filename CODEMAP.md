@@ -114,3 +114,22 @@ Visual changes belong in CSS. DOM structure changes belong in HTML. Behavior cha
 - Inline body styles: retained in their original positions for now.
 - JavaScript: retained in original order.
 - No customer-facing text or design rules intentionally changed in this pass.
+
+## Ordered body-level CSS modules
+
+The former 32 body-level inline style blocks are now grouped into 10 external stylesheets under `assets/css/inline/`. Each stylesheet link remains at the first original position of its consecutive style-block group, preserving the relative cascade order between groups. The original CSS rule bodies and their order within each group are retained. Matching stylesheet preloads are declared in the document head so the body-positioned stylesheets can begin loading early.
+
+| File | Responsibility |
+|---|---|
+| `01-customer-overlays.css` | Telegram free panel, subscription modal alignment, package swipe hint |
+| `02-upload-density-and-guide.css` | Upload panel density, device notes, upload destination guide and refinement |
+| `03-payment-panel-compact.css` | Compact payment panel spacing |
+| `04-scroll-progress.css` | Scroll progress indicator |
+| `05-viewport-edge-pulse.css` | NVIDIA viewport edge pulse |
+| `06-scroll-navigation.css` | Scroll navigation and edge guide refinements |
+| `07-subscription-dashboard.css` | Active subscription dashboard |
+| `08-payment-history-and-branding.css` | Payment methods, payment logo tiles, payment heading and job history |
+| `09-dynamic-package-prices.css` | Dynamic USD package price presentation |
+| `10-upload-notes-and-ultimate-button.css` | Upload mode notes, mobile guide refinements and ULTIMATE button presentation |
+
+These files are presentation-only. Their selectors, declarations, values, breakpoints, and source order are not intentionally redesigned in this extraction. The body-positioned links preserve the original placement relative to intervening markup and scripts. The deploy workflow already copies the complete `assets/` tree, so these stylesheets are included in production deployments.
