@@ -171,3 +171,11 @@ These files are presentation-only. Their selectors, declarations, values, breakp
 - The visual system uses flat graphite surfaces, restrained gray borders, readable metadata cards, and NVIDIA green for primary actions and selected data accents. Gradients, neon glow, and decorative shadows are explicitly removed within this section.
 - Desktop uses a balanced two-column analyzer/results layout; mobile stacks the panels and keeps metadata in a compact two-column grid.
 - HTML structure, DOM IDs, `assets/js/11-tiktok-analytics.js`, checker validation, endpoint, request, response mapping, and event handlers are unchanged.
+
+
+## TikTok Analytics visual cascade and preview correction
+
+- The Graphite Professional stylesheet is loaded after all legacy body-level styles so its flat, no-gradient rules are not overridden by older analytics declarations. Every selector remains scoped to `#tiktok-analytics`.
+- Analytics extra metadata cards use an explicit two-column mobile grid to prevent overlapping/uneven rows.
+- Video thumbnail preview is hidden until its image successfully loads; failed or unavailable thumbnail URLs no longer leave a broken-image icon or empty preview box.
+- The TikTok analytics request, endpoint, validation, result fields and event handlers remain unchanged.

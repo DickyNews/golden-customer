@@ -1,6 +1,7 @@
 /* TikTok Analytics — Graphite Professional
    Presentation-only stylesheet. Scoped to #tiktok-analytics.
-   Flat matte surfaces; NVIDIA green accents; no gradients or glow. */
+   Flat matte surfaces; NVIDIA green accents; no gradients or glow.
+   Loaded after all legacy body styles to win the cascade only inside this section. */
 #tiktok-analytics{
   --ta-bg:#090b0a;
   --ta-panel:#111412;
@@ -280,4 +281,38 @@
   #tiktok-analytics .metric{padding:9px!important}
   #tiktok-analytics .metric span{font-size:10px!important}
   #tiktok-analytics .metric b{font-size:14px!important}
+}
+
+/* Final mobile layout normalization — scoped to TikTok Analytics only. */
+#tiktok-analytics .analytics-extra{
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  align-items:stretch!important;
+  gap:10px!important;
+  margin-top:10px!important;
+  padding:0!important;
+  border:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+}
+#tiktok-analytics .analytics-extra .metric{
+  width:auto!important;
+  min-width:0!important;
+  margin:0!important;
+  transform:none!important;
+}
+#tiktok-analytics .video-preview[hidden]{display:none!important}
+#tiktok-analytics .video-preview:not([hidden]){
+  width:min(100%,240px)!important;
+  height:auto!important;
+  max-height:220px!important;
+  min-height:0!important;
+  margin:2px auto!important;
+  background:#080b09!important;
+  border:1px solid var(--ta-border)!important;
+  border-radius:10px!important;
+  object-fit:contain!important;
+}
+@media(max-width:800px){
+  #tiktok-analytics .analytics-extra{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
 }

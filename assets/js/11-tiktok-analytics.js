@@ -19,7 +19,17 @@ async function runTikTokAnalytics(){
   const map={mResolution:resolutionText,mFps:data.fps,mFormat:formatText,mBitrate:data.bitrate,mCodec:data.codec,mSize:data.file_size,mContainer:data.container,sRegion:data.region,sReview:data.review_status,sVisibility:data.visibility,sIndex:data.index_visibility,mViews:data.play_count,mLikes:data.like_count,mComments:data.comment_count,mShares:data.share_count,mDuration:data.duration,mCreated:data.created_at?new Date(data.created_at).toLocaleString('id-ID',{timeZone:'Asia/Jakarta'})+' WIB':'',mMusic:[data.music_title,data.music_author].filter(Boolean).join(' — '),mVideoId:data.video_id};
   Object.entries(map).forEach(([id,value])=>{const el=document.getElementById(id);if(el)el.textContent=(value===null||value===undefined||value==='')?'Tidak tersedia':(typeof value==='number'?value.toLocaleString('id-ID'):value)});
   const preview=document.getElementById('videoPreview');
-  if(preview){if(data.thumbnail){preview.src=data.thumbnail;preview.hidden=false;preview.onerror=()=>{preview.hidden=true;preview.removeAttribute('src')}}else{preview.hidden=true;preview.removeAttribute('src')}}
+  if(preview){
+   preview.hidden=true;
+   preview.onerror=null;
+   preview.onload=null;
+   preview.removeAttribute('src');
+   if(data.thumbnail){
+    preview.onload=()=>{preview.hidden=false};
+    preview.onerror=()=>{preview.hidden=true;preview.removeAttribute('src')};
+    preview.src=data.thumbnail;
+   }
+  }
   checkerTitle.textContent='Analisis metadata selesai';
   const creatorAccount=[data.author_username?'@'+data.author_username:'',data.author&&data.author!==data.author_username?data.author:''].filter(Boolean).join(' · ');
   const videoTitle=data.title||data.description||'';
