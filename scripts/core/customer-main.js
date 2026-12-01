@@ -29,18 +29,15 @@ window.GOLDEN_PLATFORM = Object.freeze({
     analytics: '/public/tiktok-analytics'
   })
 });
-const file=document.getElementById('file'),drop=document.getElementById('drop'),title=document.getElementById('dropTitle'),text=document.getElementById('dropText'),modal=document.getElementById('modal'),close=document.getElementById('close'),buy=document.getElementById('buy'),sdrBtn=document.getElementById('sdrBtn'),hdrBtn=document.getElementById('hdrBtn');let selectedMode='sdr',selectedPrice=1,processing=false;
+const file=document.getElementById('file'),drop=document.getElementById('drop'),title=document.getElementById('dropTitle'),text=document.getElementById('dropText'),modal=document.getElementById('modal'),close=document.getElementById('close'),sdrBtn=document.getElementById('sdrBtn');let selectedMode='sdr',selectedPrice=1,processing=false;
 
-const servicePrices={sdr:1,hdr:7},serviceActive={sdr:true,hdr:false};let maxFileSizeBytes=4096*1024*1024; // fallback ceiling; public service and active subscription settings narrow this value.
+const servicePrices={sdr:1},serviceActive={sdr:true};let maxFileSizeBytes=4096*1024*1024; // fallback ceiling; public service and active subscription settings narrow this value.
 function renderPrices(){
-  const sdr=document.getElementById('sdrPrice'),hdr=document.getElementById('hdrPrice'),summary=document.getElementById('priceSummary');
+  const sdr=document.getElementById('sdrPrice');
   if(sdr)sdr.textContent='✓ USER VIP AKTIF';
-  if(hdr)hdr.textContent='KLIK DISINI HDR';
-  if(summary&&!summary.dataset.activePlan)summary.textContent='Belum ada paket';
-  sdrBtn.disabled=!serviceActive.sdr;hdrBtn.disabled=false;
-  sdrBtn.title=serviceActive.sdr?'':'Layanan ini sedang dinonaktifkan oleh admin.';hdrBtn.title='Klik untuk mendapatkan mesin HDR.';
-  sdrBtn.setAttribute('aria-disabled',String(!serviceActive.sdr));hdrBtn.setAttribute('aria-disabled','false');
-  if(!serviceActive[selectedMode]){const next=serviceActive.sdr?'sdr':(serviceActive.hdr?'hdr':null);if(next)selectedMode=next;}
+  sdrBtn.disabled=!serviceActive.sdr;
+  sdrBtn.title=serviceActive.sdr?'':'Layanan ini sedang dinonaktifkan oleh admin.';
+  sdrBtn.setAttribute('aria-disabled',String(!serviceActive.sdr));
 }
 async function loadPublicSettings(){
   try{
@@ -51,7 +48,6 @@ async function loadPublicSettings(){
     const all=services.length?services:[d];
     for(const s of all){
       if(s.service_code===GOLDEN_PLATFORM.serviceCodes.sdr){if(Number.isFinite(Number(s.coin_cost)))servicePrices.sdr=Number(s.coin_cost);if(typeof s.is_active==='boolean')serviceActive.sdr=s.is_active;}
-      if(s.service_code===GOLDEN_PLATFORM.serviceCodes.hdr){if(Number.isFinite(Number(s.coin_cost)))servicePrices.hdr=Number(s.coin_cost);serviceActive.hdr=false;}
       // Only the selected SDR service controls customer upload size. Inactive HDR settings must never cap SDR uploads.
       if(s.service_code===GOLDEN_PLATFORM.serviceCodes.sdr&&Number.isFinite(Number(s.max_file_size_bytes))&&Number(s.max_file_size_bytes)>0)maxFileSizeBytes=Math.min(maxFileSizeBytes,Number(s.max_file_size_bytes));
     }
@@ -91,13 +87,10 @@ function selectMode(mode,price){
   if(!serviceActive[mode]){modal.classList.add('show');close.style.display='block';document.getElementById('modalTitle').textContent='Layanan Tidak Tersedia';document.getElementById('modalText').textContent='Layanan ini sedang dinonaktifkan oleh admin. Silakan pilih mode lain.';return}
   selectedMode=mode;selectedPrice=servicePrices[mode]??price;
   sdrBtn.classList.toggle('active',mode==='sdr');
-  hdrBtn.classList.toggle('active',mode==='hdr');
   file.value='';
   file.click();
 }
 sdrBtn.onclick=()=>selectMode('sdr',servicePrices.sdr);
-document.getElementById('methodProcessingButton').addEventListener('click',()=>{document.getElementById('sdrBtn').click();});
-hdrBtn.onclick=()=>{const message=encodeURIComponent('Halo Bang, Saya Mau Mesin HDR');window.open('https://wa.me/6289616438173?text='+message,'_blank','noopener,noreferrer');};
 renderPrices();
 
 const dnProgressState={startedAt:0,lastActivityAt:0,lastSampleAt:0,lastLoaded:0,rate:0,mode:'upload',timer:null};
@@ -504,18 +497,11 @@ async function uploadVideo(f){
 file.onchange=()=>{const f=file.files[0];if(f)dnPrepareUltimateVideo(f);};
 
 ['dragenter','dragover'].forEach(e=>drop.addEventListener(e,x=>{x.preventDefault();drop.classList.add('drag')}));['dragleave','drop'].forEach(e=>drop.addEventListener(e,x=>{x.preventDefault();drop.classList.remove('drag')}));drop.addEventListener('drop',e=>{if(e.dataTransfer.files.length){file.files=e.dataTransfer.files;file.dispatchEvent(new Event('change'))}});
-close.onclick=()=>{modal.classList.remove('show');close.textContent='Tutup';const result=document.getElementById('downloadResult');if(result)result.remove();};buy.onclick=()=>{window.open('https://wa.me/6289616438173?text='+encodeURIComponent('Halo Bang, Saya Mau Isi Paket'),'_blank','noopener')};document.getElementById('claimKey').onclick=()=>{const key=document.getElementById('claimKeyInput').value.trim();if(!key){document.getElementById('claimKeyInput').focus();return}modal.classList.add('show');document.getElementById('modalTitle').textContent='Claim Akun';document.getElementById('modalText').textContent='Key diterima. Verifikasi akun akan dilakukan oleh API server.'};
-const stars=document.getElementById('stars');for(let i=0;i<78;i++){const s=document.createElement('i');s.className='star';s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';s.style.setProperty('--l',(55+Math.random()*155)+'px');s.style.setProperty('--r',(-68+Math.random()*136)+'deg');s.style.setProperty('--x1',(-260+Math.random()*520)+'px');s.style.setProperty('--y1',(-210+Math.random()*420)+'px');s.style.setProperty('--x2',(-520+Math.random()*1040)+'px');s.style.setProperty('--y2',(-410+Math.random()*820)+'px');s.style.setProperty('--x3',(-300+Math.random()*600)+'px');s.style.setProperty('--y3',(-240+Math.random()*480)+'px');s.style.setProperty('--m',(12+Math.random()*20)+'s');s.style.setProperty('--d',(1.5+Math.random()*3)+'s');s.style.animationDelay=(-Math.random()*32)+'s';stars.appendChild(s)}
-document.querySelectorAll('.stars .star').forEach(s=>{s.style.setProperty('--x1',(-110+Math.random()*220)+'px');s.style.setProperty('--y1',(-90+Math.random()*180)+'px');s.style.setProperty('--x2',(-180+Math.random()*360)+'px');s.style.setProperty('--y2',(-150+Math.random()*300)+'px');s.style.setProperty('--x3',(-110+Math.random()*220)+'px');s.style.setProperty('--y3',(-90+Math.random()*180)+'px');s.style.setProperty('--m',(9+Math.random()*13)+'s');s.style.animationDelay=(-Math.random()*20)+'s'});
-
+close.onclick=()=>{modal.classList.remove('show');close.textContent='Tutup';const result=document.getElementById('downloadResult');if(result)result.remove();};document.getElementById('claimKey').onclick=()=>{const key=document.getElementById('claimKeyInput').value.trim();if(!key){document.getElementById('claimKeyInput').focus();return}modal.classList.add('show');document.getElementById('modalTitle').textContent='Claim Akun';document.getElementById('modalText').textContent='Key diterima. Verifikasi akun akan dilakukan oleh API server.'};
 // LIVE CUSTOMER AUTH + WALLET
 const claimBtn=document.getElementById('claimKey'),claimInput=document.getElementById('claimKeyInput'),claimUsernameInput=document.getElementById('claimUsernameInput');
 const walletBadge=document.querySelector('.wallet-title .badge');
 const logoutBtn=document.getElementById('customerLogout');
-const walletStats=document.querySelectorAll('.wallet-stat b');
-const walletProgressHead=document.querySelector('.wallet-progress-head strong');
-const walletProgressBar=document.querySelector('.wallet-progress .bar i');
-const walletBottomCost=document.querySelector('.wallet-bottom strong');
 
 let customerAuthenticated=false;
 let customerUsername='';
@@ -541,14 +527,9 @@ function setWallet(d){
   const balance=Number(wallet?.coin_balance ?? wallet?.coins ?? wallet?.balance ?? d?.customer?.coin_balance ?? d?.coin_balance ?? 0);
   const used=Number(wallet?.encode_used ?? wallet?.encodes_used ?? wallet?.usage_count ?? wallet?.completed_jobs ?? d?.encode_used ?? d?.encodes_used ?? d?.usage_count ?? 0);
   const topup=Number(wallet?.topup_count ?? wallet?.topups ?? d?.topup_count ?? d?.topups ?? 0);
-  if(walletStats[0])walletStats[0].textContent="Aktif";
-  if(walletStats[1])walletStats[1].textContent=used;
-  if(walletStats[2])walletStats[2].textContent=topup;
   if(walletBadge){walletBadge.textContent="AKUN TERHUBUNG";walletBadge.className="badge"}
   setCustomerAuth(true,balance);
   if(window.goldenRefreshSubscription)window.goldenRefreshSubscription();
-  if(walletProgressHead)walletProgressHead.textContent='Akses langganan aktif';
-  if(walletProgressBar)walletProgressBar.style.width='0%';
 }
 let customerLastActivity=Date.now();
 ['pointerdown','keydown','touchstart','wheel','click'].forEach(eventName=>{
@@ -627,7 +608,7 @@ claimBtn.onclick=async()=>{
     }
     await loadJobHistory();
     if(window.goldenRefreshSubscription)await window.goldenRefreshSubscription();
-    const balance=Number(d?.coin_balance ?? d?.customer?.coin_balance ?? d?.customer?.coins ?? d?.customer?.balance ?? walletStats[0]?.textContent ?? 0);
+    const balance=Number(d?.coin_balance ?? d?.customer?.coin_balance ?? d?.customer?.coins ?? d?.customer?.balance ?? 0);
     document.getElementById('modalTitle').textContent='Akun Berhasil Terhubung';
     document.getElementById('modalText').textContent='Claim berhasil. Akun berhasil terhubung. Status paket langganan tersedia pada panel paket.';
     claimInput.value='';
@@ -746,69 +727,4 @@ async function runTikTokAnalytics(){
 }
 if(checkerChoose)checkerChoose.addEventListener('click',runTikTokAnalytics);
 if(checkerUrl)checkerUrl.addEventListener('keydown',event=>{if(event.key==='Enter'){event.preventDefault();runTikTokAnalytics()}});
-
-/* Interactive cyberpunk motion controller. Randomizes visual preset per interaction. */
-(function(){
- const root=document.querySelector('.app');if(!root)return;
- const presets=['pulse','float','glitch','orbit','scan'];
- const glow=document.createElement('div');glow.className='cursor-glow';glow.setAttribute('aria-hidden','true');
- const trail=document.createElement('div');trail.className='cursor-trail';trail.setAttribute('aria-hidden','true');
- document.body.append(glow,trail);
- const reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
- const coarsePointer=window.matchMedia&&window.matchMedia('(hover: none), (pointer: coarse)').matches;
- let lastPreset='',motionTimer=0,trailX=0,trailY=0,framePending=false;
- const choosePreset=()=>{let choices=presets.filter(p=>p!==lastPreset);const next=choices[Math.floor(Math.random()*choices.length)]||presets[0];lastPreset=next;root.dataset.motion=next;root.classList.remove('motion-change');void root.offsetWidth;root.classList.add('motion-change');clearTimeout(motionTimer);motionTimer=setTimeout(()=>root.classList.remove('motion-change'),720)};
- const updatePointer=e=>{glow.style.left=e.clientX+'px';glow.style.top=e.clientY+'px';if(!framePending){framePending=true;requestAnimationFrame(()=>{trail.style.left=trailX+'px';trail.style.top=trailY+'px';framePending=false})}};
- document.addEventListener('pointermove',e=>{
-   updatePointer(e);
-   const target=e.target.closest&&e.target.closest('button,a,.btn,.mode-btn');
-   if(target&&e.pointerType==='mouse'){
-     glow.classList.add('active');trail.classList.add('active');
-     const r=target.getBoundingClientRect();target.style.setProperty('--mx',Math.max(0,Math.min(100,(e.clientX-r.left)/r.width*100))+'%');target.style.setProperty('--my',Math.max(0,Math.min(100,(e.clientY-r.top)/r.height*100))+'%');
-     trailX=e.clientX;trailY=e.clientY;target.style.setProperty('--cursor-x',(e.clientX-r.left)+'px');target.style.setProperty('--cursor-y',(e.clientY-r.top)+'px');
-   }else{glow.classList.remove('active');trail.classList.remove('active')}
- });
- document.addEventListener('pointerdown',e=>{
-   const target=e.target.closest&&e.target.closest('button,a,.btn,.mode-btn');
-   if(!target||target.disabled||reduced||coarsePointer)return;
-   choosePreset();
-   const r=target.getBoundingClientRect(),size=Math.max(r.width,r.height)*.65;
-   const ripple=document.createElement('span');ripple.className='cursor-ripple';ripple.style.width=size+'px';ripple.style.height=size+'px';ripple.style.left=(e.clientX-r.left-size/2)+'px';ripple.style.top=(e.clientY-r.top-size/2)+'px';target.appendChild(ripple);setTimeout(()=>ripple.remove(),720);
- });
- document.addEventListener('click',e=>{
-   if(reduced||coarsePointer)return;
-   const target=e.target.closest&&e.target.closest('button,a,[role="button"],.mode-btn');
-   if(!target)return;
-   /* Keep native, predictable anchor scrolling; no randomized scroll animation. */
- });
- root.dataset.motion=presets[Math.floor(Math.random()*presets.length)];
- if(reduced){root.removeAttribute('data-motion');return}
- // Initial reveal stagger, without changing hidden/conditional UI.
- document.querySelectorAll('.hero,.grid>.card,.grid>.side,.section,.footer').forEach((el,i)=>{el.style.animationDelay=Math.min(i*55,330)+'ms'});
-})();
-
-
-/* Neon precision interactions: give non-button controls subtle responsive feedback too. */
-(function(){
- const app=document.querySelector('.app');if(!app)return;
- const reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
- document.querySelectorAll('.card,.step,.metric,.wallet-stat,.history-item').forEach((el,i)=>{el.style.setProperty('--component-delay',((i%9)*.17)+'s')});
- document.addEventListener('focusin',e=>{const el=e.target;if(el.matches('input,textarea,select')){el.style.borderColor='#62f3ff';el.style.boxShadow='0 0 0 3px rgba(98,243,255,.1),0 0 20px rgba(98,243,255,.08)'}});
- document.addEventListener('focusout',e=>{const el=e.target;if(el.matches('input,textarea,select')){el.style.borderColor='';el.style.boxShadow=''}});
- if(reduce)return;
- const targets='.card,.step,.metric,.wallet-stat,.feature,.signal,.history-item,.drop,.mode-btn,.btn';
- document.addEventListener('pointermove',e=>{
-   if(e.pointerType!=='mouse')return;
-   const el=e.target.closest&&e.target.closest(targets);if(!el)return;
-   const r=el.getBoundingClientRect();
-   el.style.setProperty('--pointer-x',((e.clientX-r.left)/Math.max(r.width,1)*100)+'%');
-   el.style.setProperty('--pointer-y',((e.clientY-r.top)/Math.max(r.height,1)*100)+'%');
- });
- document.addEventListener('click',e=>{
-   const el=e.target.closest&&e.target.closest('button,a,[role="button"],.mode-btn');if(!el)return;
-   const choices=['pulse','float','glitch','orbit','scan'];let next=app.dataset.motion;
-   while(next===app.dataset.motion)next=choices[Math.floor(Math.random()*choices.length)];
-   app.dataset.motion=next;
- });
-})();
 
