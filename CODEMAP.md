@@ -145,3 +145,14 @@ The former 32 body-level inline style blocks are now grouped into 10 external st
 | `10-upload-notes-and-ultimate-button.css` | Upload mode notes, mobile guide refinements and ULTIMATE button presentation |
 
 These files are presentation-only. Their selectors, declarations, values, breakpoints, and source order are not intentionally redesigned in this extraction. The body-positioned links preserve the original placement relative to intervening markup and scripts. The deploy workflow already copies the complete `assets/` tree, so these stylesheets are included in production deployments.
+
+
+## JavaScript dependency audit
+
+- `assets/js/00-core-customer-runtime.js` owns the shared customer workflow state and remains a cohesive runtime boundary.
+- `assets/js/11-tiktok-analytics.js` is isolated: it owns the TikTok checker DOM, calls the configured public analytics endpoint, and maps the returned metadata into its result fields. It is loaded immediately after the core runtime at the former inline execution point.
+- `assets/js/03-subscription-customer-ui.js` consumes `window.GOLDEN_PLATFORM`, shared subscription/account DOM and the runtime's customer state/refresh hooks. Keep it after the core runtime; do not treat it as an independent core replacement.
+- `assets/js/06-vip-public-sync.js` reads `window.GOLDEN_PLATFORM` and the public VIP package grid. Keep its current position after the core runtime and subscription UI.
+- The remaining numbered UI assets are presentation/interaction helpers with their own DOM targets. They remain separate files and retain their current order.
+- The small anti-frame and canonical-redirect bootstrap scripts remain inline near the document start to preserve their early execution. JSON-LD is structured data, not executable application JavaScript.
+- No further core split or script reordering is justified by this audit. Do not split shared workflow functions by name alone; trace state, callers and initialization order first.
