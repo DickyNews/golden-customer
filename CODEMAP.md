@@ -163,3 +163,11 @@ These files are presentation-only. Their selectors, declarations, values, breakp
 - Section 08 (`#payment-options`, Metode Pembayaran) and Section 09 (`#job-history`, Riwayat Pemrosesan) were removed from the customer page at the user's request.
 - The core runtime safely tolerates the absent history container and does not render or fetch history when `#historyList` is not present. No upload, payment initiation, wallet, authentication, job processing, progress, download or refund API contract was changed.
 - TikTok Analytics remains the next section in the page flow. Payment initiation controls elsewhere in the customer workflow are not part of the removed informational payment-method panel and remain intact.
+
+
+## TikTok Analytics — Graphite Professional theme
+
+- The dedicated stylesheet `assets/css/tiktok-analytics-professional.css` is loaded after the shared customer stylesheet and is scoped exclusively to `#tiktok-analytics`.
+- The visual system uses flat graphite surfaces, restrained gray borders, readable metadata cards, and NVIDIA green for primary actions and selected data accents. Gradients, neon glow, and decorative shadows are explicitly removed within this section.
+- Desktop uses a balanced two-column analyzer/results layout; mobile stacks the panels and keeps metadata in a compact two-column grid.
+- HTML structure, DOM IDs, `assets/js/11-tiktok-analytics.js`, checker validation, endpoint, request, response mapping, and event handlers are unchanged.

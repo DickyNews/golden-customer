@@ -1,0 +1,283 @@
+/* TikTok Analytics — Graphite Professional
+   Presentation-only stylesheet. Scoped to #tiktok-analytics.
+   Flat matte surfaces; NVIDIA green accents; no gradients or glow. */
+#tiktok-analytics{
+  --ta-bg:#090b0a;
+  --ta-panel:#111412;
+  --ta-panel-soft:#151916;
+  --ta-border:#303832;
+  --ta-border-soft:#252c27;
+  --ta-text:#eef1ed;
+  --ta-muted:#a3aca5;
+  --ta-green:#76b900;
+  --ta-green-soft:#253719;
+  color:var(--ta-text)!important;
+  background:var(--ta-bg)!important;
+  border:1px solid var(--ta-border)!important;
+  border-radius:18px!important;
+  box-shadow:none!important;
+  padding:24px!important;
+  margin:22px auto 28px!important;
+  max-width:1380px!important;
+}
+#tiktok-analytics>h2{
+  color:var(--ta-text)!important;
+  font-size:clamp(24px,2.5vw,30px)!important;
+  font-weight:700!important;
+  letter-spacing:-.025em!important;
+  line-height:1.2!important;
+  text-align:center!important;
+  margin:0 0 10px!important;
+}
+#tiktok-analytics .analytics-intro,
+#tiktok-analytics .analytics-long-intro{
+  color:var(--ta-muted)!important;
+  font-size:14px!important;
+  line-height:1.55!important;
+  text-align:center!important;
+}
+#tiktok-analytics .analytics-intro{margin:0 auto 14px!important}
+#tiktok-analytics .analytics-toggle{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:9px!important;
+  min-height:40px!important;
+  margin:0 auto!important;
+  padding:9px 18px!important;
+  color:var(--ta-text)!important;
+  background:#171c18!important;
+  border:1px solid #46513f!important;
+  border-radius:999px!important;
+  box-shadow:none!important;
+  font-size:13px!important;
+  font-weight:650!important;
+}
+#tiktok-analytics .analytics-toggle:hover{
+  color:#fff!important;
+  background:#202820!important;
+  border-color:var(--ta-green)!important;
+  filter:none!important;
+}
+#tiktok-analytics #analyticsExpandable[hidden]{display:none!important}
+#tiktok-analytics #analyticsExpandable:not([hidden]){
+  display:block!important;
+  margin-top:18px!important;
+}
+#tiktok-analytics .analytics-long-intro{
+  margin:0 auto 16px!important;
+}
+#tiktok-analytics .analytics{
+  display:grid!important;
+  grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr)!important;
+  align-items:start!important;
+  gap:16px!important;
+  margin-top:0!important;
+}
+#tiktok-analytics .analytics>.card,
+#tiktok-analytics .analytics-upload,
+#tiktok-analytics .analytics-panel{
+  min-width:0!important;
+  padding:18px!important;
+  color:var(--ta-text)!important;
+  background:var(--ta-panel)!important;
+  border:1px solid var(--ta-border)!important;
+  border-radius:15px!important;
+  box-shadow:none!important;
+}
+#tiktok-analytics .card-head{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  gap:12px!important;
+  padding:0 0 13px!important;
+  margin:0 0 14px!important;
+  border-bottom:1px solid var(--ta-border-soft)!important;
+}
+#tiktok-analytics .card-head h2{
+  color:var(--ta-text)!important;
+  font-size:20px!important;
+  font-weight:680!important;
+  line-height:1.25!important;
+  margin:0 0 5px!important;
+}
+#tiktok-analytics .mini,
+#tiktok-analytics .signal-label{
+  color:var(--ta-muted)!important;
+  font-size:13px!important;
+  line-height:1.45!important;
+}
+#tiktok-analytics .pill,
+#tiktok-analytics .badge,
+#tiktok-analytics .signal .badge{
+  color:#b8dc8a!important;
+  background:#1b2813!important;
+  border:1px solid #40582b!important;
+  box-shadow:none!important;
+}
+#tiktok-analytics .checker-drop{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:13px!important;
+  min-height:260px!important;
+  padding:22px!important;
+  background:#0c100d!important;
+  border:1px dashed #46513f!important;
+  border-radius:12px!important;
+  box-shadow:none!important;
+  text-align:center!important;
+}
+#tiktok-analytics .upload-icon{
+  display:grid!important;
+  place-items:center!important;
+  width:54px!important;
+  height:54px!important;
+  color:var(--ta-green)!important;
+  background:#182114!important;
+  border:1px solid #40582b!important;
+  border-radius:13px!important;
+  box-shadow:none!important;
+}
+#tiktok-analytics #checkerTitle{
+  color:var(--ta-text)!important;
+  font-size:17px!important;
+  font-weight:650!important;
+}
+#tiktok-analytics #checkerText{
+  color:var(--ta-muted)!important;
+  font-size:13px!important;
+  line-height:1.5!important;
+  overflow-wrap:anywhere!important;
+}
+#tiktok-analytics .video-preview{
+  display:block!important;
+  max-width:min(100%,240px)!important;
+  max-height:220px!important;
+  object-fit:contain!important;
+  border:1px solid var(--ta-border)!important;
+  border-radius:10px!important;
+}
+#tiktok-analytics input,
+#tiktok-analytics textarea,
+#tiktok-analytics select{
+  width:100%!important;
+  max-width:100%!important;
+  min-width:0!important;
+  min-height:46px!important;
+  padding:11px 13px!important;
+  color:var(--ta-text)!important;
+  background:#080b09!important;
+  border:1px solid #3b463e!important;
+  border-radius:10px!important;
+  box-shadow:none!important;
+  font-size:14px!important;
+}
+#tiktok-analytics input::placeholder,
+#tiktok-analytics textarea::placeholder{color:#78837b!important}
+#tiktok-analytics input:focus,
+#tiktok-analytics textarea:focus,
+#tiktok-analytics select:focus{
+  outline:2px solid var(--ta-green)!important;
+  outline-offset:2px!important;
+  border-color:var(--ta-green)!important;
+  box-shadow:none!important;
+}
+#tiktok-analytics button.btn,
+#tiktok-analytics #checkerChoose{
+  min-height:44px!important;
+  padding:11px 20px!important;
+  color:#10150b!important;
+  background:var(--ta-green)!important;
+  border:1px solid var(--ta-green)!important;
+  border-radius:10px!important;
+  box-shadow:none!important;
+  font-weight:700!important;
+  text-shadow:none!important;
+  filter:none!important;
+  transform:none!important;
+}
+#tiktok-analytics button.btn:hover,
+#tiktok-analytics #checkerChoose:hover{
+  color:#080b06!important;
+  background:#86c92b!important;
+  border-color:#86c92b!important;
+  box-shadow:none!important;
+  filter:none!important;
+}
+#tiktok-analytics button:focus-visible{
+  outline:2px solid var(--ta-green)!important;
+  outline-offset:3px!important;
+  box-shadow:none!important;
+}
+#tiktok-analytics .metric-grid{
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:10px!important;
+  margin:0!important;
+}
+#tiktok-analytics .metric{
+  min-width:0!important;
+  min-height:92px!important;
+  padding:13px!important;
+  background:var(--ta-panel-soft)!important;
+  border:1px solid var(--ta-border)!important;
+  border-radius:12px!important;
+  box-shadow:none!important;
+}
+#tiktok-analytics .metric span{
+  display:block!important;
+  color:var(--ta-muted)!important;
+  font-size:11px!important;
+  font-weight:600!important;
+  letter-spacing:.045em!important;
+  line-height:1.4!important;
+  text-transform:uppercase!important;
+}
+#tiktok-analytics .metric b,
+#tiktok-analytics .analytics-extra b,
+#tiktok-analytics .signal strong{
+  display:block!important;
+  margin-top:8px!important;
+  color:#a8d66b!important;
+  font-size:17px!important;
+  font-weight:700!important;
+  line-height:1.35!important;
+  overflow-wrap:anywhere!important;
+  word-break:break-word!important;
+}
+#tiktok-analytics .analytics-extra{margin-top:10px!important}
+#tiktok-analytics .signal{
+  color:var(--ta-text)!important;
+  background:var(--ta-panel-soft)!important;
+  border:1px solid var(--ta-border)!important;
+  border-radius:12px!important;
+  box-shadow:none!important;
+}
+#tiktok-analytics .signal strong{color:#a8d66b!important}
+@media(max-width:800px){
+  #tiktok-analytics{
+    width:calc(100% - 20px)!important;
+    max-width:none!important;
+    padding:18px 14px!important;
+    margin:16px auto 22px!important;
+    border-radius:15px!important;
+  }
+  #tiktok-analytics .analytics{
+    grid-template-columns:minmax(0,1fr)!important;
+    gap:12px!important;
+  }
+  #tiktok-analytics .analytics>.card,
+  #tiktok-analytics .analytics-upload,
+  #tiktok-analytics .analytics-panel{padding:14px!important}
+  #tiktok-analytics .checker-drop{min-height:220px!important;padding:16px!important}
+  #tiktok-analytics .metric-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+  #tiktok-analytics .metric{min-height:84px!important;padding:11px!important}
+  #tiktok-analytics .metric b{font-size:15px!important}
+}
+@media(max-width:360px){
+  #tiktok-analytics{padding:15px 11px!important}
+  #tiktok-analytics .metric{padding:9px!important}
+  #tiktok-analytics .metric span{font-size:10px!important}
+  #tiktok-analytics .metric b{font-size:14px!important}
+}
