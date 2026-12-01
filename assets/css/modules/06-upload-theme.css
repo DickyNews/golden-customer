@@ -1,0 +1,484 @@
+/* Golden Customer CSS module: Upload panel, machine controls and upload layout
+ * Original style blocks retained in source order; declarations are not rewritten.
+ */
+/* Original style block: rtxfury-nvidia-theme-2026 | index.html line 3022 */
+
+/* RTXFury-inspired theme: graphite black, restrained NVIDIA green, neutral glass. */
+:root{
+ --bg:#050506!important;--surface:#0D0D12!important;--surface2:#15151B!important;
+ --line:rgba(255,255,255,.10)!important;--text:#F5F5F7!important;--muted:#9E9EA6!important;
+ --accent:#76B900!important;--accent2:#8AC919!important;--glow:rgba(118,185,0,.10)!important;
+ --green:#76B900!important;--green-bright:#8AC919!important;--green-dim:rgba(118,185,0,.09)!important;
+}
+html,body{background:#050506!important;color:#F5F5F7!important}
+body{background-image:none!important}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid #76B900!important;outline-offset:3px}
+.grid>.card.upload{
+ border-color:rgba(118,185,0,.38)!important;
+ background:linear-gradient(145deg,rgba(118,185,0,.055),transparent 45%),#0D0D12!important;
+ box-shadow:0 0 0 1px rgba(118,185,0,.035)!important;
+}
+.grid>.card.upload .machine-columns{gap:10px!important}
+.grid>.card.upload .machine-card,
+.grid>.card.upload .machine-card.inject-machine,
+.grid>.card.upload .machine-card.hdr-machine{
+ background:linear-gradient(160deg,rgba(118,185,0,.075),rgba(13,13,18,.98) 62%)!important;
+ border:1px solid rgba(118,185,0,.35)!important;
+ box-shadow:none!important;
+}
+.grid>.card.upload .machine-card>.mode-btn,
+.grid>.card.upload .machine-card>.mode-btn:link,
+.grid>.card.upload .machine-card>.mode-btn:visited,
+.grid>.card.upload .machine-card>.mode-btn:hover,
+.grid>.card.upload .machine-card>.mode-btn:focus,
+.grid>.card.upload .machine-card>.mode-btn:active{
+ background:#10130b!important;
+ background-image:linear-gradient(135deg,#18230b 0%,#0d1109 68%,#0b0c0b 100%)!important;
+ border:1px solid rgba(118,185,0,.7)!important;
+ color:#F5F5F7!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 5px 18px rgba(0,0,0,.28)!important;
+}
+.grid>.card.upload .machine-card>.mode-btn::before,
+.grid>.card.upload .machine-card>.mode-btn::after{border-color:#76B900!important;box-shadow:none!important}
+.grid>.card.upload .machine-card>.mode-btn *,
+.grid>.card.upload .machine-card>.mode-btn small,
+.grid>.card.upload .machine-card>.mode-btn #sdrPrice,
+.grid>.card.upload .machine-card>.mode-btn #hdrPrice{color:#F5F5F7!important}
+.grid>.card.upload .machine-details,
+.grid>.card.upload .machine-details>summary{
+ border-color:rgba(118,185,0,.32)!important;color:#8AC919!important;
+}
+.grid>.card.upload .machine-notes{color:#C9D0C0!important}
+.grid>.card.upload .machine-notes li::marker,
+.grid>.card.upload .hdr-machine .machine-notes li::marker{color:#8AC919!important}
+.grid>.card.upload .machine-card:hover{border-color:rgba(138,201,25,.65)!important;box-shadow:0 8px 24px rgba(0,0,0,.25)!important}
+.grid>.card.upload .machine-card>.mode-btn:hover{filter:brightness(1.12)!important}
+.grid>.card.upload .machine-card>.mode-btn:active{filter:brightness(.94)!important}
+.vip-tier-cta,.maximum .vip-tier-cta,.ultimate .vip-tier-cta{
+ background:linear-gradient(135deg,#76B900,#8AC919)!important;color:#101407!important;
+ border:1px solid rgba(180,230,95,.7)!important;box-shadow:0 5px 18px rgba(118,185,0,.14)!important;
+}
+.vip-tier-icon,.maximum .vip-tier-icon,.ultimate .vip-tier-icon{
+ color:#8AC919!important;border-color:rgba(118,185,0,.5)!important;
+ background:radial-gradient(circle,rgba(118,185,0,.12),rgba(0,0,0,.25))!important;
+}
+#vip-packages .vip-tier-grid::-webkit-scrollbar-thumb{background:#76B900!important}
+button:not(:disabled):hover,.btn:hover,.btn-primary:hover{filter:brightness(1.08)}
+/* Replace the former purple/cyan neon edge details with quiet green highlights. */
+.grid>.card.upload .machine-card,
+.grid>.card.upload .machine-card::before,
+.grid>.card.upload .machine-card::after{--machine-accent:#76B900!important}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
+}
+
+
+/* Original style block: rtxfury-full-green-controls-2026 | index.html line 3092 */
+
+/* Full theme pass: remove remaining purple/magenta/cyan controls and accents. */
+:root{--accent:#76B900!important;--accent2:#8AC919!important;--green:#76B900!important;--green-bright:#8AC919!important;--purple:#76B900!important;--pink:#8AC919!important;--cyan:#8AC919!important}
+a:not(.machine-card>.mode-btn),summary,.social-link-arrow,.upload-icon,.hero-ornament,.hero-ornament-bottom{accent-color:#76B900}
+.btn,.button,.btn-primary,.btn-secondary,.free-inject-btn,
+button.btn,button.button,input[type=submit],input[type=button],
+.vip-tier-cta,.social-pill,.social-link-arrow{
+ border-color:rgba(118,185,0,.6)!important;
+}
+.btn-primary,.btn.btn-primary,.button.primary,.free-inject-btn,
+input[type=submit],input[type=button],.vip-tier-cta{
+ background:#76B900!important;
+ background-image:linear-gradient(135deg,#76B900,#8AC919)!important;
+ color:#101407!important;
+ box-shadow:0 4px 14px rgba(118,185,0,.13)!important;
+}
+.btn-secondary,.btn.btn-secondary{
+ background:#11130d!important;background-image:linear-gradient(145deg,#171d10,#10110d)!important;
+ color:#f5f5f7!important;border-color:rgba(118,185,0,.48)!important;
+}
+button:not(.machine-card>.mode-btn),.button,.social-pill,.social-link-arrow,
+.hero-social a,.hero-social-row a,.footer-social-links a,.tutorial-social,
+.youtube-social,.telegram-social,.tiktok-social,.instagram-social,.whatsapp-social{
+ --button-accent:#76B900!important;
+}
+.social-pill,.hero-social a,.hero-social-row a,.footer-social-links a,
+.tutorial-social,.youtube-social,.telegram-social,.tiktok-social,.instagram-social,.whatsapp-social{
+ background:rgba(118,185,0,.055)!important;
+ border-color:rgba(118,185,0,.35)!important;
+ box-shadow:none!important;
+}
+.hero-green-rule,.vip-badge,.vip-unlimited-pill,.vip-scroll-hint,
+.vip-tier-label,.vip-tier-rank,.social-owner-label{
+ border-color:rgba(118,185,0,.45)!important;
+ color:#8AC919!important;
+}
+.vip-badge,.vip-unlimited-pill,.vip-scroll-hint{
+ background:rgba(118,185,0,.09)!important;
+}
+.vip-tier,.vip-plan-card,.vip-plan,.vip-package-panel,.vip-tier-grid,
+.vip-tier-top,.vip-benefit,.vip-feature-icon,.vip-tier-icon{
+ border-color:rgba(118,185,0,.25)!important;
+}
+.vip-tier-price,.vip-tier-name,.vip-package-title,.vip-feature-icon,
+.vip-benefit-icon,.mode-title,.upload-icon,.hero-ornament{
+ color:#8AC919!important;
+}
+.machine-card,.machine-card.inject-machine,.machine-card.hdr-machine,
+.card.upload .machine-card,.vip-plan-card,.vip-tier,.vip-package-panel{
+ border-color:rgba(118,185,0,.35)!important;
+}
+.machine-details>summary,.machine-details summary,
+details>summary,.attention-summary{
+ color:#8AC919!important;border-color:rgba(118,185,0,.3)!important;
+}
+.machine-details summary::marker,details summary::marker{color:#76B900!important}
+[class*="purple"],[class*="magenta"],[class*="neon"]{
+ --accent:#76B900!important;--accent2:#8AC919!important;
+}
+button:hover,.btn:hover,.button:hover,.social-pill:hover,.vip-tier-cta:hover{
+ filter:brightness(1.08)!important;box-shadow:0 5px 18px rgba(118,185,0,.12)!important;
+}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{
+ outline:2px solid #8AC919!important;outline-offset:3px!important;
+}
+::selection{background:rgba(118,185,0,.35)!important;color:#fff!important}
+
+
+/* Original style block: rtxfury-purple-removal-hardfix | index.html line 3159 */
+
+/* High-specificity hard override for legacy machine styles carrying !important. */
+html body .app .grid>.card.upload .machine-columns .machine-card.inject-machine,
+html body .app .grid>.card.upload .machine-columns .machine-card.hdr-machine{
+ background:linear-gradient(150deg,rgba(118,185,0,.09),#0d0f0b 72%)!important;
+ background-color:#0d0f0b!important;
+ border:1px solid rgba(118,185,0,.48)!important;
+ border-top:2px solid #76B900!important;
+ box-shadow:0 8px 22px rgba(0,0,0,.24)!important;
+ color:#f5f5f7!important;
+}
+html body .app .grid>.card.upload .machine-columns .machine-card.inject-machine>#sdrBtn,
+html body .app .grid>.card.upload .machine-columns .machine-card.hdr-machine>#hdrBtn,
+html body .app .grid>.card.upload #freeInjectBtn,
+html body .app .grid>.card.upload .machine-columns .machine-card>.mode-btn,
+html body .app .grid>.card.upload .machine-columns .machine-card>.mode-btn:link,
+html body .app .grid>.card.upload .machine-columns .machine-card>.mode-btn:visited,
+html body .app .grid>.card.upload .machine-columns .machine-card>.mode-btn:hover,
+html body .app .grid>.card.upload .machine-columns .machine-card>.mode-btn:focus,
+html body .app .grid>.card.upload .machine-columns .machine-card>.mode-btn:active{
+ background:#10140b!important;
+ background-image:linear-gradient(145deg,#1a260d 0%,#11170b 58%,#0b0d09 100%)!important;
+ border:1px solid #76B900!important;
+ border-radius:15px!important;
+ color:#f5f5f7!important;
+ -webkit-text-fill-color:#f5f5f7!important;
+ box-shadow:inset 0 1px rgba(255,255,255,.08),0 4px 12px rgba(0,0,0,.24)!important;
+ text-shadow:none!important;
+}
+html body .app .grid>.card.upload .machine-columns .machine-card.inject-machine>#sdrBtn small,
+html body .app .grid>.card.upload .machine-columns .machine-card.inject-machine>#sdrBtn #sdrPrice,
+html body .app .grid>.card.upload .machine-columns .machine-card.inject-machine>#sdrBtn small::after,
+html body .app .grid>.card.upload .machine-columns .machine-card.hdr-machine>#hdrBtn small,
+html body .app .grid>.card.upload .machine-columns .machine-card.hdr-machine>#hdrBtn #hdrPrice,
+html body .app .grid>.card.upload .machine-columns .machine-card.hdr-machine>#hdrBtn small::after{
+ color:#8AC919!important;-webkit-text-fill-color:#8AC919!important;text-shadow:none!important;
+}
+html body .app .grid>.card.upload .machine-columns .machine-card.inject-machine>#sdrBtn::before,
+html body .app .grid>.card.upload .machine-columns .machine-card.hdr-machine>#hdrBtn::before,
+html body .app .grid>.card.upload #freeInjectBtn::before,
+html body .app .grid>.card.upload .machine-columns .machine-card.inject-machine>#sdrBtn::after,
+html body .app .grid>.card.upload .machine-columns .machine-card.hdr-machine>#hdrBtn::after,
+html body .app .grid>.card.upload #freeInjectBtn::after{
+ border-color:#76B900!important;color:#8AC919!important;-webkit-text-fill-color:#8AC919!important;
+}
+html body .app .grid>.card.upload .machine-details>summary,
+html body .app .grid>.card.upload .machine-details>summary:hover{
+ background:rgba(118,185,0,.055)!important;
+ border:1px solid rgba(118,185,0,.4)!important;
+ color:#8AC919!important;-webkit-text-fill-color:#8AC919!important;
+}
+html body .app .grid>.card.upload .machine-notes,
+html body .app .grid>.card.upload .machine-notes li,
+html body .app .grid>.card.upload .machine-notes li *{
+ color:#d7ddcf!important;-webkit-text-fill-color:#d7ddcf!important;text-shadow:none!important;
+}
+html body .app .grid>.card.upload .machine-notes li::marker,
+html body .app .grid>.card.upload .hdr-machine .machine-notes li::marker{color:#8AC919!important}
+html body .app .grid>.card.upload>.card-head .mini,
+html body .app .grid>.card.upload .card-head .mini,
+html body .app .grid>.card.upload .mode-title{
+ color:#f0f2ed!important;-webkit-text-fill-color:#f0f2ed!important;
+}
+html body .app .grid>.card.upload .upload-empty,
+html body .app .grid>.card.upload .drop,
+html body .app .grid>.card.upload .machine-notes,
+html body .app .grid>.card.upload .machine-details{
+ background-color:#0d0e0b!important;
+}
+html body .app .grid>.card.upload .upload-empty{
+ background-image:linear-gradient(145deg,rgba(118,185,0,.045),rgba(12,13,11,.98))!important;
+ border-color:rgba(118,185,0,.28)!important;
+}
+html body .app .grid>.card.upload .upload-icon{
+ color:#8AC919!important;background:rgba(118,185,0,.08)!important;box-shadow:none!important;
+}
+html body .app .grid>.card.upload .machine-card>.mode-btn:hover,
+html body .app .grid>.card.upload #freeInjectBtn:hover{
+ filter:brightness(1.1)!important;border-color:#8AC919!important;transform:none!important;
+}
+html body .app .grid>.card.upload .machine-card>.mode-btn:focus-visible,
+html body .app .grid>.card.upload #freeInjectBtn:focus-visible{
+ outline:2px solid #8AC919!important;outline-offset:3px!important;
+}
+
+
+/* Original style block: rtxfury-copy-symmetry-fix-2026 | index.html line 3244 */
+
+/* Upload guidance: neutral graphite surface, clean symmetric typography. */
+html body .app .grid>.card.upload #drop,
+html body .app .grid>.card.upload .drop,
+html body .app .grid>.card.upload .upload-empty{
+ background:#0d0f0b!important;
+ background-image:linear-gradient(145deg,rgba(118,185,0,.055),rgba(10,12,9,.98))!important;
+ border:1px solid rgba(118,185,0,.34)!important;
+ border-style:solid!important;
+ border-radius:24px!important;
+ box-shadow:inset 0 1px rgba(255,255,255,.035),0 8px 22px rgba(0,0,0,.2)!important;
+ color:#e8ebe4!important;
+ text-align:center!important;
+ padding:clamp(20px,4vw,30px)!important;
+}
+html body .app .grid>.card.upload #drop .upload-icon,
+html body .app .grid>.card.upload .drop .upload-icon{
+ color:#8AC919!important;background:rgba(118,185,0,.09)!important;
+ border:1px solid rgba(118,185,0,.28)!important;box-shadow:none!important;
+}
+html body .app .grid>.card.upload #drop #dropTitle,
+html body .app .grid>.card.upload .drop #dropTitle{
+ display:block!important;color:#f5f6f2!important;-webkit-text-fill-color:#f5f6f2!important;
+ font-size:clamp(19px,2.3vw,24px)!important;line-height:1.3!important;
+ font-weight:750!important;letter-spacing:-.025em!important;margin:0 0 8px!important;
+}
+html body .app .grid>.card.upload #drop #dropText,
+html body .app .grid>.card.upload .drop #dropText{
+ max-width:520px!important;margin:0 auto 18px!important;
+ color:#aeb4a7!important;-webkit-text-fill-color:#aeb4a7!important;
+ font-size:14px!important;line-height:1.65!important;text-align:center!important;
+}
+html body .app .grid>.card.upload #drop .android-files-note,
+html body .app .grid>.card.upload #drop .ios-files-note,
+html body .app .grid>.card.upload .drop .android-files-note,
+html body .app .grid>.card.upload .drop .ios-files-note{
+ display:block!important;max-width:590px!important;margin:12px auto 0!important;
+ padding:12px 14px!important;border:1px solid rgba(255,255,255,.075)!important;
+ border-radius:14px!important;background:rgba(255,255,255,.018)!important;
+ color:#c7ccc1!important;-webkit-text-fill-color:#c7ccc1!important;
+ font-size:14px!important;line-height:1.65!important;text-align:left!important;
+ text-wrap:pretty!important;
+}
+html body .app .grid>.card.upload #drop .android-files-note strong,
+html body .app .grid>.card.upload #drop .ios-files-note strong,
+html body .app .grid>.card.upload .drop .android-files-note strong,
+html body .app .grid>.card.upload .drop .ios-files-note strong{
+ display:inline!important;color:#8AC919!important;-webkit-text-fill-color:#8AC919!important;
+ font-size:14px!important;font-weight:750!important;letter-spacing:0!important;
+}
+html body .app .grid>.card.upload #drop .android-files-note b,
+html body .app .grid>.card.upload #drop .ios-files-note b,
+html body .app .grid>.card.upload .drop .android-files-note b,
+html body .app .grid>.card.upload .drop .ios-files-note b{
+ color:#f0f2ec!important;-webkit-text-fill-color:#f0f2ec!important;font-weight:650!important;
+}
+html body .app .grid>.card.upload #drop p,
+html body .app .grid>.card.upload .drop p{overflow-wrap:anywhere!important}
+html body .app .grid>.card.upload .machine-columns .machine-card.hdr-machine>#hdrBtn small{
+ font-size:0!important;
+}
+html body .app .grid>.card.upload .machine-columns .machine-card.hdr-machine>#hdrBtn small::after{
+ content:"KLIK DISINI"!important;font-size:14px!important;line-height:1.3!important;
+ letter-spacing:.06em!important;color:#8AC919!important;-webkit-text-fill-color:#8AC919!important;
+}
+@media(max-width:520px){
+ html body .app .grid>.card.upload #drop,
+ html body .app .grid>.card.upload .drop{padding:18px!important;border-radius:20px!important}
+ html body .app .grid>.card.upload #drop .android-files-note,
+ html body .app .grid>.card.upload #drop .ios-files-note,
+ html body .app .grid>.card.upload .drop .android-files-note,
+ html body .app .grid>.card.upload .drop .ios-files-note{
+   padding:11px 12px!important;font-size:13px!important;line-height:1.6!important;
+ }
+}
+
+
+/* Original style block: rtxfury-machine-label-alignment-2026 | index.html line 3320 */
+
+/* Align the two machine choices on identical title/subtitle baselines. */
+html body .app .grid>.card.upload .machine-columns{
+ align-items:stretch!important;
+}
+html body .app .grid>.card.upload .machine-columns>.machine-card{
+ display:flex!important;flex-direction:column!important;
+ align-items:stretch!important;justify-content:flex-start!important;
+ min-width:0!important;height:100%!important;box-sizing:border-box!important;
+}
+html body .app .grid>.card.upload .machine-columns>.machine-card>.mode-btn,
+html body .app .grid>.card.upload .machine-columns>.machine-card>#sdrBtn,
+html body .app .grid>.card.upload .machine-columns>.machine-card>#hdrBtn{
+ display:flex!important;flex-direction:column!important;
+ align-items:center!important;justify-content:center!important;
+ gap:18px!important;text-align:center!important;
+ width:100%!important;min-height:clamp(190px,23vw,240px)!important;
+ height:clamp(190px,23vw,240px)!important;
+ padding:24px 16px!important;box-sizing:border-box!important;
+ line-height:1.25!important;white-space:normal!important;
+}
+html body .app .grid>.card.upload .machine-columns>.machine-card>#sdrBtn,
+html body .app .grid>.card.upload .machine-columns>.machine-card>#hdrBtn{
+ font-size:clamp(17px,2.1vw,22px)!important;font-weight:800!important;
+ letter-spacing:-.015em!important;
+}
+html body .app .grid>.card.upload .machine-columns>.machine-card>#sdrBtn small,
+html body .app .grid>.card.upload .machine-columns>.machine-card>#hdrBtn small{
+ display:block!important;position:static!important;
+ width:100%!important;min-height:1.35em!important;height:auto!important;
+ margin:0!important;padding:0!important;
+ font-size:clamp(13px,1.55vw,16px)!important;
+ line-height:1.35!important;font-weight:750!important;
+ letter-spacing:.035em!important;text-align:center!important;
+ white-space:normal!important;overflow-wrap:anywhere!important;
+}
+html body .app .grid>.card.upload .machine-columns>.machine-card>#hdrBtn small::after{
+ display:block!important;font-size:inherit!important;line-height:inherit!important;
+}
+html body .app .grid>.card.upload .machine-columns>.machine-card>.machine-details{
+ margin-top:12px!important;flex:0 0 auto!important;
+}
+html body .app .grid>.card.upload .machine-columns>.machine-card>.machine-details>summary{
+ min-height:52px!important;display:flex!important;align-items:center!important;
+ justify-content:center!important;text-align:center!important;box-sizing:border-box!important;
+}
+@media(max-width:700px){
+ html body .app .grid>.card.upload .machine-columns>.machine-card>#sdrBtn,
+ html body .app .grid>.card.upload .machine-columns>.machine-card>#hdrBtn{
+  min-height:158px!important;height:158px!important;gap:14px!important;padding:18px 12px!important;
+ }
+ html body .app .grid>.card.upload .machine-columns>.machine-card>#sdrBtn small,
+ html body .app .grid>.card.upload .machine-columns>.machine-card>#hdrBtn small{
+  font-size:clamp(11px,3.3vw,14px)!important;
+ }
+}
+@media(max-width:380px){
+ html body .app .grid>.card.upload .machine-columns>.machine-card>#sdrBtn,
+ html body .app .grid>.card.upload .machine-columns>.machine-card>#hdrBtn{
+  min-height:146px!important;height:146px!important;gap:11px!important;padding:14px 9px!important;
+  font-size:15px!important;
+ }
+}
+
+
+/* Original style block: rtxfury-sitewide-nvidia-except-packages | index.html line 3384 */
+
+/* SITE-WIDE NVIDIA palette. Intentionally preserve subscription/package panels. */
+:root{
+ --accent:#76B900!important;--accent2:#8AC919!important;--green:#76B900!important;
+ --green-bright:#8AC919!important;--purple:#76B900!important;--pink:#8AC919!important;
+ --cyan:#8AC919!important;--glow:rgba(118,185,0,.12)!important;
+ --text-accent:#8AC919!important;
+}
+body{
+ background:#050605!important;color:#f0f2ed!important;
+}
+body :where(*):not(#subscriptionPanel *):not(#vip-packages *):not(.active-plan-card *){
+ scrollbar-color:#76B900 #0c0e0a;
+}
+body :where(a,button,input,select,textarea,summary):not(#subscriptionPanel *):not(#vip-packages *):not(.active-plan-card *){
+ accent-color:#76B900;
+}
+body :where(a,button,input,select,textarea,summary):focus-visible{
+ outline-color:#8AC919!important;
+}
+body :where(.app,.container,.main,.content,.page,.section,.card,.panel,.box,.modal,.dialog,.drawer,.dropdown,.popover,.tooltip,.notice,.alert,.empty-state,.upload-empty,.drop,.machine-details,.machine-card,.social-card,.social-pill,.social-link,.feature-card,.stat-card,.status-card,.info-card,.history-card,.job-card,.result-card,.file-card,.settings-card,.login-card,.auth-card,.wallet-card,.balance-card,.table-wrap,.table-container,.form-group,.input-wrap,.field,.nav,.navbar,.header,.footer):not(#subscriptionPanel *):not(#vip-packages *):not(.active-plan-card *){
+ border-color:rgba(118,185,0,.28)!important;
+}
+body :where(.card,.panel,.box,.modal,.dialog,.drawer,.dropdown,.popover,.tooltip,.notice,.alert,.empty-state,.upload-empty,.drop,.machine-details,.feature-card,.stat-card,.status-card,.info-card,.history-card,.job-card,.result-card,.file-card,.settings-card,.login-card,.auth-card,.wallet-card,.balance-card,.table-wrap,.table-container):not(#subscriptionPanel *):not(#vip-packages *):not(.active-plan-card *){
+ box-shadow:0 8px 24px rgba(0,0,0,.18)!important;
+}
+body :where(.btn,.button,.btn-primary,.btn-secondary,.primary-button,.secondary-button,.action-btn,.submit-btn,.login-btn,.logout-btn,.copy-btn,.download-btn,.upload-btn,.social-pill,.social-link,.tab,.tab-button,.nav-link,.pagination button,.modal button,[role=button]):not(#subscriptionPanel *):not(#vip-packages *):not(.active-plan-card *){
+ border-color:rgba(118,185,0,.55)!important;
+ transition:background-color .16s ease,border-color .16s ease,color .16s ease,box-shadow .16s ease!important;
+}
+body :where(.btn-primary,.primary-button,.submit-btn,.login-btn,.upload-btn,.download-btn,.action-primary,[data-variant=primary]):not(#subscriptionPanel *):not(#vip-packages *):not(.active-plan-card *){
+ background:#76B900!important;background-image:linear-gradient(135deg,#76B900,#8AC919)!important;
+ color:#101407!important;-webkit-text-fill-color:#101407!important;
+ box-shadow:0 4px 14px rgba(118,185,0,.12)!important;
+}
+body :where(.btn-secondary,.secondary-button,.action-secondary,.logout-btn,.copy-btn,.social-pill,.social-link,.tab,.tab-button,.nav-link,[role=button]):not(#subscriptionPanel *):not(#vip-packages *):not(.active-plan-card *){
+ background-color:#10130c!important;color:#e9eee2!important;-webkit-text-fill-color:#e9eee2!important;
+}
+body :where(a,button,.link,.accent,.highlight,.eyebrow,.section-label,.section-kicker,.icon,.icon-wrap,.badge,.pill,.chip,.status-badge,.check,.plus,.price-accent,.feature-icon,.social-icon,.nav-icon,.tab.active,.tab-button.active,.nav-link.active):not(#subscriptionPanel *):not(#vip-packages *):not(.active-plan-card *){
+ --accent:#76B900!important;
+}
+body :where(.badge,.pill,.chip,.status-badge,.eyebrow,.section-label,.section-kicker,.accent,.highlight,.icon-wrap,.feature-icon,.social-icon,.nav-icon,.tab.active,.tab-button.active,.nav-link.active):not(#subscriptionPanel *):not(#vip-packages *):not(.active-plan-card *){
+ border-color:rgba(118,185,0,.42)!important;color:#8AC919!important;-webkit-text-fill-color:#8AC919!important;
+}
+body :where(input,select,textarea):not(#subscriptionPanel *):not(#vip-packages *):not(.active-plan-card *){
+ background-color:#0c0e0a!important;color:#f0f2ed!important;
+ border-color:rgba(118,185,0,.3)!important;box-shadow:none!important;
+}
+body :where(input,select,textarea):focus:not(#subscriptionPanel *):not(#vip-packages *):not(.active-plan-card *){
+ border-color:#76B900!important;box-shadow:0 0 0 3px rgba(118,185,0,.12)!important;
+}
+body :where(progress,meter):not(#subscriptionPanel *):not(#vip-packages *):not(.active-plan-card *){
+ accent-color:#76B900!important;
+}
+body :where(hr,.divider,.separator):not(#subscriptionPanel *):not(#vip-packages *):not(.active-plan-card *){
+ border-color:rgba(118,185,0,.2)!important;
+}
+body :where(svg):not(#subscriptionPanel svg):not(#vip-packages svg):not(.active-plan-card svg) [stroke="#a855f7"],
+body :where(svg):not(#subscriptionPanel svg):not(#vip-packages svg):not(.active-plan-card svg) [stroke="#c084fc"],
+body :where(svg):not(#subscriptionPanel svg):not(#vip-packages svg):not(.active-plan-card svg) [stroke="#d946ef"],
+body :where(svg):not(#subscriptionPanel svg):not(#vip-packages svg):not(.active-plan-card svg) [stroke="#22d3ee"]{stroke:#76B900!important}
+body :where(svg):not(#subscriptionPanel svg):not(#vip-packages svg):not(.active-plan-card svg) [fill="#a855f7"],
+body :where(svg):not(#subscriptionPanel svg):not(#vip-packages svg):not(.active-plan-card svg) [fill="#c084fc"],
+body :where(svg):not(#subscriptionPanel svg):not(#vip-packages svg):not(.active-plan-card svg) [fill="#d946ef"]{fill:#76B900!important}
+body :where(*):not(#subscriptionPanel *):not(#vip-packages *):not(.active-plan-card *):focus-visible{
+ outline-color:#8AC919!important;
+}
+body ::selection{background:rgba(118,185,0,.35)!important;color:#fff!important}
+@media(prefers-reduced-motion:reduce){
+ body :where(*):not(#subscriptionPanel *):not(#vip-packages *):not(.active-plan-card *){
+  scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important;
+ }
+}
+
+
+/* Original style block: rtxfury-remove-idle-upload-copy-2026 | index.html line 3458 */
+
+/* Hide empty upload placeholder only; selected file name/size reappear via JS. */
+html body #drop #dropTitle:empty,
+html body #drop #dropText:empty{display:none!important}
+html body #drop #dropTitle:not(:empty),
+html body #drop #dropText:not(:empty){display:block}
+
+
+/* Original style block: rtxfury-final-layout-reorder-2026 | index.html line 3465 */
+
+html body .app .grid>.card.upload .mode-buttons.machine-columns{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:12px!important;width:100%!important;margin:12px auto 0!important}
+html body .app .grid>.card.upload .machine-columns>.machine-card.inject-machine{width:min(100%,680px)!important;max-width:680px!important;min-width:0!important;margin:0 auto!important;box-sizing:border-box!important}
+html body .app .grid>.card.upload .machine-columns>.machine-card.inject-machine>.mode-btn{width:100%!important;min-height:126px!important;height:126px!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:10px!important;padding:20px!important;text-align:center!important;box-sizing:border-box!important}
+html body .app .grid>.card.upload #drop{width:100%!important;box-sizing:border-box!important;margin:18px auto 0!important;min-height:220px!important;padding:24px!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;text-align:center!important}
+html body .app .grid>.card.upload #drop .upload-icon{display:none!important}
+html body .app .grid>.card.upload #drop #dropTitle:empty,html body .app .grid>.card.upload #drop #dropText:empty{display:none!important}
+html body .app .grid>.card.upload .hdr-machine{display:flex!important;flex-direction:column!important;align-items:stretch!important;width:min(100%,680px)!important;max-width:680px!important;min-width:0!important;margin:16px auto 0!important;box-sizing:border-box!important}
+html body .app .grid>.card.upload .hdr-machine>#hdrBtn{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:8px!important;width:100%!important;min-height:96px!important;height:auto!important;padding:20px!important;box-sizing:border-box!important;text-align:center!important}
+html body .app .grid>.card.upload .hdr-machine>#hdrBtn::before,html body .app .grid>.card.upload .inject-machine>#sdrBtn::before,html body .app .grid>.card.upload .hdr-machine>#hdrBtn::after,html body .app .grid>.card.upload .inject-machine>#sdrBtn::after{content:none!important;display:none!important}
+html body .app .grid>.card.upload .hdr-machine .machine-details,html body .app .grid>.card.upload .inject-machine .machine-details{width:100%!important;box-sizing:border-box!important}
+html body .app .grid>.card.upload .hdr-machine .machine-details>summary,html body .app .grid>.card.upload .inject-machine .machine-details>summary{min-height:48px!important;display:flex!important;align-items:center!important;justify-content:center!important;text-align:center!important}
+html body .app .grid>.card.upload .hdr-machine .machine-notes,html body .app .grid>.card.upload .inject-machine .machine-notes{text-align:left!important;line-height:1.65!important}
+html body .app .grid>.card.upload .card-head .mini{color:#e6e9e1!important}
+@media(max-width:700px){html body .app .grid>.card.upload .machine-columns>.machine-card.inject-machine,html body .app .grid>.card.upload .hdr-machine{width:100%!important;max-width:100%!important}html body .app .grid>.card.upload .machine-columns>.machine-card.inject-machine>.mode-btn{height:112px!important;min-height:112px!important;padding:16px 12px!important}html body .app .grid>.card.upload #drop{min-height:180px!important;padding:18px!important}html body .app .grid>.card.upload .hdr-machine>#hdrBtn{min-height:84px!important;padding:16px!important}}
+
+
+/* Original style block: rtxfury-hide-hdr-preserve-html-2026 | index.html line 3481 */
+
+/* HDR machine is intentionally hidden, not deleted. Keep the complete .hdr-machine HTML and its details below as a recoverable backup. */
+html body .app .grid>.card.upload .hdr-machine{display:none!important;visibility:hidden!important}
+
+

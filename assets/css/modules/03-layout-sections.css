@@ -1,0 +1,366 @@
+/* Golden Customer CSS module: Global layout, hero spacing, analytics, job history and VIP layout
+ * Original style blocks retained in source order; declarations are not rewritten.
+ */
+/* Original style block: CUSTOMER_SITE_COMPACT_PRO_LAYOUT | index.html line 1630 */
+
+/* Consistent compact spacing and typography across the customer site */
+:root{--compact-gap:14px}
+html{scroll-behavior:smooth}
+body{line-height:1.55}
+p,li{line-height:1.58}
+h1,h2,h3,h4{line-height:1.2;letter-spacing:-.02em;text-shadow:none!important}
+p,li,.section-intro,.hero-description{ text-shadow:none!important }
+button,a[role=button],.button,.btn{font-family:inherit;line-height:1.35}
+.card,.section,.panel,.section-card,.analytics-panel,.analytics-upload,.wallet-card,.claim-card,.pricing-card,.history-card,.payment-method,.payment-card,.feature-card,.chart-card,.step,.drop,.signal,.wallet-stat,.metric{box-sizing:border-box}
+.section{margin-top:22px!important;margin-bottom:22px!important;padding-top:20px!important;padding-bottom:20px!important}
+.section>h2,.section h2{margin-top:0!important;margin-bottom:12px!important}
+.section-intro{margin:0 auto 14px!important;max-width:850px}
+.card-head{margin-bottom:12px!important;gap:10px!important}
+.card-head .mini{line-height:1.4}
+.card,.wallet-card,.upload,.analytics-upload,.analytics-panel{padding:18px!important}
+.grid{gap:14px!important}
+.wallet-title{gap:10px!important;margin-bottom:12px!important}
+.wallet-title h2{margin:0!important}
+.claim-box{padding:14px!important}
+input,select,textarea{max-width:100%;box-sizing:border-box}
+input:not([type=checkbox]):not([type=radio]),select,textarea{min-height:42px}
+button,.button,.btn,.method-flow-action,.payment-option{min-height:40px}
+.hero{padding:34px 24px 24px!important;margin:8px auto 22px!important}
+.hero h1{line-height:1.05!important;margin:12px auto 16px!important;text-shadow:none!important}
+.hero-description{line-height:1.55!important;margin:0 auto 18px!important;max-width:850px}
+.hero-social{min-height:42px!important;padding:9px 14px!important;margin-bottom:10px!important;gap:9px!important}
+.social-owner-label{margin:8px auto 12px!important}
+.method-flow-attention{margin-top:16px!important;margin-bottom:14px!important;padding:13px 16px!important;gap:10px!important}
+.method-flow-attention .attention-summary,.method-flow-attention .attention-extra p{line-height:1.55!important}
+.method-flow-heading{margin:0 auto 14px!important;line-height:1.3!important}
+#method-flow .method-flow-track{gap:12px!important}
+#method-flow .method-flow-card{padding:18px!important;gap:10px!important}
+#method-flow .method-flow-num{width:44px!important;height:44px!important;font-size:20px!important}
+#method-flow .method-flow-icon .ui-icon{width:24px!important;height:24px!important}
+#method-flow .method-flow-card h3{margin:0 0 8px!important;line-height:1.25!important}
+#method-flow .method-flow-card p{line-height:1.55!important}
+#method-flow .method-flow-action{min-height:42px!important;padding:10px 12px!important;margin-top:12px!important;font-size:13px!important}
+.machine-columns{gap:12px!important}
+.machine-columns .machine-card{padding:14px!important;gap:10px!important}
+.machine-columns .machine-card>.mode-btn,.app .free-inject-btn{min-height:88px!important;height:auto!important;padding:14px 16px!important;line-height:1.25!important;font-size:15px!important;letter-spacing:0!important}
+.machine-columns .machine-card>.mode-btn small{font-size:11px!important;line-height:1.35!important}
+.machine-details{margin-top:8px!important}
+.machine-details>summary{min-height:38px!important;padding:9px 12px!important;font-size:13px!important}
+.machine-notes{margin:8px 0 0!important;padding-left:18px!important}
+.upload .card-head{margin-bottom:10px!important}
+#subscriptionPanel{margin:16px auto 18px!important;padding:16px!important;border-radius:16px!important}
+#subscriptionPanel h2,#subscriptionPanel h3{margin:0 0 8px!important}
+#customerSubscriptionPlans.subscription-plans-strip{gap:10px!important;padding:3px 2px 12px!important}
+#customerSubscriptionPlans.subscription-plans-strip>article{min-height:0!important;padding:14px!important}
+#payment-options.section{margin:18px auto!important}
+#payment-options .payment-options-panel{padding:16px!important;border-radius:18px!important}
+#payment-options .payment-options-heading h2{margin:0 0 12px!important;line-height:1.25!important}
+#payment-options .payment-options-grid{gap:10px!important}
+#payment-options a.payment-option{min-height:90px!important;padding:12px 8px!important;gap:7px!important}
+#payment-options a.payment-option svg,#payment-options a.payment-option img{width:auto!important;height:34px!important;max-width:100%!important}
+#payment-options .payment-options-note{margin:10px 0 0!important;line-height:1.45!important}
+#tiktok-analytics{padding:18px!important}
+#tiktok-analytics h2{margin-bottom:8px!important}
+#tiktok-analytics .section-intro{margin-bottom:12px!important}
+.footer{padding-top:18px!important;padding-bottom:20px!important;gap:8px!important}
+svg.ui-icon,.action-inline-icon{width:18px!important;height:18px!important;max-width:18px!important;max-height:18px!important}
+@media(max-width:800px),(pointer:coarse){
+ .section{margin-top:16px!important;margin-bottom:16px!important;padding-top:14px!important;padding-bottom:14px!important}
+ .card,.wallet-card,.upload,.analytics-upload,.analytics-panel{padding:14px!important}
+ .grid{gap:12px!important}
+ .hero{padding:26px 16px 18px!important;margin:6px auto 16px!important;border-radius:18px!important}
+ .hero h1{font-size:clamp(30px,8vw,44px)!important;margin:10px auto 12px!important}
+ .hero-description{font-size:14px!important;line-height:1.5!important;margin-bottom:14px!important}
+ .hero-social{width:min(100%,420px)!important;min-height:38px!important;padding:8px 11px!important;margin-bottom:8px!important;font-size:12px!important;line-height:1.35!important}
+ .hero-social svg,.hero-social img{width:19px!important;height:19px!important}
+ .social-owner-label{font-size:11px!important;letter-spacing:.12em!important;margin:6px auto 10px!important}
+ .method-flow-attention{width:calc(100% - 24px)!important;margin:12px auto 10px!important;padding:11px 12px!important;gap:7px!important}
+ .method-flow-attention .attention-summary,.method-flow-attention .attention-extra p{font-size:12px!important;line-height:1.5!important}
+ .method-flow-attention .attention-toggle{margin-top:6px!important;padding:5px 11px!important;font-size:11px!important}
+ .method-flow-heading{font-size:14px!important;margin-bottom:10px!important}
+ #method-flow .method-flow-track{gap:10px!important;padding:3px 2px 12px!important}
+ #method-flow .method-flow-card{padding:16px 14px!important;min-height:0!important;gap:8px!important}
+ #method-flow .method-flow-num{width:38px!important;height:38px!important;font-size:18px!important}
+ #method-flow .method-flow-card h3{font-size:17px!important;margin-bottom:6px!important}
+ #method-flow .method-flow-card p{font-size:13px!important;line-height:1.5!important}
+ #method-flow .method-flow-action{min-height:38px!important;margin-top:10px!important;padding:9px 10px!important;font-size:12px!important}
+ .machine-columns{gap:10px!important}
+ .machine-columns .machine-card{padding:10px!important;gap:8px!important}
+ .machine-columns .machine-card>.mode-btn,.app .free-inject-btn{min-height:76px!important;height:auto!important;padding:12px 12px!important;font-size:14px!important;border-radius:15px!important}
+ .machine-columns .machine-card>.mode-btn small{font-size:10px!important}
+ .free-inject-caption{margin:6px auto 0!important;font-size:12px!important;line-height:1.45!important;max-width:100%!important}
+ .machine-details>summary{min-height:34px!important;padding:8px 10px!important;font-size:12px!important}
+ #subscriptionPanel{margin:12px auto 14px!important;padding:12px!important;border-radius:14px!important}
+ #subscriptionPanel .subscription-heading{margin-bottom:8px!important}
+ #customerSubscriptionPlans.subscription-plans-strip>article{flex-basis:195px!important;width:195px!important;min-width:195px!important;max-width:195px!important;padding:12px!important}
+ #payment-options.section{margin:14px auto!important;padding:0!important}
+ #payment-options .payment-options-panel{padding:12px!important;border-radius:15px!important}
+ #payment-options .payment-options-heading h2{font-size:16px!important;margin-bottom:10px!important}
+ #payment-options .payment-options-grid{gap:8px!important}
+ #payment-options a.payment-option{min-height:76px!important;padding:9px 6px!important;font-size:12px!important}
+ #payment-options a.payment-option svg,#payment-options a.payment-option img{height:28px!important}
+ #payment-options .payment-options-note{font-size:11px!important;margin-top:8px!important}
+ #tiktok-analytics{padding:14px!important}
+ #tiktok-analytics h2{font-size:20px!important}
+ .footer{padding:14px 0 18px!important;font-size:11px!important}
+}
+@media(max-width:420px){
+ .section{padding-top:12px!important;padding-bottom:12px!important}
+ .hero{padding:22px 13px 16px!important}
+ .hero-social{font-size:11px!important}
+ .machine-columns .machine-card>.mode-btn,.app .free-inject-btn{font-size:13px!important}
+ #customerSubscriptionPlans.subscription-plans-strip>article{flex-basis:180px!important;width:180px!important;min-width:180px!important;max-width:180px!important}
+ #payment-options a.payment-option{min-height:70px!important;font-size:11px!important}
+}
+
+
+/* Original style block: HERO_SPACING_ALIGNMENT_FINAL | index.html line 1741 */
+
+/* Compact, centered hero and consistent horizontal boundaries on desktop + mobile */
+:root{--site-content-max:1160px;--site-gutter:clamp(12px,2.2vw,28px)}
+body{overflow-x:hidden}
+.app,main{min-width:0;overflow-x:clip}
+.container,.section,.footer,.hero,#method-flow,#payment-options,#subscriptionPanel,.method-flow-attention{width:min(var(--site-content-max),calc(100% - var(--site-gutter)*2))!important;max-width:var(--site-content-max)!important;margin-left:auto!important;margin-right:auto!important;box-sizing:border-box!important}
+.hero{padding:24px 24px 20px!important;margin-top:8px!important;margin-bottom:16px!important;border-radius:22px!important;text-align:center!important;display:flex!important;flex-direction:column!important;align-items:center!important;gap:0!important}
+.hero .eyebrow{margin:0 auto 10px!important;padding:7px 13px!important;font-size:11px!important;line-height:1.3!important}
+.hero h1{font-size:clamp(36px,4.2vw,64px)!important;line-height:1.04!important;letter-spacing:-.045em!important;margin:8px auto 12px!important;max-width:100%!important;text-align:center!important;text-shadow:none!important}
+.hero>p,.hero .hero-description{max-width:820px!important;font-size:15px!important;line-height:1.55!important;margin:0 auto 14px!important;padding:0!important;text-align:center!important;text-shadow:none!important}
+.hero>.hero-social{width:max-content!important;max-width:min(100%,420px)!important;min-height:38px!important;min-width:0!important;margin:0 auto 8px!important;padding:8px 13px!important;gap:8px!important;box-sizing:border-box!important;font-size:12px!important;line-height:1.3!important;white-space:normal!important}
+.hero>.hero-social svg,.hero>.hero-social img{width:19px!important;height:19px!important;flex:0 0 19px!important}
+.hero>.social-owner-label{margin:5px auto 9px!important;padding:0!important;font-size:11px!important;line-height:1.25!important;letter-spacing:.13em!important;text-align:center!important}
+.hero>.hero-social:last-child{margin-bottom:0!important}
+.section,.card,.panel,.section-card,.upload,.wallet-card,.analytics-panel,.analytics-upload,#subscriptionPanel,#payment-options .payment-options-panel{box-sizing:border-box!important}
+.section{margin-top:16px!important;margin-bottom:16px!important}
+#method-flow,#payment-options,#subscriptionPanel,.method-flow-attention{margin-top:14px!important;margin-bottom:14px!important}
+#payment-options .payment-options-panel{padding:16px!important}
+#payment-options .payment-options-grid{gap:10px!important}
+#payment-options a.payment-option{min-height:84px!important}
+@media(min-width:801px){
+ .hero{padding:22px 24px 18px!important}
+ .hero h1{font-size:clamp(40px,4vw,60px)!important;margin-top:6px!important;margin-bottom:10px!important}
+ .hero>p,.hero .hero-description{font-size:14px!important;line-height:1.5!important;margin-bottom:12px!important}
+ .hero>.hero-social{min-height:36px!important;margin-bottom:7px!important;padding:7px 12px!important}
+ .hero>.social-owner-label{margin:4px auto 7px!important}
+}
+@media(max-width:800px),(pointer:coarse){
+ :root{--site-gutter:12px}
+ .container,.section,.footer,.hero,#method-flow,#payment-options,#subscriptionPanel,.method-flow-attention{width:calc(100% - 24px)!important;max-width:720px!important}
+ .hero{padding:20px 14px 16px!important;margin-top:5px!important;margin-bottom:12px!important;border-radius:18px!important}
+ .hero .eyebrow{margin-bottom:8px!important;padding:6px 10px!important;font-size:10px!important}
+ .hero h1{font-size:clamp(30px,8vw,44px)!important;line-height:1.05!important;margin:6px auto 10px!important}
+ .hero>p,.hero .hero-description{font-size:13px!important;line-height:1.5!important;margin-bottom:12px!important}
+ .hero>.hero-social{width:min(100%,400px)!important;min-height:36px!important;margin-bottom:7px!important;padding:7px 10px!important;font-size:11px!important}
+ .hero>.hero-social svg,.hero>.hero-social img{width:18px!important;height:18px!important;flex-basis:18px!important}
+ .hero>.social-owner-label{font-size:10px!important;margin:4px auto 7px!important}
+ .hero>.hero-social:last-child{margin-bottom:0!important}
+ .section{margin-top:12px!important;margin-bottom:12px!important}
+ #method-flow,#payment-options,#subscriptionPanel,.method-flow-attention{margin-top:11px!important;margin-bottom:11px!important}
+ #payment-options .payment-options-panel{padding:11px!important}
+ #payment-options .payment-options-grid{gap:8px!important}
+ #payment-options a.payment-option{min-height:72px!important}
+}
+@media(max-width:420px){
+ .hero{padding:18px 11px 14px!important}
+ .hero h1{font-size:clamp(28px,8.5vw,36px)!important}
+ .hero>.hero-social{font-size:10.5px!important;padding:7px 8px!important}
+}
+
+
+/* Original style block: UNIFIED_CUSTOMER_SECTION_BORDERS | index.html line 1791 */
+
+/* One shared page grid: align the outside edges of all primary sections */
+:root{--page-max-width:1160px;--page-gutter:24px}
+html,body{max-width:100%;overflow-x:hidden}
+.app,main{width:100%;max-width:100%;min-width:0;overflow-x:clip}
+.hero,.method-flow-attention,.method-flow,#bitrate-ideal,main>.grid,#subscriptionPanel,#payment-options,#job-history,#tiktok-analytics,.footer,.section{
+ width:calc(100% - var(--page-gutter)*2)!important;
+ max-width:var(--page-max-width)!important;
+ margin-left:auto!important;margin-right:auto!important;
+ box-sizing:border-box!important;
+}
+.hero,.method-flow-attention,.method-flow,#bitrate-ideal,main>.grid,#subscriptionPanel,#payment-options,#job-history,#tiktok-analytics{position:relative;left:auto!important;right:auto!important}
+#bitrate-ideal{padding:20px!important}
+main>.grid{display:grid!important;grid-template-columns:minmax(0,1.45fr) minmax(300px,.95fr)!important;align-items:start!important;gap:16px!important}
+main>.grid>.upload,main>.grid>.side{width:100%!important;min-width:0!important;max-width:100%!important;margin:0!important;box-sizing:border-box!important}
+main>.grid>.side>.wallet-card{width:100%!important;max-width:100%!important;box-sizing:border-box!important}
+#subscriptionPanel{margin-top:14px!important;margin-bottom:14px!important;padding:16px!important}
+#payment-options{margin-top:14px!important;margin-bottom:14px!important;padding:0!important}
+#payment-options .payment-options-panel{width:100%!important;max-width:100%!important;margin:0!important;box-sizing:border-box!important}
+#method-flow .method-flow-track{width:100%!important;max-width:100%!important;box-sizing:border-box!important}
+#method-flow .method-flow-card{box-sizing:border-box!important}
+#tiktok-analytics>.analytics{width:100%!important;max-width:100%!important;box-sizing:border-box!important}
+.footer{padding-left:0!important;padding-right:0!important}
+@media(min-width:801px){
+ :root{--page-gutter:24px}
+ .hero{padding:22px 24px 18px!important}
+}
+@media(max-width:800px),(pointer:coarse){
+ :root{--page-gutter:12px}
+ .hero,.method-flow-attention,.method-flow,#bitrate-ideal,main>.grid,#subscriptionPanel,#payment-options,#job-history,#tiktok-analytics,.footer,.section{
+  width:calc(100% - 24px)!important;max-width:720px!important;
+ }
+ main>.grid{grid-template-columns:minmax(0,1fr)!important;gap:12px!important}
+ main>.grid>.upload,main>.grid>.side{width:100%!important;max-width:100%!important;min-width:0!important}
+ #bitrate-ideal{padding:14px!important}
+ #subscriptionPanel{padding:12px!important}
+ #payment-options{padding:0!important}
+ #payment-options .payment-options-panel{padding:12px!important}
+ #method-flow .method-flow-track{padding-left:2px!important;padding-right:2px!important}
+}
+@media(max-width:420px){
+ :root{--page-gutter:10px}
+ .hero,.method-flow-attention,.method-flow,#bitrate-ideal,main>.grid,#subscriptionPanel,#payment-options,#job-history,#tiktok-analytics,.footer,.section{width:calc(100% - 20px)!important}
+}
+
+
+/* Original style block: ANALYTICS_COLLAPSE_COMPACT | index.html line 1836 */
+#tiktok-analytics{padding-top:14px!important;padding-bottom:14px!important}#tiktok-analytics>h2{margin:0 0 7px!important;font-size:clamp(20px,2.5vw,27px)!important;text-align:center!important}#tiktok-analytics>.analytics-intro{margin:0 auto 10px!important;line-height:1.45!important;text-align:center!important;font-size:13px!important}#tiktok-analytics .analytics-toggle{display:flex;align-items:center;justify-content:center;gap:8px;min-height:34px;margin:0 auto;padding:7px 15px;border:1px solid rgba(98,243,255,.6);border-radius:999px;background:linear-gradient(135deg,rgba(98,243,255,.12),rgba(155,106,255,.1));color:#a8f7ff;font:inherit;font-size:12px;font-weight:750;line-height:1.2;cursor:pointer;box-shadow:none;text-shadow:none}#tiktok-analytics .analytics-toggle span{font-size:13px;line-height:1}#tiktok-analytics #analyticsExpandable[hidden]{display:none!important}#tiktok-analytics #analyticsExpandable:not([hidden]){display:block!important;margin-top:14px}#tiktok-analytics .analytics-long-intro{margin:0 auto 12px!important;font-size:13px!important;line-height:1.5!important;text-align:center!important}#tiktok-analytics .analytics{gap:12px!important}#tiktok-analytics .analytics-upload,#tiktok-analytics .analytics>.card{padding:14px!important;min-height:0!important}#tiktok-analytics .checker-drop{min-height:0!important;padding:14px!important;gap:9px!important}#tiktok-analytics .metric-grid{gap:8px!important;margin-top:10px!important}#tiktok-analytics .metric{padding:10px!important;border-radius:13px!important}#tiktok-analytics .signal-list{gap:8px!important}#tiktok-analytics .signal{padding:10px!important}@media(max-width:800px),(pointer:coarse){#tiktok-analytics{padding-top:10px!important;padding-bottom:10px!important}#tiktok-analytics>.analytics-intro{font-size:12px!important;margin-bottom:8px!important}#tiktok-analytics .analytics-toggle{min-height:32px;padding:6px 13px;font-size:11px}#tiktok-analytics #analyticsExpandable:not([hidden]){margin-top:11px}#tiktok-analytics .analytics{grid-template-columns:minmax(0,1fr)!important;gap:10px!important}#tiktok-analytics .analytics-upload,#tiktok-analytics .analytics>.card{padding:11px!important}#tiktok-analytics .checker-drop{padding:11px!important}#tiktok-analytics .metric{padding:9px!important}#tiktok-analytics .signal{padding:9px!important}}
+
+/* Original style block: COMPACT_JOB_HISTORY_COLLAPSE | index.html line 1837 */
+#job-history{padding-top:16px!important;padding-bottom:16px!important}#job-history .history-toolbar{align-items:center!important;flex-direction:row!important;gap:10px!important;margin-bottom:12px!important}#job-history .history-toolbar h2{font-size:clamp(19px,2.4vw,26px)!important;line-height:1.25!important;margin:0!important}#job-history .history-toolbar .btn{min-height:36px!important;padding:8px 12px!important;font-size:12px!important}#job-history .history-list{gap:8px!important}#job-history .history-item{padding:12px!important;gap:10px!important;border-radius:13px!important;align-items:center!important}#job-history .history-name{font-size:14px!important;line-height:1.35!important}#job-history .history-meta{gap:5px 10px!important;margin-top:5px!important;font-size:11px!important;line-height:1.4!important}#job-history .history-status{padding:5px 8px!important;font-size:10px!important}#job-history .history-item[hidden]{display:none!important}#job-history .history-toggle{display:flex;align-items:center;justify-content:center;gap:8px;width:max-content;max-width:100%;min-height:34px;margin:4px auto 0;padding:7px 14px;border:1px solid rgba(98,243,255,.55);border-radius:999px;background:linear-gradient(135deg,rgba(98,243,255,.1),rgba(155,106,255,.09));color:#a8f7ff;font:inherit;font-size:12px;font-weight:750;line-height:1.2;cursor:pointer;box-shadow:none;text-shadow:none}#job-history .history-toggle span{font-size:13px;line-height:1}@media(max-width:600px){#job-history{padding-top:12px!important;padding-bottom:12px!important}#job-history .history-toolbar{flex-direction:row!important;align-items:center!important;margin-bottom:10px!important}#job-history .history-item{grid-template-columns:minmax(0,1fr) auto!important;padding:10px!important;gap:8px!important}#job-history .history-meta{gap:4px 8px!important;font-size:10px!important}#job-history .history-name{font-size:12px!important;overflow-wrap:anywhere}#job-history .history-status{font-size:9px!important;padding:4px 7px!important}#job-history .history-actions{justify-content:flex-end!important}}
+
+/* Original style block: VIP_TEXT_CONTRAST_FIX_V3 | index.html line 1841 */
+
+#vip-packages .vip-tier-cta,
+#vip-packages .vip-tier-cta:link,
+#vip-packages .vip-tier-cta:visited,
+#vip-packages .vip-tier-cta:hover,
+#vip-packages .vip-tier-cta:focus,
+#vip-packages .vip-tier-cta:active{
+ opacity:1!important;filter:none!important;text-shadow:none!important;-webkit-text-fill-color:inherit!important;
+ font-weight:950!important;letter-spacing:0!important;mix-blend-mode:normal!important;
+}
+#vip-packages .vip-tier.premium .vip-tier-cta,
+#vip-packages .vip-tier.premium .vip-tier-cta:link,
+#vip-packages .vip-tier.premium .vip-tier-cta:visited{background:#54dfff!important;background-image:linear-gradient(100deg,#168fe8,#69eaff)!important;color:#031521!important;-webkit-text-fill-color:#031521!important;border:1px solid #a9f5ff!important}
+#vip-packages .vip-tier.maximum .vip-tier-cta,
+#vip-packages .vip-tier.maximum .vip-tier-cta:link,
+#vip-packages .vip-tier.maximum .vip-tier-cta:visited{background:#ffda70!important;background-image:linear-gradient(100deg,#d6a12f,#ffe99b)!important;color:#211702!important;-webkit-text-fill-color:#211702!important;border:1px solid #fff0bb!important}
+#vip-packages .vip-tier.ultimate .vip-tier-cta,
+#vip-packages .vip-tier.ultimate .vip-tier-cta:link,
+#vip-packages .vip-tier.ultimate .vip-tier-cta:visited{background:#a833ed!important;background-image:linear-gradient(100deg,#771bd0,#d95bff)!important;color:#fff!important;-webkit-text-fill-color:#fff!important;border:1px solid #f0b8ff!important}
+#vip-packages .vip-tier-cta:before,#vip-packages .vip-tier-cta:after{content:none!important;display:none!important}
+#vip-packages .vip-tier-cta span{color:inherit!important;-webkit-text-fill-color:inherit!important}
+#vip-packages .vip-tier-features,#vip-packages .vip-tier-features li,#vip-packages .vip-tier-desc,#vip-packages .vip-tier-label{opacity:1!important;text-shadow:none!important}
+#vip-packages .vip-tier.premium .vip-tier-features li{color:#e0f0ff!important}
+#vip-packages .vip-tier.maximum .vip-tier-features li{color:#fff1c8!important}
+#vip-packages .vip-tier.ultimate .vip-tier-features li{color:#f2e3ff!important}
+#vip-packages .vip-tier.premium .vip-tier-name{color:#f3fbff!important}
+#vip-packages .vip-tier.maximum .vip-tier-name{color:#fff5d7!important}
+#vip-packages .vip-tier.ultimate .vip-tier-name{color:#fff1ff!important}
+
+
+/* Original style block: VIP_COMPACT_SPACING_V4 | index.html line 1872 */
+
+#vip-packages.vip-package-panel{padding:18px!important;margin:12px 0 18px!important;border-radius:18px!important}
+#vip-packages .vip-package-head{margin-bottom:12px!important;gap:10px!important}
+#vip-packages .vip-crown{width:38px!important;height:38px!important;font-size:22px!important;border-radius:11px!important}
+#vip-packages .vip-package-title{font-size:clamp(20px,2.4vw,26px)!important;line-height:1.15!important}
+#vip-packages .vip-package-subtitle{margin-top:3px!important;line-height:1.35!important;font-size:13px!important}
+#vip-packages .vip-unlimited-pill{padding:6px 10px!important;font-size:11px!important}
+#vip-packages .vip-scroll-hint{margin:0 0 5px!important;font-size:11px!important}
+#vip-packages .vip-tier-grid{gap:10px!important;padding:2px 2px 10px!important}
+#vip-packages .vip-tier{padding:13px!important;border-radius:16px!important}
+#vip-packages .vip-tier-top{gap:8px!important;margin-bottom:8px!important}
+#vip-packages .vip-tier-icon{width:42px!important;height:42px!important;flex-basis:42px!important;font-size:23px!important}
+#vip-packages .vip-tier-name{font-size:clamp(14px,1.25vw,18px)!important;line-height:1.15!important}
+#vip-packages .vip-tier-label{font-size:11px!important;margin-top:3px!important;line-height:1.2!important}
+#vip-packages .vip-tier-rank{font-size:10px!important;padding:4px 6px!important}
+#vip-packages .vip-tier-price{font-size:clamp(23px,2.1vw,29px)!important;line-height:1.12!important;margin:0 0 3px!important}
+#vip-packages .vip-tier-desc{font-size:11px!important;margin:0 0 9px!important;line-height:1.25!important}
+#vip-packages .vip-tier-features{gap:6px!important;margin:0 0 11px!important;font-size:12px!important;line-height:1.25!important}
+#vip-packages .vip-tier-features li{gap:6px!important;line-height:1.25!important}
+#vip-packages .vip-tier-features .vip-feature-icon{width:14px!important;flex-basis:14px!important}
+#vip-packages .vip-feature-heading{font-size:10px!important;padding-top:8px!important;margin-top:1px!important}
+#vip-packages .vip-tier-features li.vip-feature-extra{font-size:11px!important;line-height:1.25!important}
+#vip-packages .vip-tier-cta{padding:10px 8px!important;border-radius:11px!important;font-size:12px!important;line-height:1.2!important}
+#vip-packages .vip-benefits{gap:8px!important;margin-top:10px!important;padding:11px 6px 0!important}
+#vip-packages .vip-benefit{gap:7px!important;font-size:11px!important;line-height:1.25!important}
+#vip-packages .vip-benefit-icon{font-size:17px!important}
+#vip-packages .vip-benefit strong{font-size:11px!important}
+#vip-packages .vip-benefit small{font-size:10px!important;margin-top:1px!important;line-height:1.25!important}
+#vip-packages .vip-package-footnote{margin-top:9px!important;font-size:11px!important;line-height:1.4!important}
+@media(max-width:700px){
+ #vip-packages.vip-package-panel{padding:13px!important;margin:10px 0 14px!important}
+ #vip-packages .vip-package-head{align-items:flex-start!important}
+ #vip-packages .vip-package-brand{gap:9px!important}
+ #vip-packages .vip-tier{flex-basis:min(82%,320px)!important;width:min(82%,320px)!important;min-width:min(82%,280px)!important;padding:12px!important}
+ #vip-packages .vip-tier-grid{gap:9px!important;padding-bottom:9px!important}
+ #vip-packages .vip-tier-name{font-size:16px!important}
+ #vip-packages .vip-tier-price{font-size:25px!important}
+ #vip-packages .vip-tier-features{font-size:12px!important;gap:6px!important}
+ #vip-packages .vip-tier-features li.vip-feature-extra{font-size:11px!important}
+ #vip-packages .vip-benefits{gap:9px!important;padding-top:10px!important}
+}
+
+
+/* Original style block: VIP_SITE_EDGE_ALIGNMENT_V5 | index.html line 1915 */
+
+/* Align VIP outer border exactly with the main page content columns */
+#vip-packages.vip-package-panel{
+ width:min(var(--site-content-max,1160px),calc(100% - var(--site-gutter,28px)*2))!important;
+ max-width:var(--site-content-max,1160px)!important;
+ margin-left:auto!important;margin-right:auto!important;
+ box-sizing:border-box!important;
+}
+@media(max-width:800px),(pointer:coarse){
+ #vip-packages.vip-package-panel{
+  width:calc(100% - 24px)!important;
+  max-width:720px!important;
+  margin-left:auto!important;margin-right:auto!important;
+ }
+}
+@media(max-width:420px){
+ #vip-packages.vip-package-panel{width:calc(100% - 24px)!important}
+}
+
+
+/* Original style block: REGULAR_PACKAGES_COMPACT_V2 | index.html line 1936 */
+
+/* Reduce vertical footprint of regular subscription cards while preserving horizontal swipe */
+#customerSubscriptionPlans{gap:8px!important;align-items:stretch!important}
+#customerSubscriptionPlans>article{padding:11px!important;gap:5px!important;border-radius:13px!important}
+#customerSubscriptionPlans>article>b{font-size:14px!important;line-height:1.2!important}
+#customerSubscriptionPlans>article>strong{font-size:19px!important;line-height:1.15!important}
+#customerSubscriptionPlans>article>span{font-size:12px!important;line-height:1.25!important}
+#customerSubscriptionPlans>article>div{gap:4px!important;font-size:11px!important;line-height:1.22!important}
+#customerSubscriptionPlans>article>div>b{font-size:10px!important}
+#customerSubscriptionPlans>article>a{padding:8px!important;font-size:12px!important;line-height:1.15!important;margin-top:3px!important}
+@media(max-width:700px){
+ #customerSubscriptionPlans>article{padding:10px!important;gap:5px!important}
+ #customerSubscriptionPlans>article>b{font-size:13px!important}
+ #customerSubscriptionPlans>article>strong{font-size:18px!important}
+ #customerSubscriptionPlans>article>span{font-size:11px!important}
+ #customerSubscriptionPlans>article>div{font-size:10.5px!important}
+ #customerSubscriptionPlans>article>a{font-size:11px!important}
+}
+
+
+/* Original style block: REGULAR_PACKAGES_WIDE_SINGLE_LINE_V3 | index.html line 1957 */
+
+/* Wider regular package cards: prevent feature descriptions wrapping into tall columns */
+#subscriptionPanel #customerSubscriptionPlans.subscription-plans-strip{gap:10px!important}
+#subscriptionPanel #customerSubscriptionPlans.subscription-plans-strip>article{
+ flex:0 0 340px!important;width:340px!important;min-width:340px!important;max-width:340px!important;
+ padding:12px!important;gap:5px!important;box-sizing:border-box!important
+}
+#subscriptionPanel #customerSubscriptionPlans.subscription-plans-strip>article>div{
+ font-size:11px!important;line-height:1.2!important;gap:5px!important
+}
+#subscriptionPanel #customerSubscriptionPlans.subscription-plans-strip>article>div>span{
+ white-space:nowrap!important;letter-spacing:-.1px!important
+}
+#subscriptionPanel #customerSubscriptionPlans.subscription-plans-strip>article>div>b{font-size:10px!important}
+@media(max-width:700px){
+ #subscriptionPanel #customerSubscriptionPlans.subscription-plans-strip>article{
+  flex-basis:320px!important;width:320px!important;min-width:320px!important;max-width:320px!important
+ }
+}
+@media(max-width:360px){
+ #subscriptionPanel #customerSubscriptionPlans.subscription-plans-strip>article{
+  flex-basis:300px!important;width:300px!important;min-width:300px!important;max-width:300px!important
+ }
+ #subscriptionPanel #customerSubscriptionPlans.subscription-plans-strip>article>div{font-size:10px!important}
+}
+
+

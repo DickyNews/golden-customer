@@ -33,7 +33,7 @@ jobs:
           set -eu
           mkdir -p dist/functions dist/analytics-worker dist/assets/css
           cp index.html dist/
-          cp assets/css/customer-head.css dist/assets/css/customer-head.css
+          cp -R assets/css/. dist/assets/css/
           cp _headers dist/
           cp analytics-config.js dist/
           cp analytics-worker/worker.js dist/analytics-worker/worker.js
