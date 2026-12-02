@@ -3,7 +3,6 @@
 
   const checkerUrl = document.getElementById('checkerUrl');
   const checkerChoose = document.getElementById('checkerChoose');
-  const checkerTitle = document.getElementById('checkerTitle');
   const checkerText = document.getElementById('checkerText');
   const analysisStatus = document.getElementById('analysisStatus');
 
@@ -120,8 +119,6 @@
       if (placeholder) placeholder.hidden = false;
     }
 
-    const title = document.getElementById('checkerTitle');
-    if (title) title.textContent = 'Analisis metadata selesai';
     checkerText.textContent = 'Hasil berasal dari analyzer TikTok yang digunakan bot WhatsApp Dicky News. Data yang tidak tersedia tidak dibuat-buat.';
     analysisStatus.textContent = processing.completeness === 'complete' ? 'COMPLETE DATA' : 'PARTIAL DATA';
     analysisStatus.className = processing.completeness === 'complete' ? 'ta-status' : 'ta-status warn';
@@ -156,7 +153,6 @@
     const apiBase = String(platform?.apiBase || '').replace(/\/+$/, '');
     const endpoint = platform?.endpoints?.analytics || '/public/tiktok-analytics';
     if (!apiBase) {
-      checkerTitle.textContent = 'API belum tersedia';
       checkerText.textContent = 'Konfigurasi Golden Customer API tidak ditemukan.';
       analysisStatus.textContent = 'CONFIG REQUIRED';
       analysisStatus.className = 'ta-status warn';
@@ -186,7 +182,6 @@
       }
       renderResult(data);
     } catch (error) {
-      checkerTitle.textContent = 'Analisis gagal';
       checkerText.textContent = 'Permintaan gagal: ' + (error?.message || 'gangguan jaringan') + '.';
       analysisStatus.textContent = 'REQUEST FAILED';
       analysisStatus.className = 'ta-status warn';
