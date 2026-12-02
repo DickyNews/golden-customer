@@ -4,6 +4,12 @@
   const checkerUrl = document.getElementById('checkerUrl');
   const checkerChoose = document.getElementById('checkerChoose');
   const checkerText = document.getElementById('checkerText');
+  const processState = document.getElementById('taProcessState');
+  const processTitle = document.getElementById('taProcessTitle');
+  const report = document.getElementById('taReport');
+  if (!checkerUrl || !checkerChoose || !checkerText || !processState || !report) return;
+
+  let state = 'idle';
 
   const textValue = value => {
     if (value === null || value === undefined || value === '') return 'Tidak tersedia';
@@ -15,7 +21,7 @@
   const dateValue = value => {
     if (!value) return null;
     const raw = String(value);
-    const date = /^\d{8}$/.test(raw)
+    const date = /^\\d{8}$/.test(raw)
       ? new Date(Date.UTC(Number(raw.slice(0, 4)), Number(raw.slice(4, 6)) - 1, Number(raw.slice(6, 8))))
       : new Date(raw);
     return Number.isNaN(date.getTime())
@@ -46,21 +52,13 @@
     const information = data.information || {};
     const analysis = data.analysis || {};
 
-    const resolution = quality.resolution || null;
-    const fps = quality.fps == null ? null : String(quality.fps) + ' FPS';
-    const format = quality.format_id || quality.protocol || null;
-    const bitrate = quality.bitrate || null;
-    const codec = [quality.video_codec, quality.audio_codec && 'Audio: ' + quality.audio_codec]
-      .filter(Boolean).join(' · ') || null;
-    const fileSize = quality.file_size || null;
-
     const fields = {
-      mResolution: resolution,
-      mFps: fps,
-      mFormat: format,
-      mBitrate: bitrate,
-      mCodec: codec,
-      mSize: fileSize,
+      mResolution: quality.resolution,
+      mFps: quality.fps == null ? null : String(quality.fps) + ' FPS',
+      mFormat: quality.format_id || quality.protocol,
+      mBitrate: quality.bitrate,
+      mCodec: [quality.video_codec, quality.audio_codec && 'Audio: ' + quality.audio_codec].filter(Boolean).join(' · ') || null,
+      mSize: quality.file_size,
       mVideoType: quality.hdr == null ? null : (quality.hdr ? 'HDR' : 'SDR'),
       mRegion: information.region || 'N/A',
       mViews: statistics.views,
@@ -91,15 +89,33 @@
       preview.removeAttribute('src');
       if (placeholder) placeholder.hidden = false;
     }
+  }
 
-    checkerText.textContent = 'Hasil berasal dari analyzer TikTok yang digunakan bot WhatsApp Dicky News. Data yang tidak tersedia tidak dibuat-buat.';
+  function resetForAnotherVideo() {
+    state = 'idle';
+    report.hidden = true;
+    processState.hidden = true;
+    checkerUrl.disabled = false;
+    checkerUrl.value = '';
+    checkerChoose.disabled = false;
+    checkerChoose.classList.remove('is-loading');
+    checkerChoose.innerHTML = '<span aria-hidden="true">⌕</span> ANALYZE VIDEO';
+    checkerText.textContent = 'Masukkan tautan video TikTok publik untuk memulai analisis.';
+    checkerUrl.focus();
+    document.getElementById('tiktok-analytics')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
   async function runTikTokAnalytics() {
-    const url = String(checkerUrl?.value || '').trim();
+    if (state === 'complete') {
+      resetForAnotherVideo();
+      return;
+    }
+    if (state === 'loading') return;
+
+    const url = String(checkerUrl.value || '').trim();
     if (!url) {
       checkerText.textContent = 'Tempel link video TikTok terlebih dahulu.';
-      checkerUrl?.focus();
+      checkerUrl.focus();
       return;
     }
 
@@ -107,25 +123,38 @@
     try { parsedUrl = new URL(url); }
     catch {
       checkerText.textContent = 'Link harus berupa URL TikTok yang valid.';
+      processState.hidden = false;
+      processTitle.textContent = 'LINK TIDAK VALID';
       return;
     }
 
     if (!['http:', 'https:'].includes(parsedUrl.protocol) ||
         !(parsedUrl.hostname === 'tiktok.com' || parsedUrl.hostname.endsWith('.tiktok.com'))) {
       checkerText.textContent = 'Gunakan link TikTok yang valid.';
+      processState.hidden = false;
+      processTitle.textContent = 'LINK TIDAK VALID';
       return;
     }
 
     const platform = window.GOLDEN_PLATFORM;
-    const apiBase = String(platform?.apiBase || '').replace(/\/+$/, '');
+    const apiBase = String(platform?.apiBase || '').replace(/\\/+$/, '');
     const endpoint = platform?.endpoints?.analytics || '/public/tiktok-analytics';
     if (!apiBase) {
+      processState.hidden = false;
+      processTitle.textContent = 'API TIDAK TERSEDIA';
       checkerText.textContent = 'Konfigurasi Golden Customer API tidak ditemukan.';
       return;
     }
 
+    state = 'loading';
+    report.hidden = true;
+    processState.hidden = false;
+    processTitle.textContent = 'MENGANALISIS VIDEO';
+    checkerText.textContent = 'Mengambil metadata dan memeriksa kualitas video. Mohon tunggu...';
+    checkerUrl.disabled = true;
     checkerChoose.disabled = true;
-    checkerText.textContent = 'Menggunakan analyzer produksi Dicky News.';
+    checkerChoose.classList.add('is-loading');
+    checkerChoose.innerHTML = '<span class="ta-button-spinner" aria-hidden="true"></span> ANALYZING...';
 
     try {
       const response = await fetch(apiBase + endpoint + '?url=' + encodeURIComponent(url), {
@@ -143,15 +172,28 @@
         throw new Error('Format hasil analyzer tidak sesuai kontrak.');
       }
       renderResult(data);
-    } catch (error) {
-      checkerText.textContent = 'Permintaan gagal: ' + (error?.message || 'gangguan jaringan') + '.';
-    } finally {
+      state = 'complete';
+      processTitle.textContent = 'ANALISIS SELESAI';
+      checkerText.textContent = 'Data analitik video berhasil dimuat.';
+      report.hidden = false;
       checkerChoose.disabled = false;
+      checkerChoose.classList.remove('is-loading');
+      checkerChoose.innerHTML = '<span aria-hidden="true">↻</span> CHECK ANOTHER VIDEO';
+      checkerUrl.disabled = true;
+      report.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    } catch (error) {
+      state = 'error';
+      processTitle.textContent = 'ANALISIS GAGAL';
+      checkerText.textContent = error?.message || 'Terjadi gangguan saat mengambil data.';
+      checkerUrl.disabled = false;
+      checkerChoose.disabled = false;
+      checkerChoose.classList.remove('is-loading');
+      checkerChoose.innerHTML = '<span aria-hidden="true">↻</span> TRY AGAIN';
     }
   }
 
-  if (checkerChoose) checkerChoose.addEventListener('click', runTikTokAnalytics);
-  if (checkerUrl) checkerUrl.addEventListener('keydown', event => {
+  checkerChoose.addEventListener('click', runTikTokAnalytics);
+  checkerUrl.addEventListener('keydown', event => {
     if (event.key === 'Enter') {
       event.preventDefault();
       runTikTokAnalytics();
