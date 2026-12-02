@@ -136,7 +136,7 @@
     checkerUrl.disabled = true;
     checkerChoose.disabled = true;
     checkerChoose.classList.add('is-loading');
-    checkerChoose.innerHTML = '<span class="ta-button-spinner" aria-hidden="true"></span> ANALYZING...';
+    checkerChoose.textContent = 'ANALYZING...';
 
     try {
       const response = await fetch(apiBase + endpoint + '?url=' + encodeURIComponent(url), {
