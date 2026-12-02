@@ -137,7 +137,7 @@
     }
 
     const platform = window.GOLDEN_PLATFORM;
-    const apiBase = String(platform?.apiBase || '').replace(/\\/+$/, '');
+    const apiBase = String(platform?.apiBase || '').replace(/\/+$/, '');
     const endpoint = platform?.endpoints?.analytics || '/public/tiktok-analytics';
     if (!apiBase) {
       processState.hidden = false;
