@@ -47,7 +47,6 @@
     const information = data.information || {};
     const status = data.status || {};
     const analysis = data.analysis || {};
-    const processing = data.processing || {};
 
     const resolution = quality.resolution || null;
     const fps = quality.fps == null ? null : String(quality.fps) + ' FPS';
@@ -64,11 +63,8 @@
       mBitrate: bitrate,
       mCodec: codec,
       mSize: fileSize,
-      mContainer: quality.container,
-      sRegion: information.region,
-      sReview: 'Tidak dapat diverifikasi dari metadata publik',
-      sVisibility: status.availability || 'Tidak tersedia',
-      sIndex: 'Tidak dapat diverifikasi dari metadata publik',
+      mVideoType: quality.hdr == null ? null : (quality.hdr ? 'HDR' : 'SDR'),
+      mRegion: information.region,
       mViews: statistics.views,
       mLikes: statistics.likes,
       mComments: statistics.comments,
@@ -92,29 +88,10 @@
 
     const technical = [
       quality.resolution, quality.fps, quality.video_codec, quality.bitrate,
-      quality.file_size, quality.container, quality.pixel_format
+      quality.file_size, quality.format_id, quality.hdr, information.region
     ];
     const available = technical.filter(value => value !== null && value !== undefined && value !== '').length;
     const verdict = document.getElementById('taVerdict');
-    const verdictNote = document.getElementById('taVerdictNote');
-    if (verdict) verdict.textContent = available === technical.length
-      ? 'TECHNICAL DATA COMPLETE'
-      : available > 0 ? 'PARTIAL TECHNICAL DATA' : 'TECHNICAL DATA UNAVAILABLE';
-    if (verdictNote) {
-      verdictNote.textContent = available + ' dari ' + technical.length +
-        ' bidang teknis tersedia. Ini indikator kelengkapan data, bukan penilaian mutu video.';
-    }
-
-    const warnings = Array.isArray(processing.warnings) ? processing.warnings : [];
-    const notes = [status.notes, 'Status shadowban: ' + (status.shadowban || 'Unverifiable') + '.'];
-    if (quality.original_processed) notes.push('Status original/processed: ' + quality.original_processed + '.');
-    if (quality.hdr !== null && quality.hdr !== undefined) notes.push('HDR: ' + (quality.hdr ? 'Yes' : 'No') + '.');
-    const limitations = document.getElementById('taLimitations');
-    if (limitations) {
-      limitations.textContent = [...notes, ...warnings].filter(Boolean).join(' ') ||
-        'Analyzer tidak mengembalikan catatan keterbatasan.';
-    }
-
     const preview = document.getElementById('videoPreview');
     const placeholder = document.getElementById('ta-preview-placeholder');
     if (preview) {
@@ -124,12 +101,8 @@
     }
 
     checkerText.textContent = 'Hasil berasal dari analyzer TikTok yang digunakan bot WhatsApp Dicky News. Data yang tidak tersedia tidak dibuat-buat.';
-    analysisStatus.textContent = processing.completeness === 'complete' ? 'COMPLETE DATA' : 'PARTIAL DATA';
-    analysisStatus.className = processing.completeness === 'complete' ? 'ta-status' : 'ta-status warn';
-
-    // Keep the remaining analyzer metrics available in the report for accessibility/debugging.
-    const report = document.getElementById('taLimitations');
-    if (report) report.dataset.engagementRate = analysis.engagement_rate == null ? '' : String(analysis.engagement_rate);
+    analysisStatus.textContent = available === technical.length ? 'COMPLETE DATA' : 'PARTIAL DATA';
+    analysisStatus.className = available === technical.length ? 'ta-status' : 'ta-status warn';
   }
 
   async function runTikTokAnalytics() {
