@@ -408,7 +408,7 @@
         <div class="ta-url-wrap"><span class="ta-link-icon" aria-hidden="true">↗</span><input id="checkerUrl" class="checker-url" type="url" inputmode="url" autocomplete="url" placeholder="https://www.tiktok.com/@username/video/..." aria-describedby="checkerText"></div>
         <button class="ta-analyze-btn" id="checkerChoose" type="button"><span aria-hidden="true">⌕</span> ANALYZE VIDEO</button>
       </div>
-      <div class="ta-process-state" id="taProcessState" role="status" aria-live="polite" hidden><span class="ta-loader-ring" aria-hidden="true"></span><div><b id="taProcessTitle">MENGANALISIS VIDEO</b><span id="checkerText">Menyiapkan analisis...</span></div></div>
+      <span id="checkerText" class="ta-sr-only" role="status" aria-live="polite"></span>
     </section>
     <div class="ta-report-grid" id="taReport" hidden>
       <section class="ta-panel ta-video-panel" aria-labelledby="ta-video-heading">
@@ -468,7 +468,7 @@
 <!-- TikTok Intelligence uses the shared Golden Customer API runtime. -->
 <!-- CORE CUSTOMER RUNTIME: API, auth, upload, jobs, wallet and download contracts -->
 <script src="/assets/js/00-core-customer-runtime.js"></script>
-<script src="/assets/js/11-tiktok-analytics.js?v=20261202f"></script>
+<script src="/assets/js/11-tiktok-analytics.js?v=20261202g"></script>
 
 
 
