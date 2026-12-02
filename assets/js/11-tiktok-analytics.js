@@ -4,7 +4,6 @@
   const checkerUrl = document.getElementById('checkerUrl');
   const checkerChoose = document.getElementById('checkerChoose');
   const checkerText = document.getElementById('checkerText');
-  const analysisStatus = document.getElementById('analysisStatus');
 
   const textValue = value => {
     if (value === null || value === undefined || value === '') return 'Tidak tersedia';
@@ -122,15 +121,11 @@
     const endpoint = platform?.endpoints?.analytics || '/public/tiktok-analytics';
     if (!apiBase) {
       checkerText.textContent = 'Konfigurasi Golden Customer API tidak ditemukan.';
-      analysisStatus.textContent = 'CONFIG REQUIRED';
-      analysisStatus.className = 'ta-status warn';
       return;
     }
 
     checkerChoose.disabled = true;
     checkerText.textContent = 'Menggunakan analyzer produksi Dicky News.';
-    analysisStatus.textContent = 'ANALYZING';
-    analysisStatus.className = 'ta-status warn';
 
     try {
       const response = await fetch(apiBase + endpoint + '?url=' + encodeURIComponent(url), {
@@ -150,8 +145,6 @@
       renderResult(data);
     } catch (error) {
       checkerText.textContent = 'Permintaan gagal: ' + (error?.message || 'gangguan jaringan') + '.';
-      analysisStatus.textContent = 'REQUEST FAILED';
-      analysisStatus.className = 'ta-status warn';
     } finally {
       checkerChoose.disabled = false;
     }
