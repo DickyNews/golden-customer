@@ -45,7 +45,6 @@
     const statistics = data.statistics || {};
     const quality = data.quality || {};
     const information = data.information || {};
-    const status = data.status || {};
     const analysis = data.analysis || {};
 
     const resolution = quality.resolution || null;
