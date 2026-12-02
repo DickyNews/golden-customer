@@ -4,10 +4,8 @@
   const checkerUrl = document.getElementById('checkerUrl');
   const checkerChoose = document.getElementById('checkerChoose');
   const checkerText = document.getElementById('checkerText');
-  const processState = document.getElementById('taProcessState');
-  const processTitle = document.getElementById('taProcessTitle');
   const report = document.getElementById('taReport');
-  if (!checkerUrl || !checkerChoose || !checkerText || !processState || !report) return;
+  if (!checkerUrl || !checkerChoose || !checkerText || !report) return;
 
   let state = 'idle';
 
@@ -94,13 +92,12 @@
   function resetForAnotherVideo() {
     state = 'idle';
     report.hidden = true;
-    processState.hidden = true;
     checkerUrl.disabled = false;
     checkerUrl.value = '';
     checkerChoose.disabled = false;
     checkerChoose.classList.remove('is-loading');
     checkerChoose.innerHTML = '<span aria-hidden="true">⌕</span> ANALYZE VIDEO';
-    checkerText.textContent = 'Masukkan tautan video TikTok publik untuk memulai analisis.';
+    checkerText.textContent = '';
     checkerUrl.focus();
     document.getElementById('tiktok-analytics')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
@@ -123,16 +120,12 @@
     try { parsedUrl = new URL(url); }
     catch {
       checkerText.textContent = 'Link harus berupa URL TikTok yang valid.';
-      processState.hidden = false;
-      processTitle.textContent = 'LINK TIDAK VALID';
       return;
     }
 
     if (!['http:', 'https:'].includes(parsedUrl.protocol) ||
         !(parsedUrl.hostname === 'tiktok.com' || parsedUrl.hostname.endsWith('.tiktok.com'))) {
       checkerText.textContent = 'Gunakan link TikTok yang valid.';
-      processState.hidden = false;
-      processTitle.textContent = 'LINK TIDAK VALID';
       return;
     }
 
@@ -140,17 +133,13 @@
     const apiBase = String(platform?.apiBase || '').replace(/\/+$/, '');
     const endpoint = platform?.endpoints?.analytics || '/public/tiktok-analytics';
     if (!apiBase) {
-      processState.hidden = false;
-      processTitle.textContent = 'API TIDAK TERSEDIA';
       checkerText.textContent = 'Konfigurasi Golden Customer API tidak ditemukan.';
       return;
     }
 
     state = 'loading';
     report.hidden = true;
-    processState.hidden = false;
-    processTitle.textContent = 'MENGANALISIS VIDEO';
-    checkerText.textContent = 'Mengambil metadata dan memeriksa kualitas video. Mohon tunggu...';
+    checkerText.textContent = 'Analisis video sedang berlangsung.';
     checkerUrl.disabled = true;
     checkerChoose.disabled = true;
     checkerChoose.classList.add('is-loading');
@@ -173,8 +162,7 @@
       }
       renderResult(data);
       state = 'complete';
-      processTitle.textContent = 'ANALISIS SELESAI';
-      checkerText.textContent = 'Data analitik video berhasil dimuat.';
+      checkerText.textContent = 'Analisis selesai. Data video berhasil dimuat.';
       report.hidden = false;
       checkerChoose.disabled = false;
       checkerChoose.classList.remove('is-loading');
@@ -183,7 +171,6 @@
       report.scrollIntoView({ behavior: 'smooth', block: 'start' });
     } catch (error) {
       state = 'error';
-      processTitle.textContent = 'ANALISIS GAGAL';
       checkerText.textContent = error?.message || 'Terjadi gangguan saat mengambil data.';
       checkerUrl.disabled = false;
       checkerChoose.disabled = false;
