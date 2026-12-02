@@ -125,3 +125,30 @@
 #tiktok-analytics .ta-analyze-btn:disabled{opacity:1!important;filter:none!important}
 #tiktok-analytics .ta-analyze-btn.is-loading{min-height:46px;display:flex;align-items:center;justify-content:center}
 #tiktok-analytics .ta-analyze-btn .ta-button-spinner{width:15px;height:15px;flex:0 0 15px}
+
+
+/* High-visibility loading spinner: rendered by the button itself */
+#tiktok-analytics .ta-analyze-btn.is-loading{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:10px!important;
+  cursor:wait!important;
+}
+#tiktok-analytics .ta-analyze-btn.is-loading::before{
+  content:"";
+  display:inline-block;
+  width:17px;
+  height:17px;
+  flex:0 0 17px;
+  box-sizing:border-box;
+  border:2.5px solid rgba(12,22,4,.28);
+  border-top-color:#ffffff;
+  border-right-color:#ffffff;
+  border-radius:50%;
+  animation:ta-button-spin-visible .7s linear infinite;
+}
+@keyframes ta-button-spin-visible{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){
+  #tiktok-analytics .ta-analyze-btn.is-loading::before{animation-duration:1.8s}
+}
