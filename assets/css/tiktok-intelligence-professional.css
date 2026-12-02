@@ -112,3 +112,10 @@
 #tiktok-analytics .ta-report-grid{scroll-margin-top:18px}
 @keyframes ta-analysis-spin{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){#tiktok-analytics .ta-loader-ring,#tiktok-analytics .ta-button-spinner{animation-duration:2s}}
+
+
+/* Compact loading: animation lives only inside the Analyze button */
+#tiktok-analytics .ta-sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+#tiktok-analytics .ta-loader-ring{display:none!important}
+#tiktok-analytics .ta-button-spinner{width:15px;height:15px;border-width:2px;vertical-align:-3px;margin-right:7px}
+#tiktok-analytics .ta-analyze-btn.is-loading{display:flex;align-items:center;justify-content:center;gap:0}
