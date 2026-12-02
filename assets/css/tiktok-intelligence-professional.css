@@ -98,3 +98,17 @@
  #tiktok-analytics .ta-footer{flex-direction:column;gap:4px}
 }
 @media(max-width:360px){#tiktok-analytics .ta-shell{padding:11px}#tiktok-analytics .ta-heading-row h2{font-size:23px}#tiktok-analytics .ta-video-overview{grid-template-columns:1fr}#tiktok-analytics .ta-preview-frame{min-height:190px}#tiktok-analytics .ta-video-meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+
+/* Analysis interaction states */
+#tiktok-analytics [hidden]{display:none!important}
+#tiktok-analytics .ta-process-state{display:flex;align-items:center;gap:13px;margin-top:13px;padding:13px 14px;background:#0b100c;border:1px solid #35432c;border-radius:8px}
+#tiktok-analytics .ta-process-state>div{display:flex;flex-direction:column;gap:4px;min-width:0}
+#tiktok-analytics .ta-process-state b{color:#b7dc83;font-size:10px;font-weight:800;letter-spacing:.08em}
+#tiktok-analytics .ta-process-state span:not(.ta-loader-ring){color:#a5afa7;font-size:11px;line-height:1.45}
+#tiktok-analytics .ta-loader-ring,#tiktok-analytics .ta-button-spinner{display:inline-block;flex:none;width:25px;height:25px;border:3px solid #34432b;border-top-color:#8bc53f;border-right-color:#8bc53f;border-radius:50%;animation:ta-analysis-spin .8s linear infinite}
+#tiktok-analytics .ta-button-spinner{width:14px;height:14px;border-width:2px;border-color:rgba(10,18,5,.25);border-top-color:#142006;border-right-color:#142006;vertical-align:-2px;margin-right:5px}
+#tiktok-analytics .ta-analyze-btn.is-loading{cursor:wait;opacity:.88}
+#tiktok-analytics .ta-report-grid{scroll-margin-top:18px}
+@keyframes ta-analysis-spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){#tiktok-analytics .ta-loader-ring,#tiktok-analytics .ta-button-spinner{animation-duration:2s}}
