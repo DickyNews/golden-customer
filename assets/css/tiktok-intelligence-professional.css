@@ -119,3 +119,9 @@
 #tiktok-analytics .ta-loader-ring{display:none!important}
 #tiktok-analytics .ta-button-spinner{width:15px;height:15px;border-width:2px;vertical-align:-3px;margin-right:7px}
 #tiktok-analytics .ta-analyze-btn.is-loading{display:flex;align-items:center;justify-content:center;gap:0}
+
+
+/* Keep the loading state visually confined to the action button */
+#tiktok-analytics .ta-analyze-btn:disabled{opacity:1!important;filter:none!important}
+#tiktok-analytics .ta-analyze-btn.is-loading{min-height:46px;display:flex;align-items:center;justify-content:center}
+#tiktok-analytics .ta-analyze-btn .ta-button-spinner{width:15px;height:15px;flex:0 0 15px}
