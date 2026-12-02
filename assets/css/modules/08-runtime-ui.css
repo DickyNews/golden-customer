@@ -79,6 +79,7 @@
 }
 
 #nvidiaStormLoader .storm-bolt {
+  --storm-angle: 0deg;
   position: absolute;
   top: 50%;
   left: 50%;
@@ -92,12 +93,12 @@
 }
 
 #nvidiaStormLoader .storm-bolt.b2 {
-  transform: rotate(48deg);
+  --storm-angle: 48deg;
   animation-delay: .31s !important;
 }
 
 #nvidiaStormLoader .storm-bolt.b3 {
-  transform: rotate(-52deg);
+  --storm-angle: -52deg;
   animation-delay: .62s !important;
 }
 
@@ -199,7 +200,7 @@
 @keyframes stormBolt {
   0%, 100% { opacity: 0; transform: translate(-50%, -50%) scaleY(.25); }
   18% { opacity: .85; }
-  48% { opacity: .16; transform: translate(-50%, -50%) scaleY(1); }
+  48% { opacity: .16; transform: translate(-50%, -50%) rotate(var(--storm-angle)) scaleY(1); }
 }
 
 @keyframes stormMarkPulse {
