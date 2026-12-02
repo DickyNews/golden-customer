@@ -436,21 +436,20 @@ async function uploadVideo(f){
         setProgress(100,'Unduhan selesai',{mode:'done',loaded:blob.size,total:blob.size,detail:'Seluruh data video sudah diterima browser. Mengonfirmasi pembersihan file server…'});dnStopProgressTicker();
         a.textContent='UNDUHAN SELESAI · 100%';
         document.getElementById('modalTitle').textContent='Unduhan selesai 100%';
-        document.getElementById('modalText').textContent='Seluruh data video sudah diterima browser. Mengonfirmasi pembersihan file server…';
-        if(jobId){
-          const ack=await fetch(`${GOLDEN_PLATFORM.apiBase}${GOLDEN_PLATFORM.endpoints.job}${encodeURIComponent(jobId)}/download/ack`,{
-            method:'POST',credentials:'include',cache:'no-store',headers:customerAuthHeaders()
-          });
-          if(!ack.ok){
-            let detail='HTTP '+ack.status;try{const d=await ack.json();detail=d.detail||detail}catch(e){}
-            throw new Error('Video sudah diterima browser, tetapi pembersihan file server belum terkonfirmasi ('+detail+').');
-          }
-          await Promise.allSettled([loadJobHistory()]);
-        }
+        // Transfer blob dan pemicu unduhan browser adalah keberhasilan download.
+        // ACK hanya untuk cleanup server; kegagalannya tidak boleh mengubah status download.
         downloadComplete=true;
         a.disabled=true;
         close.style.display='block';
-        document.getElementById('modalText').textContent='Terima kasih 😊';
+        document.getElementById('modalTitle').textContent='Unduhan selesai 100%';
+        document.getElementById('modalText').textContent='File video berhasil diterima browser dan unduhan telah dimulai.';
+        if(jobId){
+          fetch(`${GOLDEN_PLATFORM.apiBase}${GOLDEN_PLATFORM.endpoints.job}${encodeURIComponent(jobId)}/download/ack`,{
+            method:'POST',credentials:'include',cache:'no-store',headers:customerAuthHeaders()
+          }).then(ack=>{if(ack.ok)return loadJobHistory();}).catch(()=>{
+            // Cleanup tetap mengikuti mekanisme kedaluwarsa server jika ACK tidak tersedia.
+          });
+        }
       }catch(e){
         let failureNote='';
         if(!transferComplete&&jobId){
