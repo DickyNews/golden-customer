@@ -2,7 +2,11 @@
   const loader = document.getElementById("nvidiaStormLoader");
   if (!loader) return;
 
+  const minimumDisplayMs = 950;
+  const fallbackDelayMs = 8000;
+  const fadeOutMs = 450;
   const startedAt = performance.now();
+
   let dismissed = false;
   let fallbackTimer;
 
@@ -11,21 +15,23 @@
     dismissed = true;
     window.clearTimeout(fallbackTimer);
 
-    // Keep the intro visible briefly, but never wait longer than necessary.
-    const minimumDisplay = 950;
-    const remaining = Math.max(0, minimumDisplay - (performance.now() - startedAt));
+    const remainingDisplayMs = Math.max(
+      0,
+      minimumDisplayMs - (performance.now() - startedAt)
+    );
 
     window.setTimeout(function () {
       if (!loader.isConnected) return;
+
       loader.classList.add("is-done");
       window.setTimeout(function () {
         loader.remove();
-      }, 450);
-    }, remaining);
+      }, fadeOutMs);
+    }, remainingDisplayMs);
   }
 
-  // A single fallback prevents the overlay from becoming stuck if load never fires.
-  fallbackTimer = window.setTimeout(dismissLoader, 1800);
+  // Wait for the page load event; use a longer fail-safe for stalled resources.
+  fallbackTimer = window.setTimeout(dismissLoader, fallbackDelayMs);
 
   if (document.readyState === "complete") {
     dismissLoader();
