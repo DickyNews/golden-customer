@@ -164,7 +164,6 @@
     }
 
     checkerChoose.disabled = true;
-    checkerTitle.textContent = 'Mengambil data TikTok...';
     checkerText.textContent = 'Menggunakan analyzer produksi Dicky News.';
     analysisStatus.textContent = 'ANALYZING';
     analysisStatus.className = 'ta-status warn';
