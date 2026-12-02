@@ -232,11 +232,11 @@ async function uploadFreeVideo(f){
  try{
   const fd=new FormData();fd.append('file',f,f.name);
   const data=await new Promise((resolve,reject)=>{
-   const xhr=new XMLHttpRequest();xhr.open('POST',GOLDEN_PLATFORM.apiBase+'/public/telegram-free/jobs',true);xhr.timeout=15*60*1000;
+   const xhr=new XMLHttpRequest();xhr.open('POST',GOLDEN_PLATFORM.apiBase+'/public/telegram-free/jobs',true);xhr.timeout=45*60*1000;
    const key=dnTgKey();if(key)xhr.setRequestHeader('X-Telegram-Free-Key',key);
    xhr.upload.onprogress=e=>dnUpdateTransfer('upload',e.loaded,e.total,'Mengunggah video gratis');
    xhr.onerror=()=>reject(new Error('Koneksi upload gratis terputus. Periksa jaringan.'));
-   xhr.ontimeout=()=>reject(new Error('Upload gratis melewati batas waktu 15 menit.'));
+   xhr.ontimeout=()=>reject(new Error('Upload gratis melewati batas waktu 45 menit.'));
    xhr.onload=()=>{let d={};try{d=JSON.parse(xhr.responseText||'{}')}catch(e){}
     if(xhr.status<200||xhr.status>=300){if(xhr.status===413)return reject(new Error('Ukuran video melebihi batas gratis yang ditetapkan admin.'));if(d.detail==='TELEGRAM_CHANNEL_REQUIRED')return reject(new Error('Keanggotaan channel tidak aktif. Verifikasi ulang Telegram.'));return reject(new Error(formatApiDetail(d.detail,'HTTP '+xhr.status)));}
     resolve(d);
@@ -262,10 +262,10 @@ async function uploadFreeVideo(f){
   dnStartProgress('download',null,'Mengunduh hasil video');
   const target=downloadUrl.startsWith('http')?downloadUrl:(GOLDEN_PLATFORM.apiBase+(downloadUrl.startsWith('/')?'':'/')+downloadUrl);
   const blob=await new Promise((resolve,reject)=>{
-   const xhr=new XMLHttpRequest();xhr.open('GET',target,true);xhr.responseType='blob';xhr.timeout=15*60*1000;
+   const xhr=new XMLHttpRequest();xhr.open('GET',target,true);xhr.responseType='blob';xhr.timeout=45*60*1000;
    xhr.onprogress=e=>dnUpdateTransfer('download',e.loaded,e.total,'Mengunduh hasil video');
    xhr.onerror=()=>reject(new Error('Koneksi terputus saat mengunduh hasil.'));
-   xhr.ontimeout=()=>reject(new Error('Unduhan melewati batas waktu 15 menit.'));
+   xhr.ontimeout=()=>reject(new Error('Unduhan melewati batas waktu 45 menit.'));
    xhr.onload=()=>{if(xhr.status<200||xhr.status>=300)return reject(new Error('Unduhan gagal (HTTP '+xhr.status+').'));if(!(xhr.response instanceof Blob)||!xhr.response.size)return reject(new Error('File hasil kosong.'));resolve(xhr.response);};
    xhr.send();
   });
@@ -364,13 +364,13 @@ async function uploadVideo(f){
     const response=await new Promise((resolve,reject)=>{
       xhr.open('POST','https://103-235-74-92.sslip.io'+GOLDEN_PLATFORM.endpoints.upload,true);
       xhr.withCredentials=true;
-      xhr.timeout=15*60*1000;
+      xhr.timeout=45*60*1000;
       const sessionToken=localStorage.getItem('golden_customer_session_token');if(sessionToken)xhr.setRequestHeader('Authorization','Bearer '+sessionToken);
       xhr.upload.onprogress=e=>{
         dnUpdateTransfer('upload',e.loaded,e.total,'Mengunggah video ke server');
       };
       xhr.onerror=()=>reject(new Error('Browser gagal menyelesaikan koneksi ke Golden API. Periksa jaringan, TLS/CORS, lalu cek status job sebelum mengunggah ulang.'));
-      xhr.ontimeout=()=>reject(new Error('Upload melewati batas waktu 15 menit. Periksa status job sebelum mencoba lagi agar tidak membuat job ganda.'));
+      xhr.ontimeout=()=>reject(new Error('Upload melewati batas waktu 45 menit. Periksa status job sebelum mencoba lagi agar tidak membuat job ganda.'));
       xhr.onabort=()=>reject(new Error('Upload dibatalkan oleh browser. Periksa status job sebelum mencoba lagi.'));
       xhr.onload=()=>{
         let d={};try{d=JSON.parse(xhr.responseText||'{}')}catch(e){}
