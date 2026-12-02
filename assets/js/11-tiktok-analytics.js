@@ -63,7 +63,7 @@
       mCodec: codec,
       mSize: fileSize,
       mVideoType: quality.hdr == null ? null : (quality.hdr ? 'HDR' : 'SDR'),
-      mRegion: information.region,
+      mRegion: information.region || 'N/A',
       mViews: statistics.views,
       mLikes: statistics.likes,
       mComments: statistics.comments,
@@ -85,12 +85,6 @@
     setText('taCreator', creator);
     setText('taDescription', information.caption || 'Deskripsi tidak tersedia dari metadata publik.');
 
-    const technical = [
-      quality.resolution, quality.fps, quality.video_codec, quality.bitrate,
-      quality.file_size, quality.format_id, quality.hdr, information.region
-    ];
-    const available = technical.filter(value => value !== null && value !== undefined && value !== '').length;
-    const verdict = document.getElementById('taVerdict');
     const preview = document.getElementById('videoPreview');
     const placeholder = document.getElementById('ta-preview-placeholder');
     if (preview) {
@@ -100,8 +94,6 @@
     }
 
     checkerText.textContent = 'Hasil berasal dari analyzer TikTok yang digunakan bot WhatsApp Dicky News. Data yang tidak tersedia tidak dibuat-buat.';
-    analysisStatus.textContent = available === technical.length ? 'COMPLETE DATA' : 'PARTIAL DATA';
-    analysisStatus.className = available === technical.length ? 'ta-status' : 'ta-status warn';
   }
 
   async function runTikTokAnalytics() {
