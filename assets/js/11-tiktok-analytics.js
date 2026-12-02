@@ -3,9 +3,8 @@
 
   const checkerUrl = document.getElementById('checkerUrl');
   const checkerChoose = document.getElementById('checkerChoose');
-  const checkerText = document.getElementById('checkerText');
   const report = document.getElementById('taReport');
-  if (!checkerUrl || !checkerChoose || !checkerText || !report) return;
+  if (!checkerUrl || !checkerChoose || !report) return;
 
   let state = 'idle';
 
@@ -97,7 +96,6 @@
     checkerChoose.disabled = false;
     checkerChoose.classList.remove('is-loading');
     checkerChoose.innerHTML = '<span aria-hidden="true">⌕</span> ANALYZE VIDEO';
-    checkerText.textContent = '';
     checkerUrl.focus();
     document.getElementById('tiktok-analytics')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
@@ -111,7 +109,6 @@
 
     const url = String(checkerUrl.value || '').trim();
     if (!url) {
-      checkerText.textContent = 'Tempel link video TikTok terlebih dahulu.';
       checkerUrl.focus();
       return;
     }
@@ -119,13 +116,11 @@
     let parsedUrl;
     try { parsedUrl = new URL(url); }
     catch {
-      checkerText.textContent = 'Link harus berupa URL TikTok yang valid.';
       return;
     }
 
     if (!['http:', 'https:'].includes(parsedUrl.protocol) ||
         !(parsedUrl.hostname === 'tiktok.com' || parsedUrl.hostname.endsWith('.tiktok.com'))) {
-      checkerText.textContent = 'Gunakan link TikTok yang valid.';
       return;
     }
 
@@ -133,13 +128,11 @@
     const apiBase = String(platform?.apiBase || '').replace(/\/+$/, '');
     const endpoint = platform?.endpoints?.analytics || '/public/tiktok-analytics';
     if (!apiBase) {
-      checkerText.textContent = 'Konfigurasi Golden Customer API tidak ditemukan.';
       return;
     }
 
     state = 'loading';
     report.hidden = true;
-    checkerText.textContent = 'Analisis video sedang berlangsung.';
     checkerUrl.disabled = true;
     checkerChoose.disabled = true;
     checkerChoose.classList.add('is-loading');
@@ -162,7 +155,6 @@
       }
       renderResult(data);
       state = 'complete';
-      checkerText.textContent = 'Analisis selesai. Data video berhasil dimuat.';
       report.hidden = false;
       checkerChoose.disabled = false;
       checkerChoose.classList.remove('is-loading');
@@ -171,7 +163,6 @@
       report.scrollIntoView({ behavior: 'smooth', block: 'start' });
     } catch (error) {
       state = 'error';
-      checkerText.textContent = error?.message || 'Terjadi gangguan saat mengambil data.';
       checkerUrl.disabled = false;
       checkerChoose.disabled = false;
       checkerChoose.classList.remove('is-loading');
