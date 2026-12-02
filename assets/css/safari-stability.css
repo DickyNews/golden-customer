@@ -142,3 +142,254 @@ html {
     padding-inline: 7px !important;
   }
 }
+
+
+/* Full-page iOS Safari/WebKit layout normalization.
+   Loaded after every other stylesheet so the final responsive rules win. */
+@supports (-webkit-touch-callout: none) {
+  html {
+    width: 100%;
+    max-width: 100%;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    width: 100%;
+    max-width: 100%;
+    min-width: 320px;
+    margin: 0;
+    overflow-x: hidden;
+  }
+
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  img, svg, video, canvas {
+    max-width: 100%;
+  }
+
+  @media (max-width: 800px) {
+    .app,
+    .app > main,
+    main {
+      width: 100% !important;
+      max-width: 100% !important;
+      min-width: 0 !important;
+      margin-inline: auto !important;
+      overflow-x: clip !important;
+    }
+
+    .container,
+    .hero,
+    .section,
+    .footer,
+    #method-flow,
+    .method-flow,
+    .method-flow-attention,
+    #bitrate-ideal,
+    main > .grid,
+    #subscriptionPanel,
+    #vip-packages,
+    #payment-options,
+    #job-history,
+    #tiktok-analytics {
+      width: calc(100% - 24px) !important;
+      max-width: 720px !important;
+      min-width: 0 !important;
+      margin-left: auto !important;
+      margin-right: auto !important;
+    }
+
+    .container,
+    main > .grid,
+    .section,
+    #subscriptionPanel,
+    #vip-packages,
+    #payment-options,
+    #job-history,
+    #tiktok-analytics {
+      padding-left: 0;
+      padding-right: 0;
+    }
+
+    main > .grid,
+    .grid,
+    .analytics,
+    .steps,
+    .machine-columns {
+      grid-template-columns: minmax(0, 1fr) !important;
+      min-width: 0 !important;
+    }
+
+    main > .grid > *,
+    .grid > *,
+    .side,
+    .card,
+    .panel,
+    .section,
+    .wallet-card,
+    .upload,
+    .analytics-upload,
+    .analytics-panel,
+    .method-flow-card,
+    .vip-tier,
+    .payment-options-panel,
+    .ta-shell,
+    .ta-panel {
+      min-width: 0 !important;
+      max-width: 100% !important;
+    }
+
+    .card,
+    .wallet-card,
+    .upload,
+    .analytics-upload,
+    .analytics-panel,
+    .method-flow-card,
+    .ta-panel {
+      padding: clamp(12px, 3.4vw, 18px) !important;
+    }
+
+    .hero {
+      padding: clamp(16px, 4vw, 22px) clamp(11px, 3.4vw, 16px) !important;
+      margin-top: 8px !important;
+      margin-bottom: 16px !important;
+      gap: 0 !important;
+    }
+
+    .hero h1 {
+      max-width: 100% !important;
+      font-size: clamp(28px, 8vw, 44px) !important;
+      line-height: 1.08 !important;
+      overflow-wrap: normal !important;
+    }
+
+    .hero-main-headline,
+    .hero h2 {
+      max-width: 100% !important;
+      font-size: clamp(19px, 5.4vw, 27px) !important;
+      line-height: 1.2 !important;
+      overflow-wrap: normal !important;
+    }
+
+    .hero-description,
+    .hero > p {
+      max-width: 100% !important;
+      font-size: clamp(13px, 3.6vw, 15px) !important;
+      line-height: 1.55 !important;
+    }
+
+    .section h2,
+    .card h2,
+    .vip-package-title {
+      max-width: 100%;
+      overflow-wrap: break-word;
+      line-height: 1.22 !important;
+    }
+
+    p, li, label, small, strong, b, span {
+      min-width: 0;
+    }
+
+    input:not([type="checkbox"]):not([type="radio"]),
+    select,
+    textarea {
+      font-size: 16px !important;
+      max-width: 100% !important;
+    }
+
+    button, .btn, a[role="button"] {
+      max-width: 100%;
+      min-width: 0;
+      -webkit-appearance: none;
+      touch-action: manipulation;
+    }
+
+    .wallet-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+      min-width: 0 !important;
+    }
+
+    .wallet-stat {
+      min-width: 0 !important;
+      overflow-wrap: anywhere !important;
+    }
+
+    .subscription-plans-strip,
+    .vip-tier-grid,
+    .history-list,
+    .payment-options-grid {
+      min-width: 0 !important;
+      max-width: 100% !important;
+    }
+
+    .subscription-plans-strip,
+    .vip-tier-grid {
+      overflow-x: auto !important;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior-x: contain;
+    }
+
+    #tiktok-analytics .ta-input-row,
+    #tiktok-analytics .ta-video-overview,
+    #tiktok-analytics .ta-heading-row {
+      min-width: 0 !important;
+      flex-wrap: wrap !important;
+    }
+
+    #tiktok-analytics .ta-report-grid,
+    #tiktok-analytics .ta-quality-grid,
+    #tiktok-analytics .ta-social-grid {
+      min-width: 0 !important;
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+
+    .modal {
+      padding: max(12px, env(safe-area-inset-top)) 12px max(12px, env(safe-area-inset-bottom)) !important;
+    }
+
+    .modal-box {
+      width: 100% !important;
+      max-width: 500px !important;
+      max-height: calc(100vh - 24px) !important;
+      max-height: calc(100dvh - 24px) !important;
+      overflow-y: auto !important;
+      -webkit-overflow-scrolling: touch;
+    }
+  }
+
+  @media (max-width: 420px) {
+    .container,
+    .hero,
+    .section,
+    .footer,
+    #method-flow,
+    .method-flow,
+    .method-flow-attention,
+    #bitrate-ideal,
+    main > .grid,
+    #subscriptionPanel,
+    #vip-packages,
+    #payment-options,
+    #job-history,
+    #tiktok-analytics {
+      width: calc(100% - 20px) !important;
+    }
+
+    .wallet-grid {
+      gap: 6px !important;
+    }
+
+    .wallet-stat {
+      padding: 10px 5px !important;
+    }
+
+    #tiktok-analytics .ta-report-grid,
+    #tiktok-analytics .ta-quality-grid,
+    #tiktok-analytics .ta-social-grid {
+      grid-template-columns: minmax(0, 1fr) !important;
+    }
+  }
+}
