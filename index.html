@@ -408,9 +408,9 @@
         <div class="ta-url-wrap"><span class="ta-link-icon" aria-hidden="true">↗</span><input id="checkerUrl" class="checker-url" type="url" inputmode="url" autocomplete="url" placeholder="https://www.tiktok.com/@username/video/..." aria-describedby="checkerText"></div>
         <button class="ta-analyze-btn" id="checkerChoose" type="button"><span aria-hidden="true">⌕</span> ANALYZE VIDEO</button>
       </div>
-      <div class="ta-input-foot"><span id="checkerText">Masukkan tautan video TikTok publik untuk memulai analisis.</span><span class="ta-secure-note">PUBLIC URL ONLY</span></div>
+      <div class="ta-process-state" id="taProcessState" role="status" aria-live="polite" hidden><span class="ta-loader-ring" aria-hidden="true"></span><div><b id="taProcessTitle">MENGANALISIS VIDEO</b><span id="checkerText">Menyiapkan analisis...</span></div></div>
     </section>
-    <div class="ta-report-grid">
+    <div class="ta-report-grid" id="taReport" hidden>
       <section class="ta-panel ta-video-panel" aria-labelledby="ta-video-heading">
         <div class="ta-panel-heading"><h3 id="ta-video-heading">VIDEO OVERVIEW</h3><span class="ta-panel-index">01</span></div>
         <div class="ta-video-overview">
