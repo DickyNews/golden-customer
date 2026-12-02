@@ -429,6 +429,14 @@ async function uploadVideo(f){
           xhr.send();
         });
         transferComplete=true;
+        downloadComplete=true;
+        a.disabled=true;
+        a.remove();
+        setProgress(100,'Unduhan berhasil · 100%',{mode:'done',loaded:blob.size,total:blob.size,detail:'Seluruh data video sudah diterima browser/perangkat.'});
+        dnStopProgressTicker();
+        document.getElementById('modalTitle').textContent='Unduhan berhasil 100%';
+        document.getElementById('modalText').textContent='Seluruh data video berhasil diterima browser/perangkat. File siap disimpan.';
+        close.style.display='block';
         objectUrl=URL.createObjectURL(blob);
         const save=document.createElement('a');
         save.href=objectUrl;save.download='dickynews.com - dicky news method - '+f.name;
@@ -451,6 +459,24 @@ async function uploadVideo(f){
           });
         }
       }catch(e){
+        if(transferComplete){
+          // Data sudah diterima browser: jangan pernah ubah status menjadi gagal atau tampilkan retry.
+          downloadComplete=true;
+          a.remove();
+          dnStopProgressTicker();
+          setProgress(100,'Unduhan berhasil · 100%',{mode:'done',detail:'Seluruh data video sudah diterima browser/perangkat.'});
+          document.getElementById('modalTitle').textContent='Unduhan berhasil 100%';
+          document.getElementById('modalText').textContent='Seluruh data video berhasil diterima browser/perangkat.';
+          close.style.display='block';
+          if(jobId){
+            fetch(`${GOLDEN_PLATFORM.apiBase}${GOLDEN_PLATFORM.endpoints.job}${encodeURIComponent(jobId)}/download/ack`,{
+              method:'POST',credentials:'include',cache:'no-store',headers:customerAuthHeaders()
+            }).then(ack=>{if(ack.ok)return loadJobHistory();}).catch(()=>{
+              // ACK cleanup diulang secara best-effort; TTL backend menjadi pengaman terakhir.
+            });
+          }
+          return;
+        }
         let failureNote='';
         if(!transferComplete&&jobId){
           try{
@@ -482,7 +508,7 @@ async function uploadVideo(f){
     }
     a.onclick=downloadResultNow;
     document.querySelector('.modal-box').appendChild(a);
-    // Mulai unduhan otomatis setelah job selesai; tombol tetap tersedia jika browser/jaringan gagal.
+    // Unduhan dimulai otomatis. Tidak ada tombol retry/manual download setelah transfer.
     setTimeout(()=>{downloadResultNow();},0);
     await loadWallet();
     await loadJobHistory();
