@@ -471,8 +471,8 @@ async function uploadVideo(f){
         }
         dnSetErrorProgress('Unduhan belum selesai',e.message||'Koneksi terputus.');
         document.getElementById('modalTitle').textContent='Unduhan belum selesai';
-        document.getElementById('modalText').textContent='Unduhan gagal: '+(e.message||'Kesalahan jaringan')+'.'+failureNote+(transferComplete?' Transfer video sudah diterima browser; refund tidak diminta.':' Tekan tombol untuk mencoba lagi.');
-        a.textContent='COBA UNDUH LAGI';
+        document.getElementById('modalText').textContent='Unduhan gagal: '+(e.message||'Kesalahan jaringan')+'.'+failureNote+(transferComplete?' Transfer video sudah diterima browser; refund tidak diminta.':' Jangan ulangi job yang sama; hubungi admin jika saldo/kuota belum sesuai.');
+        a.remove(); // Retry dinonaktifkan agar job/refund tidak diproses dua kali.
         close.style.display='block';
       }finally{
         if(objectUrl)setTimeout(()=>URL.revokeObjectURL(objectUrl),60000);
