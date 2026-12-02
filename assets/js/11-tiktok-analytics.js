@@ -51,7 +51,7 @@
 
     const resolution = quality.resolution || null;
     const fps = quality.fps == null ? null : String(quality.fps) + ' FPS';
-    const format = quality.video_codec || quality.container || null;
+    const format = quality.format_id || quality.protocol || null;
     const bitrate = quality.bitrate || null;
     const codec = [quality.video_codec, quality.audio_codec && 'Audio: ' + quality.audio_codec]
       .filter(Boolean).join(' · ') || null;
@@ -73,6 +73,10 @@
       mLikes: statistics.likes,
       mComments: statistics.comments,
       mShares: statistics.shares,
+      mFavorites: statistics.favorites,
+      mTotalEngagement: analysis.total_engagement,
+      mEngagementRate: analysis.engagement_rate == null ? null : analysis.engagement_rate + '%',
+      mEngagementClass: analysis.engagement_classification,
       mDuration: durationValue(quality.duration),
       mCreated: dateValue(information.upload_date),
       mMusic: information.sound,
