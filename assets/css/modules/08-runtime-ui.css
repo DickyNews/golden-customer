@@ -198,9 +198,15 @@
 }
 
 @keyframes stormBolt {
-  0%, 100% { opacity: 0; transform: translate(-50%, -50%) scaleY(.25); }
+  0%, 100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) rotate(var(--storm-angle)) scaleY(.25);
+  }
   18% { opacity: .85; }
-  48% { opacity: .16; transform: translate(-50%, -50%) rotate(var(--storm-angle)) scaleY(1); }
+  48% {
+    opacity: .16;
+    transform: translate(-50%, -50%) rotate(var(--storm-angle)) scaleY(1);
+  }
 }
 
 @keyframes stormMarkPulse {
